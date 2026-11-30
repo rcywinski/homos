@@ -488,15 +488,19 @@ Common rules for every step:
   Done 27 Nov: sanity passes (served 16 and 19 correct), both candidates pass the guard, the rule chooses "6.10
   without the reranker, with B2" (16.5 mean correct against 17.5 served and 16.5 for top 100: not better, no clear
   regression; prompt a third shorter, no reranker call, 7.8 s against 9.8 s per answer). 3.1929 USD.
-- [ ] NEXT **6.12 Held-out test and the guest path.** The final configuration and the served one on the frozen test set
+- [x] 2026-11-30 **6.12 Held-out test and the guest path.** The final configuration and the served one on the frozen test set
   (free check added 27 Nov: fact coverage of the final configuration with and without the identifier match B2 of
   6.8, computed only here, after the configuration is fixed; it needs the test questions' bge-m3 query vectors, and
   reranker scores if the final configuration reranks, from the box, which the 6.12 runs touch anyway)
+  Done 30 Nov under the rule committed before the first run (`ai/DECISIONS.md`): N passes the guard on the frozen
+  set (19 against 18.5 mean correct, 4.5 against 5 incorrect) and is confirmed as a proposal; the development fact
+  gain did not generalise (59 against 60 of 85), recall@10 and MRR are better for N; N refuses worse with Qwen;
+  on the guest path equal verdicts at 0.0216 against 0.0304 USD per answer. 4.3893 USD.
   (Qwen, two runs each; the test set gets its baseline here, not in 6.4, about 2 USD), and Sonnet on the guest path, baseline and final, two runs each on all 64
   questions (about 11.7 USD with the judge). The guest request body was measured at k = 10 (4.6e); a new k or pool
   changes it, so this is where the guest path is measured again: tokens, cost per guest answer and time. The owner
   decides from these numbers whether the live server changes.
-- [ ] **6.13 Deployment** `[CC-App, CC-Win]`, on the owner's word: retrieval code on `app-chat`, new pin on the box,
+- [ ] NEXT **6.13 Deployment** `[CC-App, CC-Win]`, on the owner's word: retrieval code on `app-chat`, new pin on the box,
   index rebuild if 6.10 is in, the measured times on the page updated.
 
 Dropped after the diagnosis: chunk size and overlap changes (4 of 186 spans cross a boundary), de-duplication or MMR

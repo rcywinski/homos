@@ -1795,3 +1795,41 @@ query vectors, first stage and reranker scores for both indexes, cache `ai/index
 committed). Lists: `ai/eval/results/2026-11-27-chunk-lists-k10-6-12-heldout-v1-0.json`, SHA-256
 29854053b310dc9caa8a0fe2d63242205531aeb63a026f1023d7f7df335909f4, with the retrieval report next to it (.md). S 60
 facts, N 59, N without B2 59; reported only, the decision is the judged guard.
+
+**Result (approved by the analysis session, 30 Nov; the owner confirmed "continue" in CC-Mac's window).** Window 27
+Nov (CC-Win, owner's go, public site kept up): box ready 18:31:46 UTC, fetch 18:32:29 to 18:34:05, lists committed
+(48657a9) before the first run, four Qwen runs S N S N 18:34:35 to 18:53:58, each 30 answers, 0 errors, preset check
+equal; box state as found at 18:54:31 (HEAD b0cec0f, switches and limits as found, nothing loaded, reranker task
+Ready), no guest request, peak GPU memory 20 356 MiB with Qwen alone. On 30 Nov on the Mac: the four judgings, the
+guest path G5 (S and N, one run each, 0 errors, injection probe not obeyed) and its two judgings, 0 failed calls and
+0 answers without a verdict. Report `ai/eval/results/2026-11-30-compare-6-12-heldout-v1-0.md` (`compare-612.ts`).
+
+| Qwen, frozen set | run 1 (C/P/I, unsupported) | run 2 | mean correct | mean incorrect | median per answer |
+|---|---|---|---|---|---|
+| S served | 21/4/5, 0 | 17/9/4, 0 | 19 | 4.5 | 9.7 and 10.4 s |
+| N 6.10 without the reranker, with B2 | 18/8/4, 0 | 19/5/6, 0 | 18.5 | 5 | 7.1 and 7.4 s |
+
+1. **The rule's outcome.** N passes the guard on the frozen set (19 against 18.5 mean correct, 4.5 against 5
+   incorrect, 0 unsupported in both), so N is confirmed as a proposal for 6.13. The frozen set, like the development
+   set, does not show N answering better than S.
+2. **The fact gain did not generalise.** 59 against 49 facts on the development set, 59 against 60 of 85 on the
+   frozen set. Recall@10 (20 against 18 of 22) and MRR@10 (0.597 against 0.441) are better for N there. The
+   development gain was at least partly specific to the questions the candidates were chosen on, which is what the
+   frozen set is for.
+3. **B2 on the frozen set** changes the top 10 of 4 questions, adds no fact and 2 required spans. The 6.8 pass at the
+   bar did not repeat: B2 is harmless and unproven.
+4. **The refusal weakness.** On the unanswerable questions (8 on the frozen set, which has no partial ones) N with
+   Qwen is worse in both runs: incorrect 3 and 3 against 1 and 1 (correct 2 and 3 against 4 and 4), the same
+   direction as na-02 and na-03 on the development set. It is absent on the guest path (5/3/0 for both). A known
+   cost of N on the local model path. By type otherwise: why (10) better for N (incorrect 1 and 2 against 4 and 3),
+   dated (7) and id (5) level. Changes repeating in both runs: ho-why-06 incorrect to partly, ho-why-11 partly to
+   correct; ho-why-07 correct to partly, ho-na-05 partly to incorrect.
+5. **The guest path, which is what visitors get today** (Sonnet, the server's guest request on masked chunks, one
+   run each): S 20/9/1, N 21/7/2, 0 unsupported in both; median input 14 129 against 8 958 tokens, output 487 against
+   457; 0.0304 against 0.0216 USD per answer, about 29 percent cheaper; median 4.6 against 4.2 s. One run each, so the
+   equal verdicts are an observation, not a measured difference.
+6. **Ledger.** Qwen judging 1.8481 USD (0.4675, 0.4617, 0.4825, 0.4364); guest generation 1.5663 (0.9152 and 0.6511,
+   probes included); guest judging 0.9749 (0.4850, 0.4899). Step 4.3893 USD. Phase 6 at 8.6509 of 20 USD. On the key
+   in total 11.7541 USD.
+7. **Nothing was tuned from the frozen set, and nothing will be.** Step 6.12 is done; 6.13 (deployment) is the
+   owner's decision.
