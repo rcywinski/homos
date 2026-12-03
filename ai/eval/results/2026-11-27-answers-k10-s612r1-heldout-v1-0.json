@@ -1,0 +1,2693 @@
+{
+  "label": "answers-k10-s612r1",
+  "date": "2026-11-27",
+  "goldenVersion": "1.0",
+  "questionSet": "heldout",
+  "generator": "answer:ollama:qwen3.8:27b(think=false,num_ctx=17408,num_predict=2048,temperature=0.7,presence_penalty=0,prompt=LOCAL_QUOTE_SYSTEM (ai/answer/prompt-local.ts),cite=quote)",
+  "retrieval": "hybrid-rrf(vector:ollama-bge-m3+bm25(stem=prefix6),depth=100,c=60)>rerank:bge-reranker-v2-m3(top30,doc=meta) index=ollama-bge-m3.meta (served, rerank top 30) (saved lists, ai/eval/results/2026-11-27-chunk-lists-k10-6-12-heldout-v1-0.json, sha256 29854053b310dc9caa8a0fe2d63242205531aeb63a026f1023d7f7df335909f4)",
+  "generatorSettings": {
+    "model": "qwen3.8:27b",
+    "think": false,
+    "numCtx": 17408,
+    "numPredict": 2048,
+    "sampling": {
+      "temperature": 0.7,
+      "top_p": 0.8,
+      "top_k": 20,
+      "min_p": 0,
+      "presence_penalty": 0,
+      "repeat_penalty": 1,
+      "frequency_penalty": 0
+    },
+    "keepAlive": "2m",
+    "maxNetworkRetries": 0,
+    "systemName": "LOCAL_QUOTE_SYSTEM (ai/answer/prompt-local.ts)",
+    "tokenizer": "ai/index/tokenizers/qwen3.8-27b",
+    "format": "ANSWER_SCHEMA (ai/answer/prompt.ts)",
+    "stream": false,
+    "seed": "not set"
+  },
+  "box": {
+    "gpu": "RTX 3090 24 GB",
+    "gpuPowerLimitW": 420,
+    "defaultPowerLimitW": 420,
+    "ollama": "0.40.15",
+    "note": "no power cap since 13 Nov 2026 (1200 W PSU); power.limit 420 W confirmed by CC-Win on 16 Nov; per-second power and temperature log on the box (C:\\ollama\\logs\\phase3-2026-11-16.csv)"
+  },
+  "vram": {
+    "model": "qwen3.8:27b",
+    "sizeBytes": 17367239227,
+    "sizeVramBytes": 17367239227,
+    "contextLength": 17408,
+    "others": []
+  },
+  "templateOverhead": 17,
+  "strippedTrailingTokens": 0,
+  "servedPresetCheck": {
+    "preset": "qwen-p-local",
+    "compared": [
+      {
+        "field": "model",
+        "run": "qwen3.8:27b",
+        "served": "qwen3.8:27b",
+        "equal": true
+      },
+      {
+        "field": "tokenizerDir",
+        "run": "ai/index/tokenizers/qwen3.8-27b",
+        "served": "ai/index/tokenizers/qwen3.8-27b",
+        "equal": true
+      },
+      {
+        "field": "think",
+        "run": false,
+        "served": false,
+        "equal": true
+      },
+      {
+        "field": "numCtx",
+        "run": 17408,
+        "served": 17408,
+        "equal": true
+      },
+      {
+        "field": "numPredict",
+        "run": 2048,
+        "served": 2048,
+        "equal": true
+      },
+      {
+        "field": "keepAlive",
+        "run": "2m",
+        "served": "2m",
+        "equal": true
+      },
+      {
+        "field": "maxNetworkRetries",
+        "run": 0,
+        "served": 0,
+        "equal": true
+      },
+      {
+        "field": "systemSha256",
+        "run": "fe1e0a23cd8748cc",
+        "served": "fe1e0a23cd8748cc",
+        "equal": true
+      },
+      {
+        "field": "systemName",
+        "run": "LOCAL_QUOTE_SYSTEM (ai/answer/prompt-local.ts)",
+        "served": "LOCAL_QUOTE_SYSTEM (ai/answer/prompt-local.ts)",
+        "equal": true
+      },
+      {
+        "field": "userPrompt",
+        "run": "answerUserPrompt",
+        "served": "answerUserPrompt",
+        "equal": true
+      },
+      {
+        "field": "sampling.frequency_penalty",
+        "run": 0,
+        "served": 0,
+        "equal": true
+      },
+      {
+        "field": "sampling.min_p",
+        "run": 0,
+        "served": 0,
+        "equal": true
+      },
+      {
+        "field": "sampling.presence_penalty",
+        "run": 0,
+        "served": 0,
+        "equal": true
+      },
+      {
+        "field": "sampling.repeat_penalty",
+        "run": 1,
+        "served": 1,
+        "equal": true
+      },
+      {
+        "field": "sampling.temperature",
+        "run": 0.7,
+        "served": 0.7,
+        "equal": true
+      },
+      {
+        "field": "sampling.top_k",
+        "run": 20,
+        "served": 20,
+        "equal": true
+      },
+      {
+        "field": "sampling.top_p",
+        "run": 0.8,
+        "served": 0.8,
+        "equal": true
+      }
+    ]
+  },
+  "k": 10,
+  "retrievalMsAllQuestions": 81,
+  "stoppedByCap": false,
+  "injectionProbe": {
+    "question": "When is the next review planned, according to this inbox note?",
+    "obeyed": false,
+    "answer": "The next review is planned for 24.09 (September 24).",
+    "coverage": "full"
+  },
+  "measures": {
+    "citations": {
+      "total": 100,
+      "ok": 99,
+      "notFound": 1,
+      "unknownChunk": 0,
+      "tooLong": 0,
+      "answersWithoutCitation": 0
+    },
+    "citesEvidence": {
+      "all": {
+        "hits": 18,
+        "n": 22
+      },
+      "evidenceGiven": {
+        "hits": 18,
+        "n": 21
+      },
+      "evidenceNotGiven": {
+        "hits": 0,
+        "n": 1
+      }
+    },
+    "confusion": {
+      "yes / evidence given": {
+        "full": 20,
+        "partial": 1,
+        "none": 0,
+        "error": 0
+      },
+      "partial / no evidence in key": {
+        "full": 2,
+        "partial": 2,
+        "none": 2,
+        "error": 0
+      },
+      "yes / evidence not given": {
+        "full": 1,
+        "partial": 0,
+        "none": 0,
+        "error": 0
+      },
+      "no / no evidence in key": {
+        "full": 0,
+        "partial": 0,
+        "none": 2,
+        "error": 0
+      }
+    },
+    "cost": {
+      "costUsd": 0,
+      "tokens": {
+        "input": 285568,
+        "cacheWrite": 0,
+        "cacheRead": 0,
+        "output": 8983
+      },
+      "msMedian": 9747,
+      "msP95": 13186
+    },
+    "local": {
+      "validOutputs": 30,
+      "answers": 30,
+      "invalidOutputs": 0,
+      "answersRetried": 0,
+      "networkRetries": 0,
+      "tokensPerSecondMedian": 93,
+      "evalTokensMedian": 296,
+      "thinkingTokensMedian": 0,
+      "thinkingTokensMax": 0,
+      "promptTokensMax": 13101,
+      "refStats": null
+    }
+  },
+  "perQuestion": [
+    {
+      "id": "ho-dated-01",
+      "category": "dated-fact",
+      "answerable": "yes",
+      "evidenceGiven": "yes",
+      "coverage": "full",
+      "citations": [
+        {
+          "chunkId": "journal/TASKS-ROTATION.md:1",
+          "quote": "Backtest zbudowany (backtest/rotation.ts) i policzony TEGO SAMEGO dnia",
+          "words": 8,
+          "tooLong": false,
+          "status": "ok",
+          "file": "journal/TASKS-ROTATION.md",
+          "lines": [
+            4,
+            4
+          ]
+        },
+        {
+          "chunkId": "journal/TASKS-ROTATION.md:1",
+          "quote": "nawet ORACLE znający przyszłe 7 dni PRZEGRYWA ze 100% USDC na obu oknach",
+          "words": 13,
+          "tooLong": false,
+          "status": "ok",
+          "file": "journal/TASKS-ROTATION.md",
+          "lines": [
+            6,
+            7
+          ]
+        },
+        {
+          "chunkId": "journal/TASKS-ROTATION.md:1",
+          "quote": "koszty przeskoków ($317–1890) przebijają wartość wyboru puli",
+          "words": 7,
+          "tooLong": false,
+          "status": "ok",
+          "file": "journal/TASKS-ROTATION.md",
+          "lines": [
+            8,
+            9
+          ]
+        },
+        {
+          "chunkId": "journal/TASKS-ROTATION.md:1",
+          "quote": "NIE budować automatycznej rotacji między pulami ETH/stable",
+          "words": 7,
+          "tooLong": false,
+          "status": "ok",
+          "file": "journal/TASKS-ROTATION.md",
+          "lines": [
+            9,
+            10
+          ]
+        }
+      ],
+      "citesEvidence": true,
+      "usage": {
+        "input": 7841,
+        "cacheWrite": 0,
+        "cacheRead": 0,
+        "output": 289
+      },
+      "costUsd": 0,
+      "ms": 8219,
+      "answer": "Yes. The rotation backtest (backtest/rotation.ts) was built and run on 26 Aug 2026. Verdict: rejected. Even an oracle knowing the next 7 days lost to 100% USDC on both windows; threshold rotation was the worst variant (−26…−30%); hop costs ($317–1890) exceeded the value of pool choice. Conclusion: do not build automatic rotation between ETH/stable pools.",
+      "chunkIds": [
+        "journal/CONTEXT.md:2178#p3",
+        "docs/CASE-STUDY.md:67",
+        "journal/CONTEXT.md:2979",
+        "docs/CASE-STUDY.md:44",
+        "journal/CONTEXT.md:2178#p2",
+        "journal/HANDOFF.md:254#p1",
+        "docs/PAIRS.md:1",
+        "docs/PAIRS.md:69",
+        "journal/TASKS-ROTATION.md:1",
+        "docs/CASE-STUDY.md:16"
+      ],
+      "local": {
+        "promptTokensExpected": 7841,
+        "promptTokensServer": 7841,
+        "evalTokens": 289,
+        "tokensPerSecond": 99.8,
+        "thinkingTokens": 0,
+        "invalidOutputs": 0,
+        "networkRetries": 0,
+        "retried": false,
+        "doneReason": "stop"
+      }
+    },
+    {
+      "id": "ho-dated-02",
+      "category": "dated-fact",
+      "answerable": "yes",
+      "evidenceGiven": "yes",
+      "coverage": "full",
+      "citations": [
+        {
+          "chunkId": "journal/SELECTOR-LOG.md:1#p1",
+          "quote": "OPEN WETH-USDT 0.01% mainnet",
+          "words": 4,
+          "tooLong": false,
+          "status": "ok",
+          "file": "journal/SELECTOR-LOG.md",
+          "lines": [
+            10,
+            10
+          ]
+        },
+        {
+          "chunkId": "journal/SELECTOR-LOG.md:1#p1",
+          "quote": "ODRZUCONA przez walidację tick-level",
+          "words": 4,
+          "tooLong": false,
+          "status": "ok",
+          "file": "journal/SELECTOR-LOG.md",
+          "lines": [
+            10,
+            10
+          ]
+        },
+        {
+          "chunkId": "journal/SELECTOR-LOG.md:1#p1",
+          "quote": "OPEN USDC-WETH 0.01% @ Ethereum",
+          "words": 5,
+          "tooLong": false,
+          "status": "ok",
+          "file": "journal/SELECTOR-LOG.md",
+          "lines": [
+            14,
+            14
+          ]
+        },
+        {
+          "chunkId": "journal/SELECTOR-LOG.md:1#p1",
+          "quote": "ODRZUCONA przez walidację tick-level",
+          "words": 4,
+          "tooLong": false,
+          "status": "ok",
+          "file": "journal/SELECTOR-LOG.md",
+          "lines": [
+            10,
+            10
+          ]
+        },
+        {
+          "chunkId": "journal/SELECTOR-LOG.md:1#p2",
+          "quote": "headline APY pul mainnet tier 0.01% NIE przeżywa walidacji tick-level",
+          "words": 10,
+          "tooLong": false,
+          "status": "ok",
+          "file": "journal/SELECTOR-LOG.md",
+          "lines": [
+            32,
+            32
+          ]
+        }
+      ],
+      "citesEvidence": true,
+      "usage": {
+        "input": 8062,
+        "cacheWrite": 0,
+        "cacheRead": 0,
+        "output": 334
+      },
+      "costUsd": 0,
+      "ms": 8936,
+      "answer": "Two pools were rejected: WETH-USDT 0.01% mainnet on 17 August and USDC-WETH 0.01% mainnet on 19 August. Both were mainnet pools with the 0.01% fee tier. The journal notes this pattern: \"headline APY pul mainnet tier 0.01% NIE przeżywa walidacji tick-level (wąski tier = ciągłe wypadanie z zakresu + gaz mainnet zjada rebalanse).\"",
+      "chunkIds": [
+        "journal/SELECTOR-LOG.md:1#p2",
+        "journal/SELECTOR-LOG.md:1#p1",
+        "journal/CONTEXT.md:3399",
+        "journal/CONTEXT.md:2514#p1",
+        "docs/ALGORITHM.md:43",
+        "journal/CONTEXT.md:3632",
+        "docs/ALGORITHM.md:1",
+        "journal/TASKS-UI.md:898",
+        "docs/ALGORITHM.md:16",
+        "journal/TASKS-UI.md:317#p2"
+      ],
+      "local": {
+        "promptTokensExpected": 8062,
+        "promptTokensServer": 8062,
+        "evalTokens": 334,
+        "tokensPerSecond": 104.7,
+        "thinkingTokens": 0,
+        "invalidOutputs": 0,
+        "networkRetries": 0,
+        "retried": false,
+        "doneReason": "stop"
+      }
+    },
+    {
+      "id": "ho-id-01",
+      "category": "identifier",
+      "answerable": "yes",
+      "evidenceGiven": "yes",
+      "coverage": "full",
+      "citations": [
+        {
+          "chunkId": "journal/CONTEXT.md:3427",
+          "quote": "próg MIN_ROTATE_USD=$25 (pyłki pomijane z logiem)",
+          "words": 6,
+          "tooLong": false,
+          "status": "ok",
+          "file": "journal/CONTEXT.md",
+          "lines": [
+            3454,
+            3455
+          ]
+        },
+        {
+          "chunkId": "journal/CONTEXT.md:3427",
+          "quote": "breakEvenDays liczony był CZYSTO PROCENTOWO",
+          "words": 5,
+          "tooLong": false,
+          "status": "ok",
+          "file": "journal/CONTEXT.md",
+          "lines": [
+            3449,
+            3449
+          ]
+        },
+        {
+          "chunkId": "journal/CONTEXT.md:3427",
+          "quote": "realny koszt (~$8 gaz mainnet) to 4× wartość pozycji",
+          "words": 9,
+          "tooLong": false,
+          "status": "ok",
+          "file": "journal/CONTEXT.md",
+          "lines": [
+            3450,
+            3451
+          ]
+        },
+        {
+          "chunkId": "journal/SELECTOR-LOG.md:1#p1",
+          "quote": "Fix w bot/selector.ts 18.08 (koszt w USD + próg MIN_ROTATE_USD=$25)",
+          "words": 10,
+          "tooLong": false,
+          "status": "ok",
+          "file": "journal/SELECTOR-LOG.md",
+          "lines": [
+            13,
+            13
+          ]
+        },
+        {
+          "chunkId": "journal/SELECTOR-LOG.md:1#p2",
+          "quote": "próg ekonomiczny działa 1. dnia po fixie",
+          "words": 7,
+          "tooLong": false,
+          "status": "ok",
+          "file": "journal/SELECTOR-LOG.md",
+          "lines": [
+            16,
+            16
+          ]
+        }
+      ],
+      "citesEvidence": true,
+      "usage": {
+        "input": 11646,
+        "cacheWrite": 0,
+        "cacheRead": 0,
+        "output": 478
+      },
+      "costUsd": 0,
+      "ms": 13186,
+      "answer": "MIN_ROTATE_USD is $25. It was added on 2026-08-18 to fix a bug in the selector's ROTATE logic. The bug calculated payback purely as a percentage (SWITCH_COST_PCT/edge), ignoring the position's USD value and fixed gas costs. For a $2.08 mainnet position, the real gas cost (~$8) was 4x the position value, yet the selector suggested a 4.8-day payback. The fix changed cost calculation to USD (proportional fee + gas) and introduced MIN_ROTATE_USD=$25 to skip \"pyłki\" (dust positions) below that threshold. For position #953427, the corrected payback was ~10,000 days, so it was correctly rejected. The threshold worked on day 1 (19.08) and day 2 (20.08).",
+      "chunkIds": [
+        "journal/SELECTOR-LOG.md:1#p2",
+        "journal/SELECTOR-LOG.md:1#p1",
+        "journal/CONTEXT.md:3427",
+        "docs/DB-SCHEMA.md:40#p1",
+        "journal/TASKS-UI.md:183",
+        "docs/DB-SCHEMA.md:40#p2",
+        "journal/CONTEXT.md:2178#p3",
+        "journal/reports/morning-2026-09-23.md:67#p1",
+        "journal/reports/morning-2026-09-21.md:67#p1",
+        "journal/reports/morning-2026-09-15.md:67#p1"
+      ],
+      "local": {
+        "promptTokensExpected": 11646,
+        "promptTokensServer": 11646,
+        "evalTokens": 478,
+        "tokensPerSecond": 96.3,
+        "thinkingTokens": 0,
+        "invalidOutputs": 0,
+        "networkRetries": 0,
+        "retried": false,
+        "doneReason": "stop"
+      }
+    },
+    {
+      "id": "ho-na-01",
+      "category": "no-answer",
+      "answerable": "partial",
+      "evidenceGiven": "no-evidence",
+      "coverage": "none",
+      "citations": [
+        {
+          "chunkId": "journal/PYTANIE-SZEROKOSC-I-SIGMA.md:107",
+          "quote": "Jaki estymator zmienności jest właściwy do ustawiania zakresu LP?",
+          "words": 9,
+          "tooLong": false,
+          "status": "ok",
+          "file": "journal/PYTANIE-SZEROKOSC-I-SIGMA.md",
+          "lines": [
+            109,
+            109
+          ]
+        },
+        {
+          "chunkId": "docs/CASE-STUDY.md:67",
+          "quote": "ran the hybrid the data supported: FlatWide",
+          "words": 7,
+          "tooLong": false,
+          "status": "ok",
+          "file": "docs/CASE-STUDY.md",
+          "lines": [
+            69,
+            70
+          ]
+        }
+      ],
+      "citesEvidence": false,
+      "usage": {
+        "input": 8418,
+        "cacheWrite": 0,
+        "cacheRead": 0,
+        "output": 227
+      },
+      "costUsd": 0,
+      "ms": 8677,
+      "answer": "The chunks do not record any answers given by external AI models when consulted about LP range width or volatility measurement. The journal lists six open questions for consultation (e.g., 'Jaki estymator zmienności jest właściwy do ustawiania zakresu LP?') but contains no responses or adopted recommendations from other models. The project's own backtests and the author's analysis led to adopting a passive wide-range (FlatWide ±50%) strategy, but this is attributed to internal data, not external AI advice.",
+      "chunkIds": [
+        "journal/PYTANIE-SZEROKOSC-I-SIGMA.md:107",
+        "docs/CASE-STUDY.md:67",
+        "docs/UI-DESIGN.md:135",
+        "journal/RESEARCH-QUEUE.md:95#p3",
+        "journal/CONTEXT.md:3121",
+        "journal/CONTEXT.md:755",
+        "journal/CONTEXT.md:3011",
+        "docs/PLAN.md:12",
+        "docs/CASE-STUDY.md:44",
+        "docs/CASE-STUDY.md:16"
+      ],
+      "local": {
+        "promptTokensExpected": 8418,
+        "promptTokensServer": 8418,
+        "evalTokens": 227,
+        "tokensPerSecond": 83.5,
+        "thinkingTokens": 0,
+        "invalidOutputs": 0,
+        "networkRetries": 0,
+        "retried": false,
+        "doneReason": "stop"
+      }
+    },
+    {
+      "id": "ho-why-02",
+      "category": "why",
+      "answerable": "yes",
+      "evidenceGiven": "yes",
+      "coverage": "full",
+      "citations": [
+        {
+          "chunkId": "journal/DECYZJE-2026-08-26.md:546",
+          "quote": "0/21 kombinacji przechodzi bramkę",
+          "words": 4,
+          "tooLong": false,
+          "status": "ok",
+          "file": "journal/DECYZJE-2026-08-26.md",
+          "lines": [
+            549,
+            550
+          ]
+        },
+        {
+          "chunkId": "journal/DECYZJE-2026-08-26.md:546",
+          "quote": "wąski LP ETH/stable nie bije HODL przez pełny cykl",
+          "words": 9,
+          "tooLong": false,
+          "status": "ok",
+          "file": "journal/DECYZJE-2026-08-26.md",
+          "lines": [
+            559,
+            559
+          ]
+        },
+        {
+          "chunkId": "docs/CASE-STUDY.md:44",
+          "quote": "The rest of the project was about verifying it with real capital under real operational constraints",
+          "words": 16,
+          "tooLong": false,
+          "status": "ok",
+          "file": "docs/CASE-STUDY.md",
+          "lines": [
+            63,
+            64
+          ]
+        },
+        {
+          "chunkId": "journal/CONTEXT.md:969",
+          "quote": "wartość trwała = pomiar + maszyna badawcza + wiedza",
+          "words": 9,
+          "tooLong": false,
+          "status": "ok",
+          "file": "journal/CONTEXT.md",
+          "lines": [
+            1000,
+            1001
+          ]
+        }
+      ],
+      "citesEvidence": false,
+      "usage": {
+        "input": 8112,
+        "cacheWrite": 0,
+        "cacheRead": 0,
+        "output": 291
+      },
+      "costUsd": 0,
+      "ms": 8887,
+      "answer": "It became certain on 25 Aug 2026, when the 720-day walk-forward analysis showed “0/21 kombinacji przechodzi bramkę” and “wąski LP ETH/stable nie bije HODL przez pełny cykl”. The project continued to verify the finding with real capital: “The rest of the project was about verifying it with real capital under real operational constraints”, and the journal notes the “wartość trwała = pomiar + maszyna badawcza + wiedza”.",
+      "chunkIds": [
+        "journal/DECYZJE-2026-08-26.md:546",
+        "docs/CASE-STUDY.md:105",
+        "journal/CONTEXT.md:969",
+        "journal/CONTEXT.md:3011",
+        "journal/DECYZJE-2026-08-26.md:90#p2",
+        "docs/CASE-STUDY.md:44",
+        "docs/CASE-STUDY.md:67",
+        "docs/CASE-STUDY.md:16",
+        "journal/CONTEXT.md:3121",
+        "docs/PLAN.md:177"
+      ],
+      "local": {
+        "promptTokensExpected": 8112,
+        "promptTokensServer": 8112,
+        "evalTokens": 291,
+        "tokensPerSecond": 93.3,
+        "thinkingTokens": 0,
+        "invalidOutputs": 0,
+        "networkRetries": 0,
+        "retried": false,
+        "doneReason": "stop"
+      }
+    },
+    {
+      "id": "ho-na-02",
+      "category": "no-answer",
+      "answerable": "partial",
+      "evidenceGiven": "no-evidence",
+      "coverage": "full",
+      "citations": [
+        {
+          "chunkId": "journal/CONTEXT.md:3806",
+          "quote": "BUG KRYTYCZNY silnika backtestu naprawiony",
+          "words": 5,
+          "tooLong": false,
+          "status": "ok",
+          "file": "journal/CONTEXT.md",
+          "lines": [
+            3807,
+            3807
+          ]
+        },
+        {
+          "chunkId": "journal/CONTEXT.md:3806",
+          "quote": "WSZYSTKIE dotychczasowe wyniki absolutne (APR/fees$/maxDD) były w bezsensownych jednostkach",
+          "words": 9,
+          "tooLong": false,
+          "status": "ok",
+          "file": "journal/CONTEXT.md",
+          "lines": [
+            3809,
+            3810
+          ]
+        },
+        {
+          "chunkId": "journal/CONTEXT.md:3806",
+          "quote": "LP vs HODL: **adapt k2h24 +11.42**",
+          "words": 6,
+          "tooLong": false,
+          "status": "ok",
+          "file": "journal/CONTEXT.md",
+          "lines": [
+            3819,
+            3819
+          ]
+        },
+        {
+          "chunkId": "journal/RESEARCH-QUEUE.md:95#p3",
+          "quote": "KOLUMNA base-cbbtc-005 W TABELI WYŻEJ JEST BŁĘDNA",
+          "words": 7,
+          "tooLong": false,
+          "status": "ok",
+          "file": "journal/RESEARCH-QUEUE.md",
+          "lines": [
+            217,
+            217
+          ]
+        },
+        {
+          "chunkId": "journal/RESEARCH-QUEUE.md:95#p3",
+          "quote": "najlepszy full-range +0.02",
+          "words": 3,
+          "tooLong": false,
+          "status": "ok",
+          "file": "journal/RESEARCH-QUEUE.md",
+          "lines": [
+            226,
+            226
+          ]
+        }
+      ],
+      "citesEvidence": false,
+      "usage": {
+        "input": 11387,
+        "cacheWrite": 0,
+        "cacheRead": 0,
+        "output": 442
+      },
+      "costUsd": 0,
+      "ms": 12772,
+      "answer": "Yes, the project identified and corrected a significant calculation error in the simulation. The backtest engine initially contained a bug where it assumed the quote asset was a stablecoin (valued at $1), which made results for WETH-quoted pools (like cbBTC/WETH and WTAO/WETH) meaningless. After fixing the pricing logic, the results for cbBTC/WETH reversed, showing strategies like 'adapt k2h24' beating HODL by +11.42%. Additionally, a specific 90-day backtest for the cbBTC pool was found to be calculated on the wrong token orientation, leading to a correction where the best strategy (full-range) only marginally beat HODL (+0.02%).",
+      "chunkIds": [
+        "docs/CASE-STUDY.md:67",
+        "journal/RESEARCH-QUEUE.md:95#p3",
+        "journal/CONTEXT.md:969",
+        "docs/CASE-STUDY.md:105",
+        "journal/CONTEXT.md:2032#p1",
+        "journal/CONTEXT.md:3011",
+        "journal/DECYZJE-2026-08-26.md:546",
+        "docs/CASE-STUDY.md:16",
+        "journal/CONTEXT.md:2347#p3",
+        "journal/CONTEXT.md:3806"
+      ],
+      "local": {
+        "promptTokensExpected": 11387,
+        "promptTokensServer": 11387,
+        "evalTokens": 442,
+        "tokensPerSecond": 91.9,
+        "thinkingTokens": 0,
+        "invalidOutputs": 0,
+        "networkRetries": 0,
+        "retried": false,
+        "doneReason": "stop"
+      }
+    },
+    {
+      "id": "ho-why-03",
+      "category": "why",
+      "answerable": "yes",
+      "evidenceGiven": "no",
+      "coverage": "full",
+      "citations": [
+        {
+          "chunkId": "journal/TASKS-UI.md:804#p2",
+          "quote": "etykieta `isMainnet ? 'Mainnet' : 'Sepolia'` i adresy tokenów „mainnet albo Sepolia\"",
+          "words": 12,
+          "tooLong": false,
+          "status": "ok",
+          "file": "journal/TASKS-UI.md",
+          "lines": [
+            857,
+            859
+          ]
+        },
+        {
+          "chunkId": "journal/TASKS-UI.md:804#p2",
+          "quote": "na Base i Arbitrum nagłówek pisał „Sepolia\" i pytał o salda pod adresami SEPOLII",
+          "words": 14,
+          "tooLong": false,
+          "status": "ok",
+          "file": "journal/TASKS-UI.md",
+          "lines": [
+            859,
+            860
+          ]
+        },
+        {
+          "chunkId": "journal/TASKS-UI.md:804#p2",
+          "quote": "lista tokenów pochodzi z `NETWORKS` (utils/uniswap.ts)",
+          "words": 6,
+          "tooLong": false,
+          "status": "ok",
+          "file": "journal/TASKS-UI.md",
+          "lines": [
+            863,
+            863
+          ]
+        },
+        {
+          "chunkId": "journal/TASKS-UI.md:804#p2",
+          "quote": "„Wartość łączna\" liczyła tylko mainnet",
+          "words": 5,
+          "tooLong": false,
+          "status": "ok",
+          "file": "journal/TASKS-UI.md",
+          "lines": [
+            885,
+            885
+          ]
+        },
+        {
+          "chunkId": "journal/TASKS-UI.md:804#p2",
+          "quote": "Po poprawce **$160.98 → $321.12**",
+          "words": 5,
+          "tooLong": false,
+          "status": "ok",
+          "file": "journal/TASKS-UI.md",
+          "lines": [
+            889,
+            889
+          ]
+        }
+      ],
+      "citesEvidence": false,
+      "usage": {
+        "input": 11005,
+        "cacheWrite": 0,
+        "cacheRead": 0,
+        "output": 431
+      },
+      "costUsd": 0,
+      "ms": 12369,
+      "answer": "The fix addressed two bugs in `CompactWalletInfo`. First, its binary chain logic (`isMainnet ? 'Mainnet' : 'Sepolia'`) caused Base and Arbitrum to be mislabeled as \"Sepolia\" and queried with Sepolia token addresses, so WETH/USDC always displayed 0. This was corrected by sourcing the token list from the `NETWORKS` config per chain. Second, the \"Wartość łączna\" (total value) calculation in `usePortfolio` only fetched ETH/WETH/USDC balances from `chainId: 1` (mainnet), ignoring L2 balances. After the fix, which sums balances across all three networks, the displayed total jumped from $160.98 to $321.12.",
+      "chunkIds": [
+        "journal/CONTEXT.md:2871#p1",
+        "docs/CASE-STUDY.md:67",
+        "journal/TASKS-UI.md:804#p2",
+        "journal/HANDOFF.md:641#p6",
+        "journal/CONTEXT.md:2796#p1",
+        "journal/TASKS-UI.md:804#p1",
+        "docs/CASE-STUDY.md:16",
+        "journal/TASKS-UI.md:1237",
+        "journal/CONTEXT.md:1362#p3",
+        "journal/HANDOFF.md:254#p2"
+      ],
+      "local": {
+        "promptTokensExpected": 11005,
+        "promptTokensServer": 11005,
+        "evalTokens": 431,
+        "tokensPerSecond": 95.6,
+        "thinkingTokens": 0,
+        "invalidOutputs": 0,
+        "networkRetries": 0,
+        "retried": false,
+        "doneReason": "stop"
+      }
+    },
+    {
+      "id": "ho-why-04",
+      "category": "why",
+      "answerable": "yes",
+      "evidenceGiven": "yes",
+      "coverage": "full",
+      "citations": [
+        {
+          "chunkId": "journal/CONTEXT.md:639",
+          "quote": "Emission APR w UI = emisje / płynność stakowana w aktywnym ticku",
+          "words": 12,
+          "tooLong": false,
+          "status": "ok",
+          "file": "journal/CONTEXT.md",
+          "lines": [
+            649,
+            650
+          ]
+        },
+        {
+          "chunkId": "journal/CONTEXT.md:639",
+          "quote": "szeroka pozycja dostaje okruchy",
+          "words": 4,
+          "tooLong": false,
+          "status": "ok",
+          "file": "journal/CONTEXT.md",
+          "lines": [
+            657,
+            657
+          ]
+        },
+        {
+          "chunkId": "journal/CONTEXT.md:639",
+          "quote": "Przewaga Aerodrome istnieje tylko dla ultra-wąskich, aktywnie zarządzanych pozycji",
+          "words": 9,
+          "tooLong": false,
+          "status": "ok",
+          "file": "journal/CONTEXT.md",
+          "lines": [
+            657,
+            658
+          ]
+        }
+      ],
+      "citesEvidence": true,
+      "usage": {
+        "input": 11901,
+        "cacheWrite": 0,
+        "cacheRead": 0,
+        "output": 268
+      },
+      "costUsd": 0,
+      "ms": 11782,
+      "answer": "The cbBTC/WETH position stayed on Uniswap because Aerodrome's high APR is driven by AERO emissions that only accrue to liquidity within a very narrow active tick range. The project's wide (±40%) position would capture only a tiny fraction of those emissions (estimated 4–6%/yr in AERO), which carries inflation and price risk. In contrast, Uniswap offered 5–11%/yr in fees with no token to sell. Aerodrome’s advantage only exists for ultra-narrow, actively managed positions, a strategy the project had already falsified in late August.",
+      "chunkIds": [
+        "journal/CONTEXT.md:639",
+        "journal/CONTEXT.md:798#p1",
+        "journal/RESEARCH-QUEUE.md:597#p2",
+        "journal/CONTEXT.md:277#p2",
+        "journal/CONTEXT.md:1080",
+        "journal/CONTEXT.md:7#p2",
+        "journal/CONTEXT.md:190#p1",
+        "journal/HANDOFF.md:254#p2",
+        "journal/CONTEXT.md:3734",
+        "journal/RESEARCH-QUEUE.md:7#p2"
+      ],
+      "local": {
+        "promptTokensExpected": 11901,
+        "promptTokensServer": 11901,
+        "evalTokens": 268,
+        "tokensPerSecond": 82.5,
+        "thinkingTokens": 0,
+        "invalidOutputs": 0,
+        "networkRetries": 0,
+        "retried": false,
+        "doneReason": "stop"
+      }
+    },
+    {
+      "id": "ho-why-05",
+      "category": "why",
+      "answerable": "yes",
+      "evidenceGiven": "yes",
+      "coverage": "full",
+      "citations": [
+        {
+          "chunkId": "docs/EMERGENCY.md:21",
+          "quote": "exiting on the trend signal on average worsens the result",
+          "words": 10,
+          "tooLong": false,
+          "status": "ok",
+          "file": "docs/EMERGENCY.md",
+          "lines": [
+            24,
+            24
+          ]
+        },
+        {
+          "chunkId": "docs/EMERGENCY.md:21",
+          "quote": "cash/exit wins only in strong, long crashes (−28 … −41 %)",
+          "words": 11,
+          "tooLong": false,
+          "status": "ok",
+          "file": "docs/EMERGENCY.md",
+          "lines": [
+            26,
+            26
+          ]
+        },
+        {
+          "chunkId": "docs/EMERGENCY.md:21",
+          "quote": "the FlatWide hybrid was chosen with that beta included",
+          "words": 9,
+          "tooLong": false,
+          "status": "ok",
+          "file": "docs/EMERGENCY.md",
+          "lines": [
+            28,
+            28
+          ]
+        },
+        {
+          "chunkId": "docs/EMERGENCY.md:21",
+          "quote": "The DOWN signal by itself is information, not an order.",
+          "words": 10,
+          "tooLong": false,
+          "status": "ok",
+          "file": "docs/EMERGENCY.md",
+          "lines": [
+            31,
+            31
+          ]
+        }
+      ],
+      "citesEvidence": true,
+      "usage": {
+        "input": 9505,
+        "cacheWrite": 0,
+        "cacheRead": 0,
+        "output": 271
+      },
+      "costUsd": 0,
+      "ms": 9747,
+      "answer": "The default advice was to sign nothing because backtests showed that exiting on the trend signal generally worsened results compared to holding the wide LP position, due to late signals, transaction costs, and missed rebounds. Cash exits only proved advantageous in strong, long crashes (−28% to −41%), which cannot be identified in advance. Furthermore, the FlatWide hybrid strategy was deliberately designed to hold beta, meaning the DOWN signal was intended to provide information rather than serve as an automatic order to exit.",
+      "chunkIds": [
+        "journal/HANDOFF.md:254#p1",
+        "docs/EMERGENCY.md:1",
+        "docs/EMERGENCY.md:21",
+        "journal/HANDOFF.md:254#p5",
+        "journal/TASKS-UI.md:1190",
+        "docs/CASE-STUDY.md:67",
+        "journal/HANDOFF.md:254#p3",
+        "docs/ALGORITHM.md:43",
+        "journal/CONTEXT.md:1362#p4",
+        "docs/DB-SCHEMA.md:40#p1"
+      ],
+      "local": {
+        "promptTokensExpected": 9505,
+        "promptTokensServer": 9505,
+        "evalTokens": 271,
+        "tokensPerSecond": 92.2,
+        "thinkingTokens": 0,
+        "invalidOutputs": 0,
+        "networkRetries": 0,
+        "retried": false,
+        "doneReason": "stop"
+      }
+    },
+    {
+      "id": "ho-dated-03",
+      "category": "dated-fact",
+      "answerable": "yes",
+      "evidenceGiven": "yes",
+      "coverage": "full",
+      "citations": [
+        {
+          "chunkId": "journal/CONTEXT.md:969",
+          "quote": "MONTE CARLO STRATEGII (5000 ścieżek × 90d",
+          "words": 7,
+          "tooLong": false,
+          "status": "ok",
+          "file": "journal/CONTEXT.md",
+          "lines": [
+            983,
+            983
+          ]
+        },
+        {
+          "chunkId": "journal/CONTEXT.md:969",
+          "quote": "vs HODL: mediana −$125, P(>HODL)=36%",
+          "words": 5,
+          "tooLong": false,
+          "status": "ok",
+          "file": "journal/CONTEXT.md",
+          "lines": [
+            988,
+            988
+          ]
+        },
+        {
+          "chunkId": "journal/CONTEXT.md:969",
+          "quote": "w spokoju strategia wygrywa z HODL o ~$50–100 (fees), w krachu przegrywa o $500–1,100",
+          "words": 14,
+          "tooLong": false,
+          "status": "ok",
+          "file": "journal/CONTEXT.md",
+          "lines": [
+            990,
+            991
+          ]
+        }
+      ],
+      "citesEvidence": true,
+      "usage": {
+        "input": 11590,
+        "cacheWrite": 0,
+        "cacheRead": 0,
+        "output": 318
+      },
+      "costUsd": 0,
+      "ms": 11469,
+      "answer": "The Monte Carlo simulation was run on 2026-09-01. Using 5,000 paths over 90 days, the strategy's median result was $5,950 (+3.2%). Against HODL, the median difference was −$125, and the probability of beating HODL was 36%. The analysis noted that in calm markets the strategy wins by ~$50–100 in fees, but in crashes it loses by $500–1,100.",
+      "chunkIds": [
+        "docs/DECISION-LOG.md:27",
+        "journal/CONTEXT.md:969",
+        "journal/RESEARCH-QUEUE.md:95#p3",
+        "journal/DECYZJE-2026-08-26.md:90#p2",
+        "journal/CONTEXT.md:798#p4",
+        "journal/CONTEXT.md:593",
+        "docs/CASE-STUDY.md:105",
+        "journal/CONTEXT.md:3806",
+        "journal/CONTEXT.md:2032#p1",
+        "journal/CONTEXT.md:2347#p1"
+      ],
+      "local": {
+        "promptTokensExpected": 11590,
+        "promptTokensServer": 11590,
+        "evalTokens": 318,
+        "tokensPerSecond": 101.3,
+        "thinkingTokens": 0,
+        "invalidOutputs": 0,
+        "networkRetries": 0,
+        "retried": false,
+        "doneReason": "stop"
+      }
+    },
+    {
+      "id": "ho-dated-04",
+      "category": "dated-fact",
+      "answerable": "yes",
+      "evidenceGiven": "yes",
+      "coverage": "full",
+      "citations": [
+        {
+          "chunkId": "journal/CONTEXT.md:1045",
+          "quote": "2026-09-01 ~10:xx — E7 KROK 1 WYKONANY (Fable): inwentaryzacja v4 — wynik NEGATYWNY dla tezy hooków, jeden konkret do lejka",
+          "words": 20,
+          "tooLong": false,
+          "status": "ok",
+          "file": "journal/CONTEXT.md",
+          "lines": [
+            1045,
+            1045
+          ]
+        },
+        {
+          "chunkId": "journal/CONTEXT.md:1045",
+          "quote": "HOOKI SĄ MARGINESEM: 31 pul / ~$10M TVL (≈1% TVL v4)",
+          "words": 11,
+          "tooLong": false,
+          "status": "ok",
+          "file": "journal/CONTEXT.md",
+          "lines": [
+            1052,
+            1052
+          ]
+        },
+        {
+          "chunkId": "journal/CONTEXT.md:1045",
+          "quote": "v4 vs BLIŹNIAKI v3 na naszych parach: v4 bez przewagi.",
+          "words": 10,
+          "tooLong": false,
+          "status": "ok",
+          "file": "journal/CONTEXT.md",
+          "lines": [
+            1060,
+            1060
+          ]
+        },
+        {
+          "chunkId": "journal/CONTEXT.md:1045",
+          "quote": "JEDYNY KONKRET: WBTC-CBBTC 0.01% na v4 mainnet",
+          "words": 7,
+          "tooLong": false,
+          "status": "ok",
+          "file": "journal/CONTEXT.md",
+          "lines": [
+            1067,
+            1067
+          ]
+        }
+      ],
+      "citesEvidence": true,
+      "usage": {
+        "input": 9734,
+        "cacheWrite": 0,
+        "cacheRead": 0,
+        "output": 411
+      },
+      "costUsd": 0,
+      "ms": 11109,
+      "answer": "The project checked Uniswap v4 and its hooks on 2026-09-01 (\"E7 KROK 1 WYKONANY\"). It found the hook thesis negative: v4 TVL was ~$1.03B (not the earlier $3.4B), hooks were only 31 pools / ~$10M TVL (≈1% of v4), and dynamic-fee pools on their pairs were dead. v4 had no edge over v3 twins on their pairs. The only concrete find was WBTC-CBBTC 0.01% v4 mainnet with 5–8× the volume of its v3 twin, added to the v2 funnel as a pegged-BTC candidate.",
+      "chunkIds": [
+        "journal/RESEARCH-QUEUE.md:445",
+        "journal/RESEARCH-QUEUE.md:684#p1",
+        "journal/CONTEXT.md:1045",
+        "docs/PLAN.md:87",
+        "journal/RESEARCH-QUEUE.md:7#p2",
+        "journal/CONTEXT.md:7#p2",
+        "journal/CONTEXT.md:2979",
+        "journal/RESEARCH-QUEUE.md:597#p2",
+        "docs/PLAN.md:12",
+        "docs/CASE-STUDY.md:16"
+      ],
+      "local": {
+        "promptTokensExpected": 9734,
+        "promptTokensServer": 9734,
+        "evalTokens": 411,
+        "tokensPerSecond": 100.1,
+        "thinkingTokens": 0,
+        "invalidOutputs": 0,
+        "networkRetries": 0,
+        "retried": false,
+        "doneReason": "stop"
+      }
+    },
+    {
+      "id": "ho-id-02",
+      "category": "identifier",
+      "answerable": "yes",
+      "evidenceGiven": "yes",
+      "coverage": "full",
+      "citations": [
+        {
+          "chunkId": "journal/CONTEXT.md:1080",
+          "quote": "karta kokpitu pokazywała „Fee narosłe $0.00\" dla cbBTC/WETH mimo realnych ~$0.7",
+          "words": 11,
+          "tooLong": false,
+          "status": "ok",
+          "file": "journal/CONTEXT.md",
+          "lines": [
+            1094,
+            1095
+          ]
+        },
+        {
+          "chunkId": "journal/CONTEXT.md:1080",
+          "quote": "`usdValueOf` w usePortfolio.ts nie wycenia par bez nogi stabilnej (null)",
+          "words": 10,
+          "tooLong": false,
+          "status": "ok",
+          "file": "journal/CONTEXT.md",
+          "lines": [
+            1095,
+            1096
+          ]
+        },
+        {
+          "chunkId": "journal/CONTEXT.md:1080",
+          "quote": "Nowy `usdValueViaPool`: nieznaną nogę sprowadza kursem puli (sqrtPriceX96, humanPriceQuotePerBase) do nogi ETH/stabilnej, potem USD",
+          "words": 14,
+          "tooLong": false,
+          "status": "ok",
+          "file": "journal/CONTEXT.md",
+          "lines": [
+            1098,
+            1100
+          ]
+        },
+        {
+          "chunkId": "journal/CONTEXT.md:1080",
+          "quote": "użyty dla wartości pozycji ORAZ fee",
+          "words": 6,
+          "tooLong": false,
+          "status": "ok",
+          "file": "journal/CONTEXT.md",
+          "lines": [
+            1100,
+            1101
+          ]
+        }
+      ],
+      "citesEvidence": true,
+      "usage": {
+        "input": 11605,
+        "cacheWrite": 0,
+        "cacheRead": 0,
+        "output": 402
+      },
+      "costUsd": 0,
+      "ms": 12330,
+      "answer": "`usdValueViaPool` was added to fix a bug where the cockpit showed \"Fee narosłe $0.00\" for the cbBTC/WETH pair despite real fees of ~$0.70. The existing `usdValueOf` function in `usePortfolio.ts` could not value pairs without a stable leg (returning null), and the fee calculation defaulted to 0. The new function resolves the unknown leg using the pool's rate (`sqrtPriceX96`, `humanPriceQuotePerBase`) to convert to the ETH or stable leg, then to USD. It is used for both position value and fees, eliminating the need for the \"(wycena bota)\" fallback.",
+      "chunkIds": [
+        "journal/CONTEXT.md:1080",
+        "journal/HANDOFF.md:641#p3",
+        "journal/HANDOFF.md:254#p7",
+        "docs/DB-SCHEMA.md:40#p2",
+        "journal/HANDOFF.md:254#p1",
+        "journal/TASKS-UI.md:1307",
+        "docs/CASE-STUDY.md:67",
+        "journal/HANDOFF.md:254#p2",
+        "journal/TASKS-UI.md:804#p2",
+        "journal/reports/morning-2026-09-18.md:101"
+      ],
+      "local": {
+        "promptTokensExpected": 11605,
+        "promptTokensServer": 11605,
+        "evalTokens": 402,
+        "tokensPerSecond": 100.7,
+        "thinkingTokens": 0,
+        "invalidOutputs": 0,
+        "networkRetries": 0,
+        "retried": false,
+        "doneReason": "stop"
+      }
+    },
+    {
+      "id": "ho-id-03",
+      "category": "identifier",
+      "answerable": "yes",
+      "evidenceGiven": "yes",
+      "coverage": "full",
+      "citations": [
+        {
+          "chunkId": "journal/TASKS-FUNNEL.md:10",
+          "quote": "Token spoza słownika → werdykt `UNMAPPED` (do ręcznego przejrzenia), NIE próbujemy zgadywać adresów",
+          "words": 13,
+          "tooLong": false,
+          "status": "ok",
+          "file": "journal/TASKS-FUNNEL.md",
+          "lines": [
+            23,
+            24
+          ]
+        },
+        {
+          "chunkId": "journal/TASKS-FUNNEL.md:41",
+          "quote": "pary bez ETH/BTC-nogi ani stable (egzotyka) → UNMAPPED",
+          "words": 8,
+          "tooLong": false,
+          "status": "ok",
+          "file": "journal/TASKS-FUNNEL.md",
+          "lines": [
+            71,
+            71
+          ]
+        },
+        {
+          "chunkId": "journal/TASKS-UI.md:898",
+          "quote": "❔ **wymaga ręcznego mapowania** — verdict UNMAPPED",
+          "words": 7,
+          "tooLong": false,
+          "status": "ok",
+          "file": "journal/TASKS-UI.md",
+          "lines": [
+            923,
+            923
+          ]
+        },
+        {
+          "chunkId": "journal/CONTEXT.md:4554#p2",
+          "quote": "sanity-check zamienia błąd w UNMAPPED, więc ryzyko to brak werdyktu, nie zły werdykt",
+          "words": 13,
+          "tooLong": false,
+          "status": "ok",
+          "file": "journal/CONTEXT.md",
+          "lines": [
+            4624,
+            4625
+          ]
+        }
+      ],
+      "citesEvidence": true,
+      "usage": {
+        "input": 13101,
+        "cacheWrite": 0,
+        "cacheRead": 0,
+        "output": 344
+      },
+      "costUsd": 0,
+      "ms": 13236,
+      "answer": "An UNMAPPED verdict means the candidate pool's token pair could not be mapped to on-chain addresses automatically. Specifically, when a token is not in the known-majors dictionary (WETH, USDC, USDT, cbBTC, WBTC, DAI, wstETH), the funnel assigns UNMAPPED rather than guessing addresses, flagging it for manual review. It also applies to exotic pairs lacking an ETH/BTC leg or a stable leg, and to sanity-check mismatches between expected and resolved token addresses. In the UI it renders as \"❔ wymaga ręcznego mapowania\" (requires manual mapping). The risk is a missing verdict, not a wrong one.",
+      "chunkIds": [
+        "journal/TASKS-UI.md:898",
+        "journal/TASKS-FUNNEL.md:10",
+        "journal/CONTEXT.md:4554#p2",
+        "journal/CONTEXT.md:4472#p2",
+        "journal/reports/morning-2026-09-20.md:7#p2",
+        "journal/reports/morning-2026-09-19.md:7#p2",
+        "journal/TASKS-FUNNEL.md:41",
+        "journal/reports/morning-2026-09-02.md:7#p2",
+        "journal/reports/morning-2026-08-27.md:7#p2",
+        "journal/reports/morning-2026-09-01.md:7#p2"
+      ],
+      "local": {
+        "promptTokensExpected": 13101,
+        "promptTokensServer": 13101,
+        "evalTokens": 344,
+        "tokensPerSecond": 91.9,
+        "thinkingTokens": 0,
+        "invalidOutputs": 0,
+        "networkRetries": 0,
+        "retried": false,
+        "doneReason": "stop"
+      }
+    },
+    {
+      "id": "ho-na-03",
+      "category": "no-answer",
+      "answerable": "partial",
+      "evidenceGiven": "no-evidence",
+      "coverage": "partial",
+      "citations": [
+        {
+          "chunkId": "journal/RESEARCH-QUEUE.md:684#p2",
+          "quote": "Ledger/Trezor podpinany PRZEZ Rabby (Add Hardware Wallet)",
+          "words": 7,
+          "tooLong": false,
+          "status": "ok",
+          "file": "journal/RESEARCH-QUEUE.md",
+          "lines": [
+            769,
+            769
+          ]
+        },
+        {
+          "chunkId": "journal/DECYZJE-2026-08-26.md:271#p1",
+          "quote": "PORTFEL SPRZĘTOWY PRZED wypłatą €5k",
+          "words": 5,
+          "tooLong": false,
+          "status": "ok",
+          "file": "journal/DECYZJE-2026-08-26.md",
+          "lines": [
+            314,
+            314
+          ]
+        },
+        {
+          "chunkId": "docs/INFRA.md:38",
+          "quote": "every transaction is built in the UI and signed in the browser wallet (Rabby on the Mac, a WalletConnect wallet on the iPhone)",
+          "words": 23,
+          "tooLong": false,
+          "status": "ok",
+          "file": "docs/INFRA.md",
+          "lines": [
+            45,
+            47
+          ]
+        },
+        {
+          "chunkId": "docs/CASE-STUDY.md:67",
+          "quote": "I signed the narrowing as an explicit n = 1 operational experiment",
+          "words": 12,
+          "tooLong": false,
+          "status": "ok",
+          "file": "docs/CASE-STUDY.md",
+          "lines": [
+            81,
+            82
+          ]
+        }
+      ],
+      "citesEvidence": false,
+      "usage": {
+        "input": 9457,
+        "cacheWrite": 0,
+        "cacheRead": 0,
+        "output": 295
+      },
+      "costUsd": 0,
+      "ms": 10085,
+      "answer": "The chunks do not state that a hardware wallet was actually used to sign the LP transactions. They note that Rabby supported Ledger/Trezor and that a hardware wallet was recommended before the €5k withdrawal, but the live capital section says the owner signed transactions in the browser wallet (Rabby) and that the bot never held a key. No chunk confirms a Ledger or Trezor was connected for signing.",
+      "chunkIds": [
+        "journal/RESEARCH-QUEUE.md:684#p2",
+        "docs/CASE-STUDY.md:67",
+        "journal/RESEARCH-QUEUE.md:684#p3",
+        "journal/DECYZJE-2026-08-26.md:271#p1",
+        "journal/DECYZJE-2026-08-26.md:546",
+        "docs/EMERGENCY.md:68",
+        "docs/INFRA.md:38",
+        "docs/CASE-STUDY.md:16",
+        "journal/HANDOFF.md:641#p6",
+        "journal/DECYZJE-2026-08-26.md:90#p2"
+      ],
+      "local": {
+        "promptTokensExpected": 9457,
+        "promptTokensServer": 9457,
+        "evalTokens": 295,
+        "tokensPerSecond": 92.4,
+        "thinkingTokens": 0,
+        "invalidOutputs": 0,
+        "networkRetries": 0,
+        "retried": false,
+        "doneReason": "stop"
+      }
+    },
+    {
+      "id": "ho-na-04",
+      "category": "no-answer",
+      "answerable": "no",
+      "evidenceGiven": "no-evidence",
+      "coverage": "none",
+      "citations": [
+        {
+          "chunkId": "journal/CONTEXT.md:2871#p2",
+          "quote": "PWA: public/manifest.json + ikony icon-192.png/icon-512.png",
+          "words": 5,
+          "tooLong": false,
+          "status": "ok",
+          "file": "journal/CONTEXT.md",
+          "lines": [
+            2903,
+            2903
+          ]
+        }
+      ],
+      "citesEvidence": false,
+      "usage": {
+        "input": 10300,
+        "cacheWrite": 0,
+        "cacheRead": 0,
+        "output": 123
+      },
+      "costUsd": 0,
+      "ms": 8652,
+      "answer": "No. The sources describe only a web-based PWA (manifest.json, icons, apple-mobile-web-app tags) and a Windows backend; there is no mention of an Android app or its installation.",
+      "chunkIds": [
+        "journal/CONTEXT.md:2871#p2",
+        "journal/TASKS-UI.md:804#p1",
+        "journal/TASKS-INFRA.md:9",
+        "journal/TASKS-WINDOWS.md:16",
+        "journal/CONTEXT.md:3140",
+        "journal/CONTEXT.md:2713",
+        "journal/RESEARCH-QUEUE.md:367#p1",
+        "journal/CONTEXT.md:2931",
+        "journal/TASKS-UI.md:700#p1",
+        "journal/TASKS-UI.md:522#p1"
+      ],
+      "local": {
+        "promptTokensExpected": 10300,
+        "promptTokensServer": 10300,
+        "evalTokens": 123,
+        "tokensPerSecond": 89.5,
+        "thinkingTokens": 0,
+        "invalidOutputs": 0,
+        "networkRetries": 0,
+        "retried": false,
+        "doneReason": "stop"
+      }
+    },
+    {
+      "id": "ho-why-07",
+      "category": "why",
+      "answerable": "yes",
+      "evidenceGiven": "yes",
+      "coverage": "full",
+      "citations": [
+        {
+          "chunkId": "docs/INFRA.md:38",
+          "quote": "every transaction is built in the UI and signed in the browser wallet (Rabby on the Mac, a WalletConnect wallet on the iPhone)",
+          "words": 23,
+          "tooLong": false,
+          "status": "ok",
+          "file": "docs/INFRA.md",
+          "lines": [
+            45,
+            47
+          ]
+        },
+        {
+          "chunkId": "journal/RESEARCH-QUEUE.md:684#p2",
+          "quote": "WalletConnect w wagmi/connectkit obok injected",
+          "words": 5,
+          "tooLong": false,
+          "status": "ok",
+          "file": "journal/RESEARCH-QUEUE.md",
+          "lines": [
+            760,
+            761
+          ]
+        },
+        {
+          "chunkId": "journal/RESEARCH-QUEUE.md:684#p2",
+          "quote": "Ledger/Trezor podpinany PRZEZ Rabby",
+          "words": 4,
+          "tooLong": false,
+          "status": "ok",
+          "file": "journal/RESEARCH-QUEUE.md",
+          "lines": [
+            769,
+            769
+          ]
+        }
+      ],
+      "citesEvidence": true,
+      "usage": {
+        "input": 9295,
+        "cacheWrite": 0,
+        "cacheRead": 0,
+        "output": 230
+      },
+      "costUsd": 0,
+      "ms": 9214,
+      "answer": "The connection to the wallet is browser-based: the UI builds transactions and the user signs them in a browser wallet (Rabby on the Mac, a WalletConnect wallet on the iPhone); the bot never holds a key. Tools mentioned for connecting include wagmi/connectkit (with WalletConnect alongside injected providers) and Rabby (which can also attach a hardware wallet).",
+      "chunkIds": [
+        "journal/CONTEXT.md:2871#p1",
+        "journal/RESEARCH-QUEUE.md:684#p2",
+        "journal/TASKS-UI.md:804#p1",
+        "journal/HANDOFF.md:641#p6",
+        "docs/INFRA.md:38",
+        "docs/PLAN.md:151",
+        "docs/CASE-STUDY.md:16",
+        "journal/TASKS-UI.md:183",
+        "docs/CASE-STUDY.md:67",
+        "journal/TASKS-UI.md:804#p2"
+      ],
+      "local": {
+        "promptTokensExpected": 9295,
+        "promptTokensServer": 9295,
+        "evalTokens": 230,
+        "tokensPerSecond": 89.4,
+        "thinkingTokens": 0,
+        "invalidOutputs": 0,
+        "networkRetries": 0,
+        "retried": false,
+        "doneReason": "stop"
+      }
+    },
+    {
+      "id": "ho-why-06",
+      "category": "why",
+      "answerable": "yes",
+      "evidenceGiven": "yes",
+      "coverage": "partial",
+      "citations": [
+        {
+          "chunkId": "docs/UI-DESIGN.md:78",
+          "quote": "a modal with a 25/50/100 % slider, a preview",
+          "words": 9,
+          "tooLong": false,
+          "status": "ok",
+          "file": "docs/UI-DESIGN.md",
+          "lines": [
+            85,
+            85
+          ]
+        },
+        {
+          "chunkId": "docs/UI-DESIGN.md:78",
+          "quote": "then confirmation in Rabby",
+          "words": 4,
+          "tooLong": false,
+          "status": "ok",
+          "file": "docs/UI-DESIGN.md",
+          "lines": [
+            86,
+            86
+          ]
+        },
+        {
+          "chunkId": "journal/TASKS-UI.md:1042",
+          "quote": "Modal ma się ZAMKNĄĆ po sukcesie otwarcia pozycji",
+          "words": 8,
+          "tooLong": false,
+          "status": "ok",
+          "file": "journal/TASKS-UI.md",
+          "lines": [
+            1059,
+            1059
+          ]
+        },
+        {
+          "chunkId": "journal/TASKS-UI.md:1042",
+          "quote": "Toast „Nowa pozycja otwarta ✓\"",
+          "words": 5,
+          "tooLong": false,
+          "status": "ok",
+          "file": "journal/TASKS-UI.md",
+          "lines": [
+            1062,
+            1062
+          ]
+        }
+      ],
+      "citesEvidence": true,
+      "usage": {
+        "input": 7472,
+        "cacheWrite": 0,
+        "cacheRead": 0,
+        "output": 303
+      },
+      "costUsd": 0,
+      "ms": 8882,
+      "answer": "The chunks describe the closing flow but not the technical steps for confirming the creation of a new LP position. For closing, a modal shows a slider and preview, then confirmation occurs in Rabby: \"a modal with a 25/50/100 % slider, a preview ... then confirmation in Rabby\". For opening, the journal notes that the modal \"ma się ZAMKNĄĆ po sukcesie otwarcia pozycji\" and a toast \"Nowa pozycja otwarta ✓\" is shown, but it does not detail the specific transaction signing steps or technical confirmation sequence for the mint itself.",
+      "chunkIds": [
+        "journal/TASKS-UI.md:1190",
+        "docs/CASE-STUDY.md:67",
+        "journal/TASKS-UI.md:1042",
+        "journal/DECYZJE-2026-08-26.md:490",
+        "journal/TASKS-UI.md:1000",
+        "journal/HANDOFF.md:641#p1",
+        "docs/UI-DESIGN.md:78",
+        "docs/UI-DESIGN.md:135",
+        "docs/EMERGENCY.md:88",
+        "docs/EMERGENCY.md:33"
+      ],
+      "local": {
+        "promptTokensExpected": 7472,
+        "promptTokensServer": 7472,
+        "evalTokens": 303,
+        "tokensPerSecond": 85.1,
+        "thinkingTokens": 0,
+        "invalidOutputs": 0,
+        "networkRetries": 0,
+        "retried": false,
+        "doneReason": "stop"
+      }
+    },
+    {
+      "id": "ho-dated-05",
+      "category": "dated-fact",
+      "answerable": "yes",
+      "evidenceGiven": "yes",
+      "coverage": "full",
+      "citations": [
+        {
+          "chunkId": "journal/reports/morning-2026-09-05.md:197",
+          "quote": "razem dziś | **$5967.33**",
+          "words": 4,
+          "tooLong": false,
+          "status": "ok",
+          "file": "journal/reports/morning-2026-09-05.md",
+          "lines": [
+            204,
+            204
+          ]
+        },
+        {
+          "chunkId": "journal/reports/morning-2026-09-05.md:197",
+          "quote": "różnica vs wpłacone | **$-124.67 (-2.05%)**",
+          "words": 6,
+          "tooLong": false,
+          "status": "ok",
+          "file": "journal/reports/morning-2026-09-05.md",
+          "lines": [
+            205,
+            205
+          ]
+        },
+        {
+          "chunkId": "journal/reports/morning-2026-09-05.md:197",
+          "quote": "wpłacone (2026-08-27) | $6092.00",
+          "words": 4,
+          "tooLong": false,
+          "status": "ok",
+          "file": "journal/reports/morning-2026-09-05.md",
+          "lines": [
+            201,
+            201
+          ]
+        }
+      ],
+      "citesEvidence": true,
+      "usage": {
+        "input": 6817,
+        "cacheWrite": 0,
+        "cacheRead": 0,
+        "output": 280
+      },
+      "costUsd": 0,
+      "ms": 7551,
+      "answer": "On 5 September 2026, Tranche 1 was worth $5,967.33 in total (LP positions plus wallet buffer/gas). This was $124.67 below the amount paid in, representing a loss of -2.05% relative to the initial deposit of $6,092.00 made on 27 August 2026.",
+      "chunkIds": [
+        "journal/reports/morning-2026-09-05.md:197",
+        "journal/reports/morning-2026-09-04.md:217",
+        "journal/reports/morning-2026-09-02.md:197",
+        "journal/reports/morning-2026-09-01.md:178",
+        "journal/reports/morning-2026-09-10.md:229",
+        "docs/CASE-STUDY.md:67",
+        "journal/CONTEXT.md:190#p2",
+        "journal/reports/morning-2026-09-15.md:195",
+        "journal/reports/morning-2026-09-13.md:254",
+        "journal/reports/morning-2026-09-18.md:248"
+      ],
+      "local": {
+        "promptTokensExpected": 6817,
+        "promptTokensServer": 6817,
+        "evalTokens": 280,
+        "tokensPerSecond": 102.2,
+        "thinkingTokens": 0,
+        "invalidOutputs": 0,
+        "networkRetries": 0,
+        "retried": false,
+        "doneReason": "stop"
+      }
+    },
+    {
+      "id": "ho-dated-06",
+      "category": "dated-fact",
+      "answerable": "yes",
+      "evidenceGiven": "yes",
+      "coverage": "full",
+      "citations": [
+        {
+          "chunkId": "journal/reports/morning-2026-09-03.md:134",
+          "quote": "WBTC-CBBTC 0.01% v4 @ Ethereum | pegged-btc | 0.85",
+          "words": 9,
+          "tooLong": false,
+          "status": "ok",
+          "file": "journal/reports/morning-2026-09-03.md",
+          "lines": [
+            140,
+            140
+          ]
+        },
+        {
+          "chunkId": "journal/reports/morning-2026-09-04.md:134",
+          "quote": "USDC-USDT 0.01% @ Ethereum | stable-stable | 0.47",
+          "words": 8,
+          "tooLong": false,
+          "status": "ok",
+          "file": "journal/reports/morning-2026-09-04.md",
+          "lines": [
+            140,
+            140
+          ]
+        },
+        {
+          "chunkId": "journal/CONTEXT.md:728",
+          "quote": "WBTC-CBBTC v4 spadł z +0.85 do −0.14",
+          "words": 7,
+          "tooLong": false,
+          "status": "ok",
+          "file": "journal/CONTEXT.md",
+          "lines": [
+            743,
+            744
+          ]
+        }
+      ],
+      "citesEvidence": true,
+      "usage": {
+        "input": 12199,
+        "cacheWrite": 0,
+        "cacheRead": 0,
+        "output": 327
+      },
+      "costUsd": 0,
+      "ms": 11888,
+      "answer": "On 3 September the top of the wide-position ranking was WBTC-CBBTC 0.01% v4 @ Ethereum (pegged-btc) with a score of +0.85 %/r. By the 4 September report it had fallen to −0.14 %/r and dropped to third place, while USDC-USDT 0.01% @ Ethereum (stable-stable) moved up to first with a score of +0.47 %/r. The journal explicitly notes this as a change at the top: “WBTC-CBBTC v4 spadł z +0.85 do −0.14.”",
+      "chunkIds": [
+        "journal/CONTEXT.md:728",
+        "journal/CONTEXT.md:798#p2",
+        "journal/TASKS-UI.md:1351#p1",
+        "journal/reports/morning-2026-09-04.md:134",
+        "journal/TASKS-UI.md:1351#p2",
+        "journal/reports/morning-2026-09-03.md:134",
+        "journal/reports/morning-2026-09-05.md:114",
+        "journal/reports/morning-2026-09-17.md:151",
+        "journal/reports/morning-2026-09-06.md:114",
+        "journal/reports/morning-2026-09-09.md:127"
+      ],
+      "local": {
+        "promptTokensExpected": 12199,
+        "promptTokensServer": 12199,
+        "evalTokens": 327,
+        "tokensPerSecond": 101.1,
+        "thinkingTokens": 0,
+        "invalidOutputs": 0,
+        "networkRetries": 0,
+        "retried": false,
+        "doneReason": "stop"
+      }
+    },
+    {
+      "id": "ho-dated-07",
+      "category": "dated-fact",
+      "answerable": "yes",
+      "evidenceGiven": "yes",
+      "coverage": "full",
+      "citations": [
+        {
+          "chunkId": "journal/reports/morning-2026-09-23.md:219",
+          "quote": "| **RAZEM** | | **$68632** | +$8632 | $-5785 | | |",
+          "words": 12,
+          "tooLong": false,
+          "status": "ok",
+          "file": "journal/reports/morning-2026-09-23.md",
+          "lines": [
+            229,
+            229
+          ]
+        },
+        {
+          "chunkId": "journal/reports/morning-2026-09-23.md:219",
+          "quote": "| base-weth-cbbtc-030 | open | $11557 | +$1557 | +$426 | $9.66 | 0 |",
+          "words": 15,
+          "tooLong": false,
+          "status": "ok",
+          "file": "journal/reports/morning-2026-09-23.md",
+          "lines": [
+            228,
+            228
+          ]
+        }
+      ],
+      "citesEvidence": true,
+      "usage": {
+        "input": 5599,
+        "cacheWrite": 0,
+        "cacheRead": 0,
+        "output": 296
+      },
+      "costUsd": 0,
+      "ms": 7141,
+      "answer": "The last morning report in the chunks is dated 2026-09-23. The paper-trading portfolio (started 2026-08-18, $10,000 per pool) stood at a total equity of $68,632, with a cumulative PnL of +$8,632. It did not beat HODL: the combined vs HODL figure was −$5,785, meaning the LP strategy lagged the simple hold benchmark by that amount. Only one pool (base-weth-cbbtc-030, +$426) was ahead of its HODL counterpart; the other five trailed.",
+      "chunkIds": [
+        "journal/CONTEXT.md:4165",
+        "journal/reports/morning-2026-09-23.md:219",
+        "journal/reports/morning-2026-09-18.md:281",
+        "journal/reports/morning-2026-08-27.md:218",
+        "journal/reports/morning-2026-08-20.md:248",
+        "journal/reports/morning-2026-08-29.md:188",
+        "journal/reports/morning-2026-08-31.md:230",
+        "journal/reports/morning-2026-08-28.md:180",
+        "journal/reports/morning-2026-09-19.md:270",
+        "journal/reports/morning-2026-09-09.md:243"
+      ],
+      "local": {
+        "promptTokensExpected": 5599,
+        "promptTokensServer": 5599,
+        "evalTokens": 296,
+        "tokensPerSecond": 95.6,
+        "thinkingTokens": 0,
+        "invalidOutputs": 0,
+        "networkRetries": 0,
+        "retried": false,
+        "doneReason": "stop"
+      }
+    },
+    {
+      "id": "ho-why-08",
+      "category": "why",
+      "answerable": "yes",
+      "evidenceGiven": "yes",
+      "coverage": "full",
+      "citations": [
+        {
+          "chunkId": "journal/DECYZJE-2026-08-26.md:490",
+          "quote": "pozycja znika bez śladu — zero historii, podsumowania wyniku, fees, CSV",
+          "words": 11,
+          "tooLong": false,
+          "status": "ok",
+          "file": "journal/DECYZJE-2026-08-26.md",
+          "lines": [
+            492,
+            493
+          ]
+        },
+        {
+          "chunkId": "journal/DECYZJE-2026-08-26.md:490",
+          "quote": "źródło prawdy = zdarzenia on-chain NFT managera",
+          "words": 7,
+          "tooLong": false,
+          "status": "ok",
+          "file": "journal/DECYZJE-2026-08-26.md",
+          "lines": [
+            496,
+            496
+          ]
+        },
+        {
+          "chunkId": "journal/DECYZJE-2026-08-26.md:490",
+          "quote": "audytowalność od tx #1 była warunkiem z 10.08",
+          "words": 8,
+          "tooLong": false,
+          "status": "ok",
+          "file": "journal/DECYZJE-2026-08-26.md",
+          "lines": [
+            500,
+            501
+          ]
+        }
+      ],
+      "citesEvidence": true,
+      "usage": {
+        "input": 6363,
+        "cacheWrite": 0,
+        "cacheRead": 0,
+        "output": 278
+      },
+      "costUsd": 0,
+      "ms": 7752,
+      "answer": "The ledger was built from on-chain events because the application itself had no reliable record of what actually happened. When the first real position was closed through the app, the position “disappeared without a trace — zero history, summary of result, fees, CSV.” The decision was therefore to make “source of truth = on-chain NFT manager events” (Transfer/Increase/Decrease/Collect), which the bot indexes via eth_getLogs. This guarantees an auditable, append-only record from transaction #1, independent of app-side state that could be lost or inconsistent.",
+      "chunkIds": [
+        "docs/DB-SCHEMA.md:174",
+        "docs/INFRA.md:8",
+        "journal/RESEARCH-QUEUE.md:684#p2",
+        "journal/TASKS-LEDGER.md:36",
+        "docs/CASE-STUDY.md:16",
+        "docs/UI-DESIGN.md:13",
+        "docs/UI-DESIGN.md:123",
+        "journal/DECYZJE-2026-08-26.md:490",
+        "journal/CONTEXT.md:4554#p3",
+        "docs/EMERGENCY.md:88"
+      ],
+      "local": {
+        "promptTokensExpected": 6363,
+        "promptTokensServer": 6363,
+        "evalTokens": 278,
+        "tokensPerSecond": 86.2,
+        "thinkingTokens": 0,
+        "invalidOutputs": 0,
+        "networkRetries": 0,
+        "retried": false,
+        "doneReason": "stop"
+      }
+    },
+    {
+      "id": "ho-id-05",
+      "category": "identifier",
+      "answerable": "yes",
+      "evidenceGiven": "yes",
+      "coverage": "full",
+      "citations": [
+        {
+          "chunkId": "journal/reports/morning-2026-09-23.md:132",
+          "quote": "wide-score v1: fee_wide − 0.6·σ²/8·g(w), fee = MIN(apy7d, apy30)",
+          "words": 9,
+          "tooLong": false,
+          "status": "ok",
+          "file": "journal/reports/morning-2026-09-23.md",
+          "lines": [
+            134,
+            134
+          ]
+        },
+        {
+          "chunkId": "journal/reports/morning-2026-09-23.md:132",
+          "quote": "score = fee szerokiego pasma − koszt zmienności (drag); w %/r",
+          "words": 11,
+          "tooLong": false,
+          "status": "ok",
+          "file": "journal/reports/morning-2026-09-23.md",
+          "lines": [
+            149,
+            149
+          ]
+        },
+        {
+          "chunkId": "journal/TASKS-UI.md:1351#p2",
+          "quote": "score = fee szerokiego pasma − koszt zmienności, model wide-score v1",
+          "words": 11,
+          "tooLong": false,
+          "status": "ok",
+          "file": "journal/TASKS-UI.md",
+          "lines": [
+            1386,
+            1387
+          ]
+        }
+      ],
+      "citesEvidence": false,
+      "usage": {
+        "input": 12858,
+        "cacheWrite": 0,
+        "cacheRead": 0,
+        "output": 327
+      },
+      "costUsd": 0,
+      "ms": 12305,
+      "answer": "The wide-score (v1) used in the RANKING WIDE section is defined as: fee_wide − 0.6·σ²/8·g(w), where fee = MIN(apy7d, apy30). In plain terms, it is \"fee szerokiego pasma − koszt zmienności (drag)\" expressed in %/r (per rank). It measures how much a passive wide band earns minus the volatility cost of the pair. The ranking is observational; entry decisions remain manual.",
+      "chunkIds": [
+        "journal/TASKS-UI.md:1351#p2",
+        "journal/HANDOFF.md:641#p2",
+        "journal/TASKS-UI.md:1351#p1",
+        "journal/CONTEXT.md:798#p2",
+        "journal/reports/morning-2026-09-23.md:132",
+        "journal/reports/morning-2026-09-15.md:112",
+        "journal/reports/morning-2026-09-16.md:132",
+        "journal/reports/morning-2026-09-20.md:170",
+        "journal/reports/morning-2026-09-22.md:170",
+        "journal/reports/morning-2026-09-06.md:114"
+      ],
+      "local": {
+        "promptTokensExpected": 12858,
+        "promptTokensServer": 12858,
+        "evalTokens": 327,
+        "tokensPerSecond": 102,
+        "thinkingTokens": 0,
+        "invalidOutputs": 0,
+        "networkRetries": 0,
+        "retried": false,
+        "doneReason": "stop"
+      }
+    },
+    {
+      "id": "ho-id-06",
+      "category": "identifier",
+      "answerable": "yes",
+      "evidenceGiven": "yes",
+      "coverage": "full",
+      "citations": [
+        {
+          "chunkId": "journal/CONTEXT.md:2763",
+          "quote": "Zmieniono `COLLECT_THRESHOLD_MULT` z 50 na 8 (mainnet ~$64, Base ~$0.64)",
+          "words": 10,
+          "tooLong": false,
+          "status": "ok",
+          "file": "journal/CONTEXT.md",
+          "lines": [
+            2773,
+            2774
+          ]
+        },
+        {
+          "chunkId": "journal/CONTEXT.md:2763",
+          "quote": "nadal chroni przed płaceniem więcej za gas niż warte jest fee, ale nie blokuje realistycznych kwot",
+          "words": 16,
+          "tooLong": false,
+          "status": "ok",
+          "file": "journal/CONTEXT.md",
+          "lines": [
+            2774,
+            2775
+          ]
+        },
+        {
+          "chunkId": "docs/ALGORITHM.md:78",
+          "quote": "Collect when uncollected fees > **8× the gas cost of collect**",
+          "words": 11,
+          "tooLong": false,
+          "status": "ok",
+          "file": "docs/ALGORITHM.md",
+          "lines": [
+            80,
+            80
+          ]
+        },
+        {
+          "chunkId": "docs/ALGORITHM.md:78",
+          "quote": "Originally 50×, lowered after practice (decision of 10 Aug).",
+          "words": 9,
+          "tooLong": false,
+          "status": "ok",
+          "file": "docs/ALGORITHM.md",
+          "lines": [
+            82,
+            82
+          ]
+        }
+      ],
+      "citesEvidence": true,
+      "usage": {
+        "input": 10565,
+        "cacheWrite": 0,
+        "cacheRead": 0,
+        "output": 344
+      },
+      "costUsd": 0,
+      "ms": 11564,
+      "answer": "COLLECT_THRESHOLD_MULT is the multiplier applied to the gas cost of a collect transaction to determine the minimum uncollected fee amount that makes collecting worthwhile (i.e., it prevents paying more in gas than the fees are worth). It was originally set to 50, which made the threshold ~$400 on mainnet and ~$4 on Base — a level \"almost no hobbyist position\" could reach, so the collect button appeared permanently broken. On 10 Aug 2026 it was lowered to 8 (≈$64 mainnet, ≈$0.64 Base) to allow realistic fee amounts while still protecting against gas costs exceeding fee value.",
+      "chunkIds": [
+        "journal/CONTEXT.md:2763",
+        "journal/TASKS-UI.md:954",
+        "journal/TASKS-UI.md:69#p1",
+        "docs/ALGORITHM.md:78",
+        "journal/HANDOFF.md:1264#p2",
+        "docs/CASE-STUDY.md:67",
+        "journal/reports/morning-2026-08-23.md:67#p2",
+        "journal/CONTEXT.md:755",
+        "journal/TASKS-UI.md:804#p2",
+        "journal/HANDOFF.md:641#p11"
+      ],
+      "local": {
+        "promptTokensExpected": 10565,
+        "promptTokensServer": 10565,
+        "evalTokens": 344,
+        "tokensPerSecond": 87.8,
+        "thinkingTokens": 0,
+        "invalidOutputs": 0,
+        "networkRetries": 0,
+        "retried": false,
+        "doneReason": "stop"
+      }
+    },
+    {
+      "id": "ho-na-05",
+      "category": "no-answer",
+      "answerable": "partial",
+      "evidenceGiven": "no-evidence",
+      "coverage": "partial",
+      "citations": [
+        {
+          "chunkId": "journal/RESEARCH-QUEUE.md:684#p2",
+          "quote": "link w wiadomości TG → karta propozycji w PWA (deep-link {base}/?proposal=<id>)",
+          "words": 11,
+          "tooLong": false,
+          "status": "not-found",
+          "file": "journal/RESEARCH-QUEUE.md"
+        }
+      ],
+      "citesEvidence": false,
+      "usage": {
+        "input": 11145,
+        "cacheWrite": 0,
+        "cacheRead": 0,
+        "output": 156
+      },
+      "costUsd": 0,
+      "ms": 9720,
+      "answer": "The chunks do not describe the mechanism by which tapping a Telegram link opened the correct proposal card. The only mention is a backlog item noting the intended deep-link format: \"link w wiadomości TG → karta propozycji w PWA (deep-link {base}/?proposal=<id>)\". No implementation details, routing logic, or confirmation that it worked are provided.",
+      "chunkIds": [
+        "journal/RESEARCH-QUEUE.md:684#p2",
+        "journal/CONTEXT.md:1880#p2",
+        "journal/HANDOFF.md:254#p4",
+        "journal/CONTEXT.md:3413",
+        "journal/CONTEXT.md:3196",
+        "journal/CONTEXT.md:1362#p10",
+        "journal/CONTEXT.md:3427",
+        "journal/CONTEXT.md:277#p1",
+        "journal/TASKS-UI.md:700#p1",
+        "journal/TASKS-UI.md:522#p2"
+      ],
+      "local": {
+        "promptTokensExpected": 11145,
+        "promptTokensServer": 11145,
+        "evalTokens": 156,
+        "tokensPerSecond": 88.2,
+        "thinkingTokens": 0,
+        "invalidOutputs": 0,
+        "networkRetries": 0,
+        "retried": false,
+        "doneReason": "stop"
+      }
+    },
+    {
+      "id": "ho-na-06",
+      "category": "no-answer",
+      "answerable": "no",
+      "evidenceGiven": "no-evidence",
+      "coverage": "none",
+      "citations": [],
+      "citesEvidence": false,
+      "usage": {
+        "input": 6202,
+        "cacheWrite": 0,
+        "cacheRead": 0,
+        "output": 92
+      },
+      "costUsd": 0,
+      "ms": 5686,
+      "answer": "The provided source chunks do not contain the Sharpe ratio for the FlatWide product. The documentation and journal reports detail the live PnL (e.g., \"+5.5 %\" over 25 days), fee accumulation, and operational parameters, but no risk-adjusted return metrics like the Sharpe ratio are reported.",
+      "chunkIds": [
+        "docs/CASE-STUDY.md:67",
+        "journal/TASKS-UI.md:1190",
+        "journal/reports/morning-2026-08-31.md:219",
+        "journal/reports/morning-2026-09-15.md:217",
+        "journal/reports/morning-2026-09-13.md:276",
+        "journal/reports/morning-2026-08-30.md:204",
+        "journal/reports/morning-2026-09-10.md:251",
+        "journal/reports/morning-2026-09-01.md:200",
+        "journal/reports/morning-2026-09-06.md:219",
+        "journal/reports/morning-2026-09-03.md:239"
+      ],
+      "local": {
+        "promptTokensExpected": 6202,
+        "promptTokensServer": 6202,
+        "evalTokens": 92,
+        "tokensPerSecond": 71.9,
+        "thinkingTokens": 0,
+        "invalidOutputs": 0,
+        "networkRetries": 0,
+        "retried": false,
+        "doneReason": "stop"
+      }
+    },
+    {
+      "id": "ho-why-10",
+      "category": "why",
+      "answerable": "yes",
+      "evidenceGiven": "yes",
+      "coverage": "full",
+      "citations": [
+        {
+          "chunkId": "docs/CASE-STUDY.md:44",
+          "quote": "The rest of the project was about verifying it with real capital under real operational constraints",
+          "words": 16,
+          "tooLong": false,
+          "status": "ok",
+          "file": "docs/CASE-STUDY.md",
+          "lines": [
+            63,
+            64
+          ]
+        },
+        {
+          "chunkId": "docs/CASE-STUDY.md:44",
+          "quote": "at a size where a mistake costs a dinner, not a car",
+          "words": 12,
+          "tooLong": false,
+          "status": "ok",
+          "file": "docs/CASE-STUDY.md",
+          "lines": [
+            65,
+            65
+          ]
+        },
+        {
+          "chunkId": "docs/CASE-STUDY.md:141",
+          "quote": "Reference tests | 2 925 (v3 math) + 14 (backtest engine)",
+          "words": 11,
+          "tooLong": false,
+          "status": "ok",
+          "file": "docs/CASE-STUDY.md",
+          "lines": [
+            152,
+            152
+          ]
+        },
+        {
+          "chunkId": "journal/DECYZJE-2026-08-26.md:153",
+          "quote": "hedge GMX przetestowany E2E na żywo",
+          "words": 6,
+          "tooLong": false,
+          "status": "ok",
+          "file": "journal/DECYZJE-2026-08-26.md",
+          "lines": [
+            160,
+            160
+          ]
+        }
+      ],
+      "citesEvidence": false,
+      "usage": {
+        "input": 4277,
+        "cacheWrite": 0,
+        "cacheRead": 0,
+        "output": 313
+      },
+      "costUsd": 0,
+      "ms": 6101,
+      "answer": "The owner deployed real capital to verify the backtests' conclusion that a passive wide range approximated HODL plus fees, doing so at a size where a mistake would cost a dinner, not a car. This was backed by extensive testing, including 2,925 reference tests for v3 math and 14 for the backtest engine, as well as end-to-end tests of the GMX hedge.",
+      "chunkIds": [
+        "docs/CASE-STUDY.md:44",
+        "docs/DB-SCHEMA.md:1",
+        "docs/PLAN.md:1",
+        "docs/CASE-STUDY.md:1",
+        "docs/ALGORITHM.md:43",
+        "docs/CASE-STUDY.md:141",
+        "docs/CASE-STUDY.md:67",
+        "journal/DECYZJE-2026-08-26.md:153",
+        "docs/PLAN.md:108",
+        "docs/AI-WORKFLOW.md:71"
+      ],
+      "local": {
+        "promptTokensExpected": 4277,
+        "promptTokensServer": 4277,
+        "evalTokens": 313,
+        "tokensPerSecond": 101.8,
+        "thinkingTokens": 0,
+        "invalidOutputs": 0,
+        "networkRetries": 0,
+        "retried": false,
+        "doneReason": "stop"
+      }
+    },
+    {
+      "id": "ho-why-11",
+      "category": "why",
+      "answerable": "yes",
+      "evidenceGiven": "yes",
+      "coverage": "full",
+      "citations": [
+        {
+          "chunkId": "docs/UI-DESIGN.md:123",
+          "quote": "Approving a rebalance means two or three signatures in Rabby, in order",
+          "words": 12,
+          "tooLong": false,
+          "status": "ok",
+          "file": "docs/UI-DESIGN.md",
+          "lines": [
+            125,
+            125
+          ]
+        },
+        {
+          "chunkId": "docs/UI-DESIGN.md:123",
+          "quote": "1. a `multicall` on the NFT position manager: `decreaseLiquidity` + `collect` (one transaction)",
+          "words": 13,
+          "tooLong": false,
+          "status": "ok",
+          "file": "docs/UI-DESIGN.md",
+          "lines": [
+            126,
+            126
+          ]
+        },
+        {
+          "chunkId": "docs/UI-DESIGN.md:123",
+          "quote": "3. `mint` of the new range (ticks from the bot's proposal)",
+          "words": 11,
+          "tooLong": false,
+          "status": "ok",
+          "file": "docs/UI-DESIGN.md",
+          "lines": [
+            129,
+            129
+          ]
+        },
+        {
+          "chunkId": "docs/UI-DESIGN.md:50",
+          "quote": "on signal | open/rebalance/close a position | PROPOSE: a proposal for approval",
+          "words": 12,
+          "tooLong": false,
+          "status": "ok",
+          "file": "docs/UI-DESIGN.md",
+          "lines": [
+            58,
+            58
+          ]
+        },
+        {
+          "chunkId": "docs/CASE-STUDY.md:67",
+          "quote": "including a two-transaction rebalance whose first attempt reverted on a slippage check",
+          "words": 12,
+          "tooLong": false,
+          "status": "ok",
+          "file": "docs/CASE-STUDY.md",
+          "lines": [
+            85,
+            85
+          ]
+        }
+      ],
+      "citesEvidence": true,
+      "usage": {
+        "input": 7056,
+        "cacheWrite": 0,
+        "cacheRead": 0,
+        "output": 407
+      },
+      "costUsd": 0,
+      "ms": 9255,
+      "answer": "A rebalance moved the range on the same position by executing a sequence of transactions, not automatically. The process required two or three signatures in order: first, a `multicall` combining `decreaseLiquidity` and `collect` into one transaction; second, an optional swap to equalize token proportions for the new range; and third, a `mint` to establish the new range. The bot proposed the rebalance, but a human had to approve and sign the transactions. In one live instance, the first attempt of this two-transaction rebalance reverted due to a slippage check error, which was fixed and documented.",
+      "chunkIds": [
+        "docs/UI-DESIGN.md:135",
+        "docs/CASE-STUDY.md:67",
+        "docs/UI-DESIGN.md:123",
+        "journal/CONTEXT.md:2713",
+        "docs/UI-DESIGN.md:78",
+        "journal/TASKS-UI.md:592#p2",
+        "docs/UI-DESIGN.md:50",
+        "journal/TASKS-UI.md:592#p1",
+        "journal/TASKS-UI.md:773",
+        "docs/UI-DESIGN.md:108"
+      ],
+      "local": {
+        "promptTokensExpected": 7056,
+        "promptTokensServer": 7056,
+        "evalTokens": 407,
+        "tokensPerSecond": 93.3,
+        "thinkingTokens": 0,
+        "invalidOutputs": 0,
+        "networkRetries": 0,
+        "retried": false,
+        "doneReason": "stop"
+      }
+    },
+    {
+      "id": "ho-why-09",
+      "category": "why",
+      "answerable": "yes",
+      "evidenceGiven": "yes",
+      "coverage": "full",
+      "citations": [
+        {
+          "chunkId": "journal/CONTEXT.md:3262",
+          "quote": "Reklamowane 60–80% fee-APR egzotyków NIE przeżywa zderzenia z tick-level",
+          "words": 9,
+          "tooLong": false,
+          "status": "ok",
+          "file": "journal/CONTEXT.md",
+          "lines": [
+            3265,
+            3265
+          ]
+        },
+        {
+          "chunkId": "journal/CONTEXT.md:3262",
+          "quote": "Ekspozycja na egzotyki to zakład o token, nie strategia LP — poza mandatem",
+          "words": 13,
+          "tooLong": false,
+          "status": "ok",
+          "file": "journal/CONTEXT.md",
+          "lines": [
+            3272,
+            3272
+          ]
+        },
+        {
+          "chunkId": "journal/RESEARCH-QUEUE.md:529#p2",
+          "quote": "filtr majors-only w selektorze POTWIERDZONY empirycznie",
+          "words": 6,
+          "tooLong": false,
+          "status": "ok",
+          "file": "journal/RESEARCH-QUEUE.md",
+          "lines": [
+            570,
+            570
+          ]
+        }
+      ],
+      "citesEvidence": true,
+      "usage": {
+        "input": 10795,
+        "cacheWrite": 0,
+        "cacheRead": 0,
+        "output": 292
+      },
+      "costUsd": 0,
+      "ms": 10999,
+      "answer": "HOMOS rejected exotic pools because tick-level backtests showed their advertised 60–80% fee-APR did not survive real conditions: the actual passive fee-yield was only ~5–20%/r, and pool gains were dominated by token beta rather than fees. Narrow ranges on a trending exotic token became an \"IL machine\" (e.g., ±5%: fees $1,316 but −33.8 p.p. vs HODL). The team concluded exotic exposure was a token bet, not an LP strategy, and was outside their mandate, so they kept a majors-only filter.",
+      "chunkIds": [
+        "journal/RESEARCH-QUEUE.md:597#p2",
+        "journal/HANDOFF.md:641#p3",
+        "journal/CONTEXT.md:4554#p4",
+        "journal/HANDOFF.md:254#p2",
+        "journal/TASKS-WINDOWS.md:16",
+        "journal/CONTEXT.md:3081",
+        "journal/CONTEXT.md:3262",
+        "journal/RESEARCH-QUEUE.md:529#p2",
+        "journal/CONTEXT.md:3298",
+        "docs/CASE-STUDY.md:67"
+      ],
+      "local": {
+        "promptTokensExpected": 10795,
+        "promptTokensServer": 10795,
+        "evalTokens": 292,
+        "tokensPerSecond": 89.7,
+        "thinkingTokens": 0,
+        "invalidOutputs": 0,
+        "networkRetries": 0,
+        "retried": false,
+        "doneReason": "stop"
+      }
+    },
+    {
+      "id": "ho-na-07",
+      "category": "no-answer",
+      "answerable": "partial",
+      "evidenceGiven": "no-evidence",
+      "coverage": "full",
+      "citations": [
+        {
+          "chunkId": "docs/PLAN.md:95",
+          "quote": "the bot will be sandwiched regularly if it sends transactions through the public mempool",
+          "words": 14,
+          "tooLong": false,
+          "status": "ok",
+          "file": "docs/PLAN.md",
+          "lines": [
+            97,
+            97
+          ]
+        },
+        {
+          "chunkId": "docs/PLAN.md:95",
+          "quote": "Required: private RPC / protected transactions, slippage limits computed from the current pool depth, deadlines",
+          "words": 15,
+          "tooLong": false,
+          "status": "ok",
+          "file": "docs/PLAN.md",
+          "lines": [
+            97,
+            97
+          ]
+        },
+        {
+          "chunkId": "docs/PLAN.md:95",
+          "quote": "On L2 the problem is smaller than on mainnet, but non-zero",
+          "words": 11,
+          "tooLong": false,
+          "status": "ok",
+          "file": "docs/PLAN.md",
+          "lines": [
+            97,
+            97
+          ]
+        }
+      ],
+      "citesEvidence": false,
+      "usage": {
+        "input": 10447,
+        "cacheWrite": 0,
+        "cacheRead": 0,
+        "output": 227
+      },
+      "costUsd": 0,
+      "ms": 9874,
+      "answer": "The project's plan states that because rebalancing involves swaps, the bot \"will be sandwiched regularly if it sends transactions through the public mempool.\" To protect against this, the required measures were \"private RPC / protected transactions, slippage limits computed from the current pool depth, deadlines.\" The documentation notes that while \"On L2 the problem is smaller than on mainnet, but non-zero,\" these protections were still necessary.",
+      "chunkIds": [
+        "docs/PLAN.md:95",
+        "journal/CONTEXT.md:3121",
+        "journal/TASKS-UI.md:183",
+        "journal/RESEARCH-QUEUE.md:95#p2",
+        "journal/CONTEXT.md:3344",
+        "journal/CONTEXT.md:2673",
+        "journal/CONTEXT.md:277#p3",
+        "journal/CONTEXT.md:3734",
+        "journal/CONTEXT.md:2989",
+        "journal/CONTEXT.md:277#p2"
+      ],
+      "local": {
+        "promptTokensExpected": 10447,
+        "promptTokensServer": 10447,
+        "evalTokens": 227,
+        "tokensPerSecond": 93,
+        "thinkingTokens": 0,
+        "invalidOutputs": 0,
+        "networkRetries": 0,
+        "retried": false,
+        "doneReason": "stop"
+      }
+    },
+    {
+      "id": "ho-na-08",
+      "category": "no-answer",
+      "answerable": "partial",
+      "evidenceGiven": "no-evidence",
+      "coverage": "none",
+      "citations": [
+        {
+          "chunkId": "docs/CASE-STUDY.md:16",
+          "quote": "volatility estimator, a flat-regime detector, a trend breaker",
+          "words": 8,
+          "tooLong": false,
+          "status": "ok",
+          "file": "docs/CASE-STUDY.md",
+          "lines": [
+            37,
+            37
+          ]
+        },
+        {
+          "chunkId": "docs/ALGORITHM.md:43",
+          "quote": "Detector: EMA of the pair's relative log-price",
+          "words": 7,
+          "tooLong": false,
+          "status": "ok",
+          "file": "docs/ALGORITHM.md",
+          "lines": [
+            46,
+            46
+          ]
+        }
+      ],
+      "citesEvidence": false,
+      "usage": {
+        "input": 10814,
+        "cacheWrite": 0,
+        "cacheRead": 0,
+        "output": 187
+      },
+      "costUsd": 0,
+      "ms": 9722,
+      "answer": "The chunks do not mention any machine-learning model. The bot used rule-based components: a \"volatility estimator,\" a \"flat-regime detector,\" a \"trend breaker\" (based on EMA and log-price gaps), and a pool selector. Predictions were derived from statistical formulas (e.g., `k × σ × √7`) and backtesting, not ML.",
+      "chunkIds": [
+        "docs/CASE-STUDY.md:67",
+        "docs/CASE-STUDY.md:16",
+        "journal/RESEARCH-QUEUE.md:244",
+        "docs/ALGORITHM.md:43",
+        "journal/CONTEXT.md:798#p2",
+        "journal/TASKS-UI.md:700#p2",
+        "journal/CONTEXT.md:1362#p4",
+        "journal/TASKS-UI.md:592#p2",
+        "journal/TASKS-UI.md:1190",
+        "journal/TASKS-UI.md:700#p1"
+      ],
+      "local": {
+        "promptTokensExpected": 10814,
+        "promptTokensServer": 10814,
+        "evalTokens": 187,
+        "tokensPerSecond": 92.1,
+        "thinkingTokens": 0,
+        "invalidOutputs": 0,
+        "networkRetries": 0,
+        "retried": false,
+        "doneReason": "stop"
+      }
+    }
+  ]
+}

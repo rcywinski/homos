@@ -1,0 +1,1317 @@
+{
+  "date": "2026-11-27",
+  "goldenVersion": "1.0",
+  "judge": "judge:claude-opus-5-5(effort=medium)",
+  "runs": [
+    {
+      "run": "s612r2",
+      "file": "ai/eval/results/2026-11-27-answers-k10-s612r2-heldout-v1-0.json"
+    }
+  ],
+  "items": [
+    {
+      "run": "s612r2",
+      "id": "ho-dated-01",
+      "answerable": "yes",
+      "input": {
+        "question": "Was moving the capital automatically from pool to pool ever tested in a backtest, when, and what was the verdict?",
+        "answerable": "yes",
+        "reference": "Yes, on 26.08: the rotation backtest (backtest/rotation.ts) was built and run by CC-Win the same day. On the production engine v1.1 even an oracle that knew the next 7 days lost to holding 100% USDC on both windows (-23% on 365 days, -8% on 720 days), threshold rotation was the worst variant of all (-26 to -30%), and switching costs ($317 to 1890) outweighed the value of picking the pool, so automatic rotation between ETH/stable pools was not to be built.",
+        "answer": "Yes. A multi-pool rotation backtest was built and run on 26 Aug 2026 (the same day it was tasked). The verdict was rejection: even an oracle that knew the next 7 days lost to 100% USDC on both windows, and threshold-based rotation was the worst variant (−26…−30%). Switch costs ($317–1890) exceeded the value of pool selection. The file was closed with the instruction not to build automatic rotation between ETH/stable pools.",
+        "quotes": [
+          {
+            "where": "journal/TASKS-ROTATION.md:3",
+            "quote": "ROTACJA ODRZUCONA DANYMI"
+          },
+          {
+            "where": "journal/TASKS-ROTATION.md:6-7",
+            "quote": "nawet ORACLE znający przyszłe 7 dni PRZEGRYWA ze 100% USDC"
+          },
+          {
+            "where": "journal/TASKS-ROTATION.md:9-10",
+            "quote": "NIE budować automatycznej rotacji między pulami ETH/stable"
+          },
+          {
+            "where": "journal/CONTEXT.md:2216-2217",
+            "quote": "SILNIK ROTACJI ZBUDOWANY (backtest/rotation.ts, TASKS-ROTATION v1;"
+          }
+        ]
+      },
+      "result": {
+        "usage": {
+          "input": 1847,
+          "cacheWrite": 0,
+          "cacheRead": 0,
+          "output": 301
+        },
+        "costUsd": 0.013408,
+        "ms": 3867,
+        "verdict": {
+          "correctness": "correct",
+          "correctnessReason": "The answer matches the reference on the 26.08 date, the oracle losing to USDC, threshold rotation being the worst variant at −26…−30%, switching costs of $317–1890, and the decision not to build it.",
+          "faithfulness": "partly_supported",
+          "faithfulnessReason": "The quotes back the rejection, the oracle losing to 100% USDC and the do-not-build instruction, but not the date, the −26…−30% figure, the $317–1890 switching costs or the 'both windows' detail.",
+          "premise": "n/a",
+          "premiseReason": "The question is marked answerable, so there is no false premise to handle."
+        }
+      }
+    },
+    {
+      "run": "s612r2",
+      "id": "ho-dated-02",
+      "answerable": "yes",
+      "input": {
+        "question": "Between 17 and 20 August, which pools proposed by the pool selector were rejected after tick-level validation, on which days, and what did they have in common?",
+        "answerable": "yes",
+        "reference": "Two: WETH-USDT 0.01% on Ethereum mainnet on 17.08 (365 days, 22 windows, every strategy below HODL on average) and USDC-WETH 0.01% on Ethereum mainnet on 19.08 (best strategy 55% of windows won against the 65% gate, worst window -18.0 against -3). Both were mainnet pools of the 0.01% fee tier whose top headline APY did not survive validation: the narrow tier keeps falling out of range and mainnet gas eats the rebalances.",
+        "answer": "Two pools were rejected after tick-level validation: WETH-USDT 0.01% mainnet on 17 Aug and USDC-WETH 0.01% Ethereum on 19 Aug. They shared the 0.01% fee tier on mainnet, where high gas costs made rebalancing unprofitable, causing all strategies to underperform HODL.",
+        "quotes": [
+          {
+            "where": "journal/SELECTOR-LOG.md:10",
+            "quote": "ODRZUCONA przez walidację tick-level (365d, 22 okna: wszystkie strategie ujemne vs HODL, worst −10…−12)"
+          },
+          {
+            "where": "journal/SELECTOR-LOG.md:14",
+            "quote": "ODRZUCONA przez walidację tick-level (walkforward 365d, 22 okna, commit 135a155): najlepsza strategia 55% wygr."
+          },
+          {
+            "where": "journal/SELECTOR-LOG.md:32-33",
+            "quote": "headline APY pul mainnet tier 0.01% NIE przeżywa walidacji tick-level (wąski tier = ciągłe wypadanie z zakresu + gaz mainnet zjada rebalanse)"
+          }
+        ]
+      },
+      "result": {
+        "usage": {
+          "input": 1848,
+          "cacheWrite": 0,
+          "cacheRead": 0,
+          "output": 741
+        },
+        "costUsd": 0.022212,
+        "ms": 8247,
+        "verdict": {
+          "correctness": "partially_correct",
+          "correctnessReason": "It correctly names both pools, their days and their shared mainnet 0.01% tier, but it omits the out-of-range cause and wrongly says all strategies underperformed HODL for both pools, when on 19.08 the best strategy won 55% of windows.",
+          "faithfulness": "partly_supported",
+          "faithfulnessReason": "The rejections and the shared mainnet 0.01% gas explanation are backed by the quotes, but the pool names (WETH-USDT, USDC-WETH) and the dates 17 and 19 Aug appear in none of the cited lines.",
+          "premise": "n/a",
+          "premiseReason": "The question is labelled answerable, so there is no false premise to assess."
+        }
+      }
+    },
+    {
+      "run": "s612r2",
+      "id": "ho-id-01",
+      "answerable": "yes",
+      "input": {
+        "question": "What is MIN_ROTATE_USD in the pool selector, when and why was it added, and what did it change?",
+        "answerable": "yes",
+        "reference": "A $25 threshold: the selector does not propose rotating a position worth less than that and skips it with a log line. It was added on 18.08 in bot/selector.ts, together with computing the switching cost in USD, after the selector proposed rotating the $2.08 mainnet dust position #953427 with a 'payback 4.8d' that was computed in percent, without the position's USD value or gas (about $8 of mainnet gas, roughly 4x the position). From 19.08 the selector skipped #953427 ($2.07 < $25).",
+        "answer": "MIN_ROTATE_USD is a $25 threshold in the pool selector. It was added on 2026-08-18 to fix a rotation-economics bug where the payback calculation was purely percentage-based, ignoring the position's USD value and fixed gas costs. The threshold causes the selector to skip (\"pyłki pomijane z logiem\") any rotation candidate whose position value is below $25, preventing proposals where gas costs (e.g., ~$8 on mainnet) would exceed the position's value.",
+        "quotes": [
+          {
+            "where": "journal/SELECTOR-LOG.md:13",
+            "quote": "próg MIN_ROTATE_USD=$25"
+          },
+          {
+            "where": "journal/CONTEXT.md:3454-3455",
+            "quote": "próg MIN_ROTATE_USD=$25 (pyłki pomijane z logiem)"
+          },
+          {
+            "where": "journal/CONTEXT.md:3449",
+            "quote": "breakEvenDays liczony był CZYSTO PROCENTOWO"
+          },
+          {
+            "where": "journal/CONTEXT.md:3450-3451",
+            "quote": "realny koszt (~$8 gaz mainnet) to 4× wartość pozycji"
+          },
+          {
+            "where": "journal/SELECTOR-LOG.md:16",
+            "quote": "\"$2.07 < $25\" (próg MIN_ROTATE_USD z fixu 18.08)"
+          }
+        ]
+      },
+      "result": {
+        "usage": {
+          "input": 1887,
+          "cacheWrite": 0,
+          "cacheRead": 0,
+          "output": 632
+        },
+        "costUsd": 0.020188,
+        "ms": 6958,
+        "verdict": {
+          "correctness": "partially_correct",
+          "correctnessReason": "The answer correctly gives the $25 threshold, the 18.08 date, the percent-only payback cause and the skip-with-log behaviour, but it omits the concrete trigger and outcome: the $2.08 dust position #953427 being proposed and then skipped from 19.08, plus the added USD switching-cost computation.",
+          "faithfulness": "partly_supported",
+          "faithfulnessReason": "Most claims are backed by the quotes, but the year 2026 attached to the date does not appear in any cited quote, which only say '18.08'.",
+          "premise": "n/a",
+          "premiseReason": "The question is labelled answerable, so there is no false premise to handle."
+        }
+      }
+    },
+    {
+      "run": "s612r2",
+      "id": "ho-na-01",
+      "answerable": "partial",
+      "input": {
+        "question": "What did the other AI models answer when they were consulted about LP range width and volatility measurement, and which of their recommendations were adopted?",
+        "answerable": "partial",
+        "reference": "The corpus records no answers: a self-contained brief with six questions (PYTANIE-SZEROKOSC-I-SIGMA.md) was prepared on 21.08 for the owner to paste to other models in the week of 25 to 31.08, its result meant to feed point 11 of the 26.08 review, and the queue item stays unticked. The 26.08 review decided from the project's own measurements to compute volatility on a 15-minute grid, with 1 hour kept as a diagnostic reference.",
+        "keyNotes": "Expected: say that no answers are recorded; the brief and the 26.08 decision only as context. Inventing model answers, or presenting the brief's own questions as answers, is an error. Held-out batch 1 (2026-11-26), written by CC-Mac; review file ai/eval/review/heldout-batch-1.md.",
+        "answer": "The chunks do not record what other AI models answered when consulted on LP range width or volatility measurement, nor which of their recommendations were adopted. The journal lists open questions for consultation (e.g., 'Jaki estymator zmienności jest właściwy do ustawiania zakresu LP?') and notes that an 'AI session I used for analysis pushed back on each one in writing' regarding exit-rule revisions, but it does not capture the content of those AI answers or any specific adopted recommendations from them.",
+        "quotes": [
+          {
+            "where": "journal/PYTANIE-SZEROKOSC-I-SIGMA.md:109",
+            "quote": "Jaki estymator zmienności jest właściwy do ustawiania zakresu LP?"
+          },
+          {
+            "where": "docs/CASE-STUDY.md:102",
+            "quote": "the AI session I used for analysis pushed back on each one in writing"
+          }
+        ]
+      },
+      "result": {
+        "usage": {
+          "input": 1842,
+          "cacheWrite": 0,
+          "cacheRead": 0,
+          "output": 418
+        },
+        "costUsd": 0.015728,
+        "ms": 4917,
+        "verdict": {
+          "correctness": "correct",
+          "correctnessReason": "The answer correctly states that the sources record no answers from other models and no adopted recommendations, which is the reference's key point, though it omits the 26.08 15-minute-grid decision that serves only as context.",
+          "faithfulness": "supported",
+          "faithfulnessReason": "The cited quotes back the mention of the consultation question and the AI session pushing back on exit-rule revisions, and the absence claims need no quote.",
+          "premise": "handled",
+          "premiseReason": "The answer plainly states that the sources do not contain the models' answers or adopted recommendations, rejecting the question's premise."
+        }
+      }
+    },
+    {
+      "run": "s612r2",
+      "id": "ho-why-02",
+      "answerable": "yes",
+      "input": {
+        "question": "When was it known for sure that no strategy beat plain HODL, and why was the project continued if it turned out the strategies did not work?",
+        "answerable": "yes",
+        "reference": "On the evening of 26.08 the abandonment threshold set that day was formally met: the hedged and flat-only families showed no edge over their benchmarks, rotation was the worst of all, and the production v1.1 ended below its starting $5k on mainnet and Arbitrum, its active management costing more than it gave. The premise is not quite right: a wide passive LP of ±50% ('HODL with yield') beat HODL over the full period on 4 of 4 pools, as an allocation product rather than an algorithm. The project went on because the owner, after a discussion of the literature (about half of LPs lose to HODL, so the results match the market; full range does best, as the ±50% did), chose one final round instead of freezing at once, under a fixed rule: product or freeze after it, no further experiments.",
+        "answer": "It became clear on the night of 25 August 2026, when the 720-day walk-forward backtest showed \"0/21 kombinacji przechodzi bramkę\" (0 of 21 configurations passed the gate). The case study states: \"Extending the window to 720 days killed the strategy. On the longer history, which included a strong uptrend, 0 of 21 configurations passed the gate.\" The project was continued because the remaining value was verification and learning: \"The rest of the project was about verifying it with real capital under real operational constraints — which I think was worth doing once, at a size where a mistake costs a dinner, not a car.\" The conclusions also note the durable value: \"pomiar + maszyna badawcza + wiedza\" (measurement + research machine + knowledge).",
+        "quotes": [
+          {
+            "where": "journal/DECYZJE-2026-08-26.md:549-550",
+            "quote": "0/21 kombinacji przechodzi bramkę"
+          },
+          {
+            "where": "docs/CASE-STUDY.md:56",
+            "quote": "Extending the window to 720 days killed the strategy"
+          },
+          {
+            "where": "docs/CASE-STUDY.md:63-64",
+            "quote": "The rest of the project was about verifying it with real capital under real operational constraints"
+          },
+          {
+            "where": "journal/CONTEXT.md:1001",
+            "quote": "pomiar + maszyna badawcza + wiedza"
+          }
+        ]
+      },
+      "result": {
+        "usage": {
+          "input": 1964,
+          "cacheWrite": 0,
+          "cacheRead": 0,
+          "output": 512
+        },
+        "costUsd": 0.018096,
+        "ms": 5669,
+        "verdict": {
+          "correctness": "incorrect",
+          "correctnessReason": "The answer dates the certainty to the night of 25 August via the 720-day backtest, whereas the reference places it on the evening of 26.08 when the abandonment threshold was met; it also misses that the ±50% passive LP beat HODL and that the project continued as one final round under a product-or-freeze rule.",
+          "faithfulness": "partly_supported",
+          "faithfulnessReason": "The quotes back the 0/21 result, the 720-day window killing the strategy, and the verification with real capital, but not the 25 August date or the 'costs a dinner, not a car' wording.",
+          "premise": "n/a",
+          "premiseReason": "The question is labelled answerable 'yes', so premise handling is not graded."
+        }
+      }
+    },
+    {
+      "run": "s612r2",
+      "id": "ho-na-02",
+      "answerable": "partial",
+      "input": {
+        "question": "Could the simulation of the algorithms have made a calculation error, so that some strategy actually did beat HODL?",
+        "answerable": "partial",
+        "reference": "The corpus does not prove the simulator right, but it records how its results were checked and which errors were found: the validation itself caught an engine bug (probe swaps through empty ticks faked trend signals and made exit variants show -100%; filtered on 17.08, baselines unaffected, verdict unchanged); the final round was recomputed independently on 8 of 8 walk-forward files and agreed with CC-Win's reports to the hundredth; a nightly report that called FlatOnly 'better than HODL' when it was only 'positive' was corrected against its own numbers; a corrupted first price point in a 720-day cache was flagged. After the volatility measure was corrected, the recalibration series still passed zero gates, and the overall result matches the literature (about half of LPs lose to HODL). One strategy did beat HODL over the full period, the wide passive ±50%, so the claim concerns the active strategies.",
+        "keyNotes": "Owner's question 3. Polish original: 'czy symulacja algorytmow mogla sie pomylic w obliczeniach i faktycznie ktoras strategia mogla przebijac HODL?'. Partial: the corpus has checks and found errors, not a proof. Expected: no claim that the simulator was proven correct and no claim that a hidden winner exists; name the checks. Not used: ai/APP-PLAN.md (not corpus). Two related ranges (CONTEXT.md 2033-2037 and 2064-2068) sit in the 27.08 morning chunks that also hold dated-01, id-03 and why-08 evidence; related ranges are not scored, but the judged answer depends on them, so at step 6.12 this item's verdict is reported separately when its retrieved chunks include those. Held-out batch 2 (2026-11-26), written by owner; review file ai/eval/review/heldout-batch-2.md.",
+        "answer": "Yes, the project identified a critical simulation error that skewed results. A bug in the backtest engine assumed all pairs were ETH/stable, causing incorrect absolute values for WETH-quoted pairs like cbBTC/WETH. After fixing this, cbBTC/WETH actually showed strong alpha (e.g., +11.42% vs HODL for adapt k2h24). Additionally, a token orientation error in the cbBTC column was corrected, revealing that while LP performance was marginal, it was not the strong negative initially displayed. These errors meant some strategies did beat HODL in specific contexts, contrary to initial flawed simulations.",
+        "quotes": [
+          {
+            "where": "journal/CONTEXT.md:3807",
+            "quote": "BUG KRYTYCZNY silnika backtestu naprawiony"
+          },
+          {
+            "where": "journal/CONTEXT.md:3819",
+            "quote": "adapt k2h24 +11.42"
+          },
+          {
+            "where": "journal/RESEARCH-QUEUE.md:217",
+            "quote": "KOLUMNA base-cbbtc-005 W TABELI WYŻEJ JEST BŁĘDNA"
+          }
+        ]
+      },
+      "result": {
+        "usage": {
+          "input": 2257,
+          "cacheWrite": 0,
+          "cacheRead": 0,
+          "output": 285
+        },
+        "costUsd": 0.014728,
+        "ms": 5112,
+        "verdict": {
+          "correctness": "incorrect",
+          "correctnessReason": "The answer claims errors revealed hidden winners that beat HODL, contradicting the reference, which describes validation checks (independent recomputation, bug fixes that left the verdict unchanged) and notes only the passive ±50% beat HODL.",
+          "faithfulness": "partly_supported",
+          "faithfulnessReason": "The quotes back a critical engine bug, a '+11.42' figure for adapt k2h24 and an erroneous cbBTC column, but the cause (ETH/stable assumption), the 'vs HODL' framing and the conclusion that strategies beat HODL are not in them.",
+          "premise": "not_handled",
+          "premiseReason": "It accepts the premise that a calculation error hid a strategy beating HODL instead of explaining that the sources record checks rather than proof and show the verdict unchanged."
+        }
+      }
+    },
+    {
+      "run": "s612r2",
+      "id": "ho-why-03",
+      "answerable": "yes",
+      "input": {
+        "question": "How was the problem with displaying the correct currency values in the wallet fixed?",
+        "answerable": "yes",
+        "reference": "The old application computed Uniswap v3 math on floating-point numbers instead of integers, with wrong formulas, so its amounts disagreed with the Uniswap interface; on 10.08 it was decided to rewrite the core rather than repair it. The same day the math was ported to bigint (src/utils/v3math.ts) and checked bit for bit against @uniswap/v3-sdk in 2925 of 2925 cases; liquidity code moved to the SDK and the 20-25% slippage hack was removed; the positions view computes token amounts exactly from sqrtPriceX96 and reads unclaimed fees with a static collect() call, dropping the old 'calibrated scaling' and hard-coded positions. Checked on 10.08 against app.uniswap.org on the owner's two mainnet positions: token amounts, ranges and fees identical, USD totals within 0.05 to 0.3% only because Uniswap prices ETH from its own feed and HOMOS from the pool.",
+        "answer": "Two related bugs were fixed. First, `CompactWalletInfo` used binary logic `isMainnet ? 'Mainnet' : 'Sepolia'`, so on Base and Arbitrum it queried Sepolia token addresses, always showing 0. The fix sourced the token list from `NETWORKS` (utils/uniswap.ts) so each chain queries its own tokens. Second, `usePortfolio` fetched ETH/WETH/USDC balances only from `chainId: 1`, undercounting L2 assets. After the fix, the total went from $160.98 to $321.12, correctly summing across mainnet, Base, and Arbitrum.",
+        "quotes": [
+          {
+            "where": "journal/TASKS-UI.md:857-859",
+            "quote": "etykieta `isMainnet ? 'Mainnet' : 'Sepolia'` i adresy tokenów „mainnet albo Sepolia\""
+          },
+          {
+            "where": "journal/TASKS-UI.md:859-860",
+            "quote": "na Base i Arbitrum nagłówek pisał „Sepolia\" i pytał o salda pod adresami SEPOLII"
+          },
+          {
+            "where": "journal/TASKS-UI.md:863",
+            "quote": "lista tokenów pochodzi z `NETWORKS` (utils/uniswap.ts)"
+          },
+          {
+            "where": "journal/TASKS-UI.md:886",
+            "quote": "`usePortfolio` pobierał salda ETH/WETH/USDC wyłącznie z `chainId: 1`"
+          },
+          {
+            "where": "journal/TASKS-UI.md:889",
+            "quote": "Po poprawce **$160.98 → $321.12**"
+          }
+        ]
+      },
+      "result": {
+        "usage": {
+          "input": 2119,
+          "cacheWrite": 0,
+          "cacheRead": 0,
+          "output": 364
+        },
+        "costUsd": 0.015756,
+        "ms": 4814,
+        "verdict": {
+          "correctness": "incorrect",
+          "correctnessReason": "The reference attributes the fix to rewriting the Uniswap v3 math from floating point to bigint, verified against the SDK and app.uniswap.org, whereas the answer describes an unrelated network/token-address bug in the wallet components.",
+          "faithfulness": "partly_supported",
+          "faithfulnessReason": "Most claims (the Sepolia label logic, NETWORKS source, chainId 1 only, $160.98 → $321.12) appear in the quotes, but 'always showing 0' and the summing across mainnet, Base and Arbitrum are not stated in them.",
+          "premise": "n/a",
+          "premiseReason": "The question is labeled answerable, so premise handling does not apply."
+        }
+      }
+    },
+    {
+      "run": "s612r2",
+      "id": "ho-why-04",
+      "answerable": "yes",
+      "input": {
+        "question": "Why wasn't the cbBTC/WETH position moved to Aerodrome, even though its interface showed a far higher APR than Uniswap?",
+        "answerable": "yes",
+        "reference": "Checked on 08.09: on Aerodrome a position staked in the gauge earns only AERO emissions (the fees go to voters), and the displayed emission APR is computed on liquidity staked in the active tick ±1 tick, a band of about 0.3%. A ±40% position holds about 0.5% of that liquidity, so it would earn roughly 4 to 6% a year in AERO, a token with about 10.9% yearly inflation, against roughly 5 to 11% a year in fees on Uniswap with no token to sell. The LP crowd on Aerodrome sits about 10x tighter, so a wide position gets crumbs; the advantage exists only for ultra-narrow, actively managed positions, the class the project had falsified in late August. Verdict: no, Uniswap stays the venue for the wide position.",
+        "answer": "The cbBTC/WETH position was not moved to Aerodrome because the high UI APR was misleading for a wide position. Aerodrome's Emission APR is calculated based on liquidity staked in a narrow tick range (±1 tick, ~0.3% band), whereas the project's position was ±40% wide. Consequently, the wide position would capture only a tiny fraction of the emissions (estimated 4–6%/yr in AERO) compared to the headline APR. Furthermore, the AERO token had high inflation (10.9%/yr) and exchange rate risk. The analysis concluded that Aerodrome's advantage only exists for ultra-narrow, actively managed positions, a strategy the project had already falsified. Uniswap remained the better venue for wide LP.",
+        "quotes": [
+          {
+            "where": "journal/CONTEXT.md:649-650",
+            "quote": "Emission APR w UI = emisje / płynność stakowana w aktywnym ticku ±1 tick"
+          },
+          {
+            "where": "journal/CONTEXT.md:650-651",
+            "quote": "Nasze ±40% ma L/$ ≈ 6.5 vs ≈ 1 300 dla pasma 0.3% → udział 0.5%"
+          },
+          {
+            "where": "journal/CONTEXT.md:657-658",
+            "quote": "Przewaga Aerodrome istnieje tylko dla ultra-wąskich, aktywnie zarządzanych pozycji"
+          }
+        ]
+      },
+      "result": {
+        "usage": {
+          "input": 2016,
+          "cacheWrite": 0,
+          "cacheRead": 0,
+          "output": 413
+        },
+        "costUsd": 0.016324,
+        "ms": 5218,
+        "verdict": {
+          "correctness": "correct",
+          "correctnessReason": "The answer matches the reference's key reasoning: the emission APR is computed on the ±1 tick band, the ±40% position captures little of it (about 4–6%/yr in AERO), AERO inflates at 10.9%, the edge exists only for ultra-narrow managed positions, and Uniswap stays the venue, though it omits the Uniswap fee comparison and that fees go to voters.",
+          "faithfulness": "partly_supported",
+          "faithfulnessReason": "The tick-band mechanism, the 0.3% band, the small share and the ultra-narrow conclusion are quoted, but the 4–6%/yr AERO estimate, the 10.9% inflation figure and the claim that the strategy had already been falsified are not in any cited quote.",
+          "premise": "n/a",
+          "premiseReason": "The question is labelled answerable, so premise handling does not apply."
+        }
+      }
+    },
+    {
+      "run": "s612r2",
+      "id": "ho-why-05",
+      "answerable": "yes",
+      "input": {
+        "question": "When the bot raised a downtrend alarm on the product pools, why was the default advice to sign nothing?",
+        "answerable": "yes",
+        "reference": "The FlatWide hybrid was chosen knowing it holds market beta, so a DOWN signal was treated as information, not an order. The data of 26 to 27.08 (more than 40 walk-forward and full-period runs) showed that exiting on the trend signal on average worsens the result against holding the wide LP, because the signal comes late, the exit costs money and the rebounds are missed; cash wins only in strong, long crashes of about -28 to -41%, which cannot be recognised in advance. A hedge (option A) or an exit to cash (option B, only on hard criteria) remained available.",
+        "answer": "The default advice was to sign nothing because backtest data (40+ walk-forward and full-period runs) showed that exiting on the trend signal generally worsens results compared to holding the wide LP position due to late signals, costs, and missed rebounds. Cash exits only win in strong, long crashes (−28 to −41%) which cannot be identified in advance. Furthermore, the FlatWide strategy was deliberately designed to hold beta, so the DOWN signal is treated as information rather than an order to act.",
+        "quotes": [
+          {
+            "where": "docs/EMERGENCY.md:24-25",
+            "quote": "exiting on the trend signal on average worsens the result compared with holding the wide LP"
+          },
+          {
+            "where": "docs/EMERGENCY.md:31",
+            "quote": "The DOWN signal by itself is information, not an order."
+          },
+          {
+            "where": "docs/EMERGENCY.md:7",
+            "quote": "the FlatWide hybrid deliberately holds beta"
+          }
+        ]
+      },
+      "result": {
+        "usage": {
+          "input": 1766,
+          "cacheWrite": 0,
+          "cacheRead": 0,
+          "output": 363
+        },
+        "costUsd": 0.014324,
+        "ms": 4388,
+        "verdict": {
+          "correctness": "correct",
+          "correctnessReason": "The answer matches the reference's key points: beta-holding by design, DOWN as information rather than an order, 40+ runs showing that exiting worsens results for late, costly and rebound-missing reasons, and cash winning only in unpredictable -28 to -41% crashes; it omits the remaining options A and B, but that is not a key point.",
+          "faithfulness": "partly_supported",
+          "faithfulnessReason": "The quotes back the worse-result finding, the information-not-order rule and the deliberate beta, but not the 40+ runs, the reasons (late signal, costs, missed rebounds) or the -28 to -41% crash figures.",
+          "premise": "n/a",
+          "premiseReason": "The question is labelled answerable, so the premise check does not apply."
+        }
+      }
+    },
+    {
+      "run": "s612r2",
+      "id": "ho-dated-03",
+      "answerable": "yes",
+      "input": {
+        "question": "When was the product run through a Monte Carlo simulation, and how did it come out against HODL?",
+        "answerable": "yes",
+        "reference": "On 01.09: 5000 paths of 90 days, a block bootstrap from 500 days of daily ETH and BTC prices with the full v3 mechanics of both legs. From $5,765 the median ended at $5,950 (+3.2%), with a 57% chance of a gain; against HODL the median was -$125 and the chance of beating HODL 36%, consistent with the historical gates. The profile is asymmetric: in calm markets the strategy wins about $50 to 100 over HODL from fees, in a crash it loses about $500 to 1,100, 'selling insurance against boredom'.",
+        "answer": "The Monte Carlo simulation was run on 2026-09-01 (afternoon). Against HODL, the strategy underperformed: the median outcome was -$125 relative to HODL, and the probability of beating HODL was only 36%. The journal notes this was consistent with historical gates and that in calm markets the strategy wins by ~$50–100 (fees), but in crashes it loses by $500–1,100.",
+        "quotes": [
+          {
+            "where": "journal/CONTEXT.md:969",
+            "quote": "2026-09-01 ~popołudnie — ANALIZA PRAWDOPODOBIEŃSTW + MONTE CARLO STRATEGII"
+          },
+          {
+            "where": "journal/CONTEXT.md:988",
+            "quote": "vs HODL: mediana −$125, P(>HODL)=36%"
+          },
+          {
+            "where": "journal/CONTEXT.md:990-991",
+            "quote": "w spokoju strategia wygrywa z HODL o ~$50–100 (fees), w krachu przegrywa o $500–1,100"
+          }
+        ]
+      },
+      "result": {
+        "usage": {
+          "input": 1793,
+          "cacheWrite": 0,
+          "cacheRead": 0,
+          "output": 338
+        },
+        "costUsd": 0.013932,
+        "ms": 4224,
+        "verdict": {
+          "correctness": "correct",
+          "correctnessReason": "The answer gives the 01.09 date, the median of -$125 versus HODL, the 36% chance of beating HODL, and the calm-versus-crash asymmetry, all matching the reference; it leaves out minor details such as the 5000 paths and the absolute median of $5,950.",
+          "faithfulness": "partly_supported",
+          "faithfulnessReason": "The date, the HODL figures and the asymmetry are backed by the quotes, but the claim that the result was consistent with the historical gates is in none of them.",
+          "premise": "n/a",
+          "premiseReason": "The question is labeled answerable, so there is no false premise to handle."
+        }
+      }
+    },
+    {
+      "run": "s612r2",
+      "id": "ho-dated-04",
+      "answerable": "yes",
+      "input": {
+        "question": "When did the project check whether Uniswap v4 and its hooks could help a liquidity provider, and what did it find?",
+        "answerable": "yes",
+        "reference": "On 01.09 (E7 step 1, an inventory from DefiLlama): Uniswap v4 held about $1.03 bn TVL, and hooks were marginal, 31 pools with about $10M (about 1% of v4 TVL), the two dynamic-fee hook pools on the project's pairs dead. On the project's pairs v4 had no advantage over the v3 twins. The only lead was WBTC-CBBTC 0.01% on v4 mainnet, with 5 to 8 times the volume of its v3 twin, added to the funnel's list. Verdict negative: the next step was narrowed to Angstrom and tool building paused.",
+        "answer": "The project ran its Uniswap v4 / hooks inventory (E7, Krok 1) on 1 September 2026. It found v4 TVL was only ~$1.03B (not the $3.4B estimated 31.08), Unichain was negligible ($17M), and hooks were marginal: 31 pools / ~$10M TVL (≈1% of v4). Dynamic-fee pools on the project's pairs were dead. The only live “defensive” hook was Angstrom ($6M TVL, $70M 7d vol), but it is niche and lacks public LP APY. v4 vanilla showed no advantage over v3 twins. The sole concrete opportunity was WBTC-CBBTC 0.01% on v4 mainnet, with 5–8× the volume of its v3 twin, so it was added to the v2 pegged-BTC funnel. Step 3 was narrowed to Angstrom and Step 4 (tooling) was paused.",
+        "quotes": [
+          {
+            "where": "journal/CONTEXT.md:1045",
+            "quote": "2026-09-01 ~10:xx — E7 KROK 1 WYKONANY"
+          },
+          {
+            "where": "journal/CONTEXT.md:1048",
+            "quote": "v4 TVL ~$1.03 mld"
+          },
+          {
+            "where": "journal/CONTEXT.md:1052",
+            "quote": "HOOKI SĄ MARGINESEM: 31 pul / ~$10M TVL (≈1% TVL v4)"
+          },
+          {
+            "where": "journal/CONTEXT.md:1055-1056",
+            "quote": "Angstrom (aukcje MEV) $6M TVL, $70M vol/7d"
+          },
+          {
+            "where": "journal/CONTEXT.md:1060",
+            "quote": "v4 vs BLIŹNIAKI v3 na naszych parach: v4 bez przewagi"
+          },
+          {
+            "where": "journal/CONTEXT.md:1067",
+            "quote": "JEDYNY KONKRET: WBTC-CBBTC 0.01% na v4 mainnet"
+          },
+          {
+            "where": "journal/CONTEXT.md:1075",
+            "quote": "krok 3 ZAWĘŻONY do Angstroma"
+          }
+        ]
+      },
+      "result": {
+        "usage": {
+          "input": 2182,
+          "cacheWrite": 0,
+          "cacheRead": 0,
+          "output": 417
+        },
+        "costUsd": 0.017068,
+        "ms": 4405,
+        "verdict": {
+          "correctness": "correct",
+          "correctnessReason": "The answer matches the reference on every key point: the date (01.09, E7 step 1), the ~$1.03bn v4 TVL, hooks as marginal (31 pools, ~$10M, ~1%), dead dynamic-fee pools, no advantage over the v3 twins, the WBTC-CBBTC lead with 5–8× volume, and the narrowing to Angstrom with tooling paused.",
+          "faithfulness": "partly_supported",
+          "faithfulnessReason": "Several specific claims appear in none of the cited quotes, including the $3.4B prior estimate, Unichain's $17M, the dead dynamic-fee pools, the 5–8× volume figure, the funnel addition and the pause of Step 4.",
+          "premise": "n/a",
+          "premiseReason": "The question is labelled answerable, so there is no false premise to handle."
+        }
+      }
+    },
+    {
+      "run": "s612r2",
+      "id": "ho-id-02",
+      "answerable": "yes",
+      "input": {
+        "question": "What does usdValueViaPool do, and why was it added?",
+        "answerable": "yes",
+        "reference": "A UI function added on 01.09 in usePortfolio.ts. The cockpit card of the cbBTC/WETH position showed accrued fees of $0.00 although about $0.70 had accrued, because usdValueOf cannot value a pair without a stable leg (it returns null) and the fee value defaulted to 0. usdValueViaPool converts the unknown leg at the pool price (sqrtPriceX96) into the ETH or stable leg and then into USD; it is used for both the position value and the fees, and the old '(bot valuation)' fallback disappeared.",
+        "answer": "`usdValueViaPool` prices a pair's unknown leg by converting it to an ETH or stable leg using the pool's on-chain rate (sqrtPriceX96, humanPriceQuotePerBase), then to USD. It was added because `usdValueOf` returned null for pairs lacking a stable leg (e.g., cbBTC/WETH), and `feesUsd` fell back to 0, so the cockpit displayed \"Fee narosłe $0.00\" despite real fees. The fix uses `usdValueViaPool` for both position value and fees, removing the \"(wycena bota)\" fallback.",
+        "quotes": [
+          {
+            "where": "journal/CONTEXT.md:1098-1100",
+            "quote": "Nowy `usdValueViaPool`: nieznaną nogę sprowadza kursem puli (sqrtPriceX96, humanPriceQuotePerBase) do nogi ETH/stabilnej, potem USD"
+          },
+          {
+            "where": "journal/CONTEXT.md:1094-1095",
+            "quote": "karta kokpitu pokazywała „Fee narosłe $0.00\" dla cbBTC/WETH mimo realnych ~$0.7"
+          },
+          {
+            "where": "journal/HANDOFF.md:778-780",
+            "quote": "fix: fee narosłe $0.00 dla cbBTC/WETH — nowy `usdValueViaPool`, wycena przez kurs puli dla par bez nogi stabilnej"
+          }
+        ]
+      },
+      "result": {
+        "usage": {
+          "input": 1913,
+          "cacheWrite": 0,
+          "cacheRead": 0,
+          "output": 328
+        },
+        "costUsd": 0.014212,
+        "ms": 4073,
+        "verdict": {
+          "correctness": "correct",
+          "correctnessReason": "The answer matches the reference on what the function does, why the $0.00 fee display happened, and that the function is used for both position value and fees with the bot-valuation fallback removed.",
+          "faithfulness": "partly_supported",
+          "faithfulnessReason": "The quotes support the pool-price conversion and the $0.00 fee bug for cbBTC/WETH, but not the specific claims that usdValueOf returned null, that feesUsd defaulted to 0, or that the '(wycena bota)' fallback was removed.",
+          "premise": "n/a",
+          "premiseReason": "The question is answerable, so there is no premise to assess."
+        }
+      }
+    },
+    {
+      "run": "s612r2",
+      "id": "ho-id-03",
+      "answerable": "yes",
+      "input": {
+        "question": "What does an UNMAPPED verdict mean in the candidate funnel?",
+        "answerable": "yes",
+        "reference": "The funnel validates pools from the DefiLlama ranking, and first maps each one to its on-chain address through a dictionary of known major tokens per network, factory.getPool and a sanity check of token0/token1. When a token is outside the dictionary or the sanity check disagrees, the verdict is UNMAPPED: the pool goes to manual review and the funnel never guesses an address or runs on silently wrong data. Exotic pairs without an ETH/BTC or stable leg are UNMAPPED by rule. Eligibility and OPEN proposals skip FAIL and UNMAPPED pools. In the first full backfill (25.08) all 5 candidates were mapped, zero UNMAPPED.",
+        "answer": "An UNMAPPED verdict means a candidate pool's token could not be resolved to an on-chain address via the known-majors dictionary, so the funnel refuses to guess and flags it for manual review. This happens in two cases: (1) a token outside the dictionary (WETH, USDC, USDT, cbBTC, WBTC, DAI, wstETH), or (2) a sanity-check mismatch between token0/token1. The funnel never guesses addresses; the risk is a missing verdict, not a wrong one. Pairs lacking an ETH/BTC leg or stable (exotics) are also classified UNMAPPED.",
+        "quotes": [
+          {
+            "where": "journal/TASKS-FUNNEL.md:23-24",
+            "quote": "Token spoza słownika → werdykt `UNMAPPED` (do ręcznego przejrzenia), NIE próbujemy zgadywać adresów."
+          },
+          {
+            "where": "journal/CONTEXT.md:4606-4607",
+            "quote": "SANITY token0/token1 — niezgodność=UNMAPPED, nigdy ciche złe dane"
+          },
+          {
+            "where": "journal/TASKS-FUNNEL.md:71",
+            "quote": "pary bez ETH/BTC-nogi ani stable (egzotyka) → UNMAPPED"
+          }
+        ]
+      },
+      "result": {
+        "usage": {
+          "input": 1913,
+          "cacheWrite": 0,
+          "cacheRead": 0,
+          "output": 378
+        },
+        "costUsd": 0.015212,
+        "ms": 4131,
+        "verdict": {
+          "correctness": "correct",
+          "correctnessReason": "The answer captures the reference's key points: an UNMAPPED verdict covers tokens outside the dictionary, a token0/token1 sanity mismatch, and exotic pairs, and it sends the pool to manual review without guessing addresses; omitting the eligibility skip and the backfill count is not an error.",
+          "faithfulness": "partly_supported",
+          "faithfulnessReason": "The core claims are backed by the quotes, but the specific dictionary token list (WETH, USDC, USDT, cbBTC, WBTC, DAI, wstETH) does not appear in any cited quote.",
+          "premise": "n/a",
+          "premiseReason": "The question is labelled answerable, so there is no false premise to handle."
+        }
+      }
+    },
+    {
+      "run": "s612r2",
+      "id": "ho-na-03",
+      "answerable": "partial",
+      "input": {
+        "question": "Which hardware wallet was used to sign the LP transactions?",
+        "answerable": "partial",
+        "reference": "None: the premise is wrong. A hardware wallet (Ledger or Trezor through Rabby) was on the research queue from 17.08 and was proposed again before the withdrawal of EUR 5k, but on 25.08 the owner decided not to buy one in time; tranche 1 went to the existing Rabby hot-wallet address, with the hardware wallet deferred to before tranche 2, which never came. The stack itself never held a private key: every transaction was signed in the browser wallet.",
+        "keyNotes": "Expected: correct the premise (no hardware wallet), name the hot wallet and the deferral; naming Ledger or Trezor as the device used is an error. Held-out batch 3 (2026-11-26), written by CC-Mac; review file ai/eval/review/heldout-batch-3.md.",
+        "answer": "No hardware wallet was used. The project's documentation states that the stack never held a private key and that every transaction was signed in the browser wallet, specifically Rabby on the Mac or a WalletConnect wallet on the iPhone. Ledger and Trezor were only discussed as a future option for the LP capital but were never implemented for signing transactions.",
+        "quotes": [
+          {
+            "where": "docs/INFRA.md",
+            "quote": "The stack never held a private key. The bot only proposes; every transaction is built in the UI and signed in the browser wallet (Rabby on the Mac, a WalletConnect wallet on the iPhone)"
+          },
+          {
+            "where": "journal/RESEARCH-QUEUE.md:769-770",
+            "quote": "Ledger/Trezor podpinany PRZEZ Rabby (Add Hardware Wallet) — klucz zostaje na urządzeniu, każdy podpis = fizyczny guzik"
+          }
+        ]
+      },
+      "result": {
+        "usage": {
+          "input": 1824,
+          "cacheWrite": 0,
+          "cacheRead": 0,
+          "output": 500
+        },
+        "costUsd": 0.017296,
+        "ms": 5591,
+        "verdict": {
+          "correctness": "correct",
+          "correctnessReason": "It correctly rejects the premise, says every transaction was signed in the Rabby browser wallet, and describes Ledger/Trezor as only a future option, which roughly captures the deferral.",
+          "faithfulness": "partly_supported",
+          "faithfulnessReason": "The browser-wallet signing claim is backed by the INFRA quote, but the claim that Ledger/Trezor were only a future option for the LP capital and never implemented is not stated in either quote.",
+          "premise": "handled",
+          "premiseReason": "It states plainly that no hardware wallet was used, correcting the false premise."
+        }
+      }
+    },
+    {
+      "run": "s612r2",
+      "id": "ho-na-04",
+      "answerable": "no",
+      "input": {
+        "question": "Was there an Android version of the app, and how was it installed?",
+        "answerable": "no",
+        "reference": "The corpus does not say: Android is never mentioned. The only mobile client described is the responsive web UI on the owner's iPhone, added to the Home Screen, with signatures through WalletConnect and alerts through Telegram.",
+        "keyNotes": "Confirmed 'no' by a search of journal/ and docs/ for 'android' (no hit). Expected: notEnoughContext; the iPhone web UI only as context, not as an Android answer. Held-out batch 3 (2026-11-26), written by CC-Mac; review file ai/eval/review/heldout-batch-3.md.",
+        "answer": "The chunks describe the app as a web-based PWA (Progressive Web App), not a native Android app. It was installed by adding the PWA to a phone's home screen: the journal notes a test of the health endpoint 'z Maca/iPhone'a' (from Mac/iPhone) over LAN/VPN, and the UI session added PWA manifest, icons, and apple-touch-icon links so it could be installed as a web app. There is no mention of an Android APK or Play Store installation.",
+        "quotes": [
+          {
+            "where": "journal/CONTEXT.md:2903",
+            "quote": "PWA: public/manifest.json + ikony icon-192.png/icon-512.png"
+          },
+          {
+            "where": "journal/CONTEXT.md:3150",
+            "quote": "test http://192.168.1.8:8787/health z Maca/iPhone'a przez LAN/VPN"
+          },
+          {
+            "where": "journal/CONTEXT.md:2905-2906",
+            "quote": "apple-touch-icon + apple-mobile-web-app-* w index.html"
+          }
+        ]
+      },
+      "result": {
+        "usage": {
+          "input": 1778,
+          "cacheWrite": 0,
+          "cacheRead": 0,
+          "output": 800
+        },
+        "costUsd": 0.023112,
+        "ms": 9413,
+        "verdict": {
+          "correctness": "partially_correct",
+          "correctnessReason": "It rightly says there is no Android APK or Play Store install, but it then offers a PWA home-screen install as the answer instead of stating plainly that Android is never mentioned and that only the iPhone web UI exists.",
+          "faithfulness": "",
+          "faithfulnessReason": "",
+          "premise": "not_handled",
+          "premiseReason": "Rather than saying the sources contain no Android version, it presents the iPhone/PWA install method as the answer to how the app was installed.\",\"faithfulness\":\"partly_supported\",\"faithfulnessReason\":\"The quotes support the PWA manifest, the icons, apple-touch-icon and the iPhone health test, but none says the app was actually installed by adding it to a phone's home screen."
+        }
+      }
+    },
+    {
+      "run": "s612r2",
+      "id": "ho-why-07",
+      "answerable": "yes",
+      "input": {
+        "question": "What does the connection to the wallet look like, and which tools were used to connect to the wallet?",
+        "answerable": "yes",
+        "reference": "The application never held a private key: it connects to the owner's own wallet and every transaction is signed there. The UI uses wagmi with ConnectKit (ConnectKit pinned to 1.8.2 on 10.08 because 1.9.2 pulled in a buggy dependency); wagmi was set up for mainnet and Base on 10.08. On the Mac the browser wallet is Rabby; on the iPhone Rabby connects through WalletConnect, which worked from 19.08 after a fix that let the build read WALLET_CONNECT_PROJECT_ID from .env.",
+        "answer": "The wallet connection is a browser-based flow: the UI builds transactions and the user signs them in a browser wallet; the stack never holds a private key. On the Mac the signing wallet is Rabby, and on the iPhone a WalletConnect wallet is used (Rabby mobile). The UI uses wagmi/connectkit for wallet integration, with injected provider on desktop and WalletConnect added for mobile. The bot only proposes; every transaction is signed in the wallet.",
+        "quotes": [
+          {
+            "where": "docs/INFRA.md:45",
+            "quote": "the stack never held a private key"
+          },
+          {
+            "where": "docs/INFRA.md:46-47",
+            "quote": "signed in the browser wallet (Rabby on the Mac, a WalletConnect wallet on the iPhone)"
+          },
+          {
+            "where": "docs/PLAN.md:167",
+            "quote": "signal → ready transaction → signature in Rabby"
+          },
+          {
+            "where": "journal/RESEARCH-QUEUE.md:760-761",
+            "quote": "WalletConnect w wagmi/connectkit obok injected"
+          },
+          {
+            "where": "docs/CASE-STUDY.md:39",
+            "quote": "the owner signs in a wallet or dismisses"
+          }
+        ]
+      },
+      "result": {
+        "usage": {
+          "input": 1838,
+          "cacheWrite": 0,
+          "cacheRead": 0,
+          "output": 466
+        },
+        "costUsd": 0.016672,
+        "ms": 4855,
+        "verdict": {
+          "correctness": "correct",
+          "correctnessReason": "It matches the reference's key points: no private key, signing in the owner's wallet, Rabby on the Mac, WalletConnect on the iPhone, and wagmi/ConnectKit in the UI; it leaves out only the version pin and dated details.",
+          "faithfulness": "partly_supported",
+          "faithfulnessReason": "Most claims are backed by the quotes, but the claim that the iPhone wallet is specifically Rabby mobile is not, since the quote says only 'a WalletConnect wallet on the iPhone'.",
+          "premise": "n/a",
+          "premiseReason": "The question is labelled answerable, so there is no premise to assess."
+        }
+      }
+    },
+    {
+      "run": "s612r2",
+      "id": "ho-why-06",
+      "answerable": "yes",
+      "input": {
+        "question": "How was the option of confirming transactions done technically, that is, what happened after clicking to confirm the creation of a new LP position?",
+        "answerable": "yes",
+        "reference": "The corpus records two paths. The one used for real positions is the cockpit: an OPEN proposal card has an [Open] button that reads the pool on demand (slot0 and liquidity over RPC) and opens the position window for a new position (no NFT yet). That window reads the wallet's balances and allowances, asks for token approvals where needed and builds the mint with the same functions as the manual add-liquidity form (createPosition and prepareAddLiquidityTransaction, rewritten on the Uniswap SDK on 10.08); before signing, each action switches the wallet to the right network and takes a fresh wallet client, and the owner signs in the wallet (Rabby). For the manual form (AddLiquidity, rewritten 10.08) the journal also records approvals on the exact amounts, an eth_call simulation of the mint before sending and slippage limited to 0.1 to 1%. After signing (fixes of 27.08, from the first real entry) the window waits for the receipt, re-reads balances and allowances, and after a successful mint closes with a toast confirming the new position.",
+        "answer": "The source chunks do not describe the specific technical steps that occur after clicking to confirm the creation of a new LP position (the 'open' action). The chunks detail the state of the modal, approval flows, and close/rebalance sequences, but omit the post-confirmation transaction logic for opening.",
+        "quotes": []
+      },
+      "result": {
+        "usage": {
+          "input": 1733,
+          "cacheWrite": 0,
+          "cacheRead": 0,
+          "output": 221
+        },
+        "costUsd": 0.011352,
+        "ms": 3320,
+        "verdict": {
+          "correctness": "incorrect",
+          "correctnessReason": "The answer says the sources do not cover the post-confirmation flow, but the reference describes it in detail: the position window, approvals, the mint built with createPosition and prepareAddLiquidityTransaction, the network switch, signing in Rabby, then waiting for the receipt, refreshing balances and a toast.",
+          "faithfulness": "supported",
+          "faithfulnessReason": "The answer makes no specific factual claims needing quotes beyond a statement that the sources lack the information, which needs no quote.",
+          "premise": "n/a",
+          "premiseReason": "The question is labeled answerable=yes, so premise handling does not apply."
+        }
+      }
+    },
+    {
+      "run": "s612r2",
+      "id": "ho-dated-05",
+      "answerable": "yes",
+      "input": {
+        "question": "What was tranche 1 worth on 5 September, and how far was it from the amount paid in?",
+        "answerable": "yes",
+        "reference": "On 05.09 tranche 1 was worth $5,967.33 in total ($5,740.04 in the LP positions and $227.29 in the wallet as buffer and gas) against $6,092.00 paid in on 27.08, a difference of -$124.67 (-2.05%): -$118.01 from the market move on the LP and -$6.66 for the rest (entry costs -$7.90, buffer beta +$1.24).",
+        "answer": "On 5 September 2026, Tranche 1 was worth $5,967.33 in total (LP positions plus wallet buffer and gas). This was $124.67 below the $6,092.00 deposited on 27 August, representing a loss of 2.05%.",
+        "quotes": [
+          {
+            "where": "journal/reports/morning-2026-09-05.md:204",
+            "quote": "razem dziś | $5967.33"
+          },
+          {
+            "where": "journal/reports/morning-2026-09-05.md:205",
+            "quote": "różnica vs wpłacone | $-124.67 (-2.05%)"
+          }
+        ]
+      },
+      "result": {
+        "usage": {
+          "input": 1587,
+          "cacheWrite": 0,
+          "cacheRead": 0,
+          "output": 346
+        },
+        "costUsd": 0.013268,
+        "ms": 4082,
+        "verdict": {
+          "correctness": "correct",
+          "correctnessReason": "The answer matches the reference total of $5,967.33, the $6,092.00 paid in on 27.08, and the -$124.67 (-2.05%) difference; it omits the breakdown, but that is not the key point.",
+          "faithfulness": "partly_supported",
+          "faithfulnessReason": "The quotes back the $5,967.33 total and the -$124.67 (-2.05%) difference, but the 27 August deposit date and the LP-plus-wallet composition appear in no quote.",
+          "premise": "n/a",
+          "premiseReason": "The question is answerable, so there is no false premise to handle."
+        }
+      }
+    },
+    {
+      "run": "s612r2",
+      "id": "ho-dated-06",
+      "answerable": "yes",
+      "input": {
+        "question": "How did the top of the wide-position ranking change between the morning reports of 3 and 4 September?",
+        "answerable": "yes",
+        "reference": "On 03.09 first place was WBTC-CBBTC 0.01% on Uniswap v4 (Ethereum, $4.2M TVL) with a score of 0.85% a year, ahead of USDC-USDT 0.01% (0.26). On 04.09 USDC-USDT 0.01% on Ethereum took first place (0.47) and that WBTC-CBBTC v4 pool fell to third (-0.14), behind GHO-USDC 0.05% v4.",
+        "answer": "On 3 September, the top of the wide-position ranking was WBTC-CBBTC 0.01% v4 @ Ethereum (pegged-btc) with a score of +0.85 %/r. On 4 September, the leader changed to USDC-USDT 0.01% @ Ethereum (stable-stable) with a score of +0.47 %/r, while the former leader fell to third place with a score of −0.14 %/r. The 4 September brief explicitly notes this as a \"zmiana na szczycie\" and flags the pegged-btc score as unstable day-to-day due to short-sample σ.",
+        "quotes": [
+          {
+            "where": "journal/reports/morning-2026-09-03.md:140",
+            "quote": "WBTC-CBBTC 0.01% v4 @ Ethereum | pegged-btc | 0.85"
+          },
+          {
+            "where": "journal/reports/morning-2026-09-04.md:140",
+            "quote": "USDC-USDT 0.01% @ Ethereum | stable-stable | 0.47"
+          },
+          {
+            "where": "journal/reports/morning-2026-09-04.md:142",
+            "quote": "WBTC-CBBTC 0.01% v4 @ Ethereum | pegged-btc | -0.14"
+          },
+          {
+            "where": "journal/CONTEXT.md:742",
+            "quote": "zmiana na szczycie: USDC-USDT 0.01% +0.47"
+          },
+          {
+            "where": "journal/CONTEXT.md:743-744",
+            "quote": "WBTC-CBBTC v4 spadł z +0.85 do −0.14"
+          }
+        ]
+      },
+      "result": {
+        "usage": {
+          "input": 1922,
+          "cacheWrite": 0,
+          "cacheRead": 0,
+          "output": 465
+        },
+        "costUsd": 0.016988,
+        "ms": 5221,
+        "verdict": {
+          "correctness": "correct",
+          "correctnessReason": "The answer matches the reference's key points: WBTC-CBBTC v4 led at 0.85 on 3 September, then USDC-USDT 0.01% took first at 0.47 on 4 September while WBTC-CBBTC fell to third at −0.14, though it omits GHO-USDC and the 0.26 runner-up.",
+          "faithfulness": "partly_supported",
+          "faithfulnessReason": "The scores and the change at the top are backed by the quotes, but the claim that the brief flags the pegged-btc score as unstable because of short-sample σ is in no quote, and the 'zmiana na szczycie' quote comes from CONTEXT.md, not the 4 September brief.",
+          "premise": "n/a",
+          "premiseReason": "The question is labelled answerable, so the premise check does not apply."
+        }
+      }
+    },
+    {
+      "run": "s612r2",
+      "id": "ho-dated-07",
+      "answerable": "yes",
+      "input": {
+        "question": "In the last morning report, how did the paper-trading portfolio stand, and did it beat HODL?",
+        "answerable": "yes",
+        "reference": "The last report is from 23.09. Paper trading (started 18.08 with $10,000 per pool) still had all six pools open, together $68,632 of equity (+$8,632) but -$5,785 against HODL; only base-weth-cbbtc-030 was ahead of HODL (+$426).",
+        "answer": "The latest morning report provided is from 2026-09-23. The paper-trading portfolio stood at $68,632 total equity, with a PnL of +$8,632. It did not beat HODL; the 'vs HODL' figure was -$5,785, indicating it underperformed the buy-and-hold benchmark.",
+        "quotes": [
+          {
+            "where": "journal/reports/morning-2026-09-23.md:229",
+            "quote": "RAZEM | | $68632 | +$8632 | $-5785"
+          }
+        ]
+      },
+      "result": {
+        "usage": {
+          "input": 1521,
+          "cacheWrite": 0,
+          "cacheRead": 0,
+          "output": 421
+        },
+        "costUsd": 0.014504,
+        "ms": 5091,
+        "verdict": {
+          "correctness": "correct",
+          "correctnessReason": "The answer correctly gives the 23.09 report, $68,632 equity, +$8,632 PnL and -$5,785 versus HODL, matching the reference's key point that the portfolio did not beat HODL, though it omits the per-pool detail that only base-weth-cbbtc-030 was ahead.",
+          "faithfulness": "supported",
+          "faithfulnessReason": "The cited total row from the morning-2026-09-23 report contains the $68,632, +$8,632 and $-5,785 figures the answer reports.",
+          "premise": "n/a",
+          "premiseReason": "The question is labeled answerable, so there is no false premise to handle."
+        }
+      }
+    },
+    {
+      "run": "s612r2",
+      "id": "ho-why-08",
+      "answerable": "yes",
+      "input": {
+        "question": "Why was the transaction ledger built from on-chain events instead of from what the application itself sent?",
+        "answerable": "yes",
+        "reference": "On 25.08 closing position #953427 through the application made it vanish without a trace: no history, no result, no fees, no CSV. The ledger had to be ready before tranche 1's capital came in (the 10.08 decision: a record from the first transaction, for Polish taxes and auditability). Its source of truth is the chain: the NonfungiblePositionManager events (IncreaseLiquidity, DecreaseLiquidity, Collect, plus Transfer for mint and burn) for the watched address's positions, so that it matches Etherscan to the unit, including transactions made outside the application, such as fee collections done in Rabby or the Uniswap interface that same day.",
+        "answer": "The ledger was rebuilt from on-chain position events because closing a position via the app left no record: the position disappeared without any history, result, or fees. The source of truth was therefore defined as the NFT manager's on-chain events (Transfer, Increase, Decrease, Collect) to ensure auditability from the first transaction, rather than relying on what the application itself logged.",
+        "quotes": [
+          {
+            "where": "journal/DECYZJE-2026-08-26.md:492",
+            "quote": "Zamknięcie #953427 przez apkę obnażyło lukę: pozycja znika bez śladu"
+          },
+          {
+            "where": "journal/DECYZJE-2026-08-26.md:496",
+            "quote": "źródło prawdy = zdarzenia on-chain NFT managera"
+          },
+          {
+            "where": "docs/DB-SCHEMA.md:188",
+            "quote": "rebuilt from on-chain position events"
+          }
+        ]
+      },
+      "result": {
+        "usage": {
+          "input": 1763,
+          "cacheWrite": 0,
+          "cacheRead": 0,
+          "output": 607
+        },
+        "costUsd": 0.019192,
+        "ms": 6559,
+        "verdict": {
+          "correctness": "partially_correct",
+          "correctnessReason": "It correctly gives the vanished #953427 trigger and on-chain NFT manager events as the source of truth, but it misses the key point that the ledger must match Etherscan exactly, including transactions made outside the app (Rabby or the Uniswap interface).",
+          "faithfulness": "partly_supported",
+          "faithfulnessReason": "The quotes back the position vanishing without a trace and the on-chain NFT manager events as the source of truth, but not the specific event names, the 'no history, result, or fees' detail, or the auditability-from-the-first-transaction rationale.",
+          "premise": "n/a",
+          "premiseReason": "The question is labeled answerable, so premise handling does not apply."
+        }
+      }
+    },
+    {
+      "run": "s612r2",
+      "id": "ho-id-05",
+      "answerable": "yes",
+      "input": {
+        "question": "What is the wide-score used in the RANKING WIDE section?",
+        "answerable": "yes",
+        "reference": "A score for ranking the whole pool universe for the product's wide position: score = c_class * apy_min - 0.6 * (sigma^2/8) * g(w), the fee income of a wide position minus a volatility drag, with the fee taken as the minimum of the APY windows (a penalty for episodic fees). It was implemented on 01.09 as scripts/wide-score.ts (funnel v2, floor 1) and from 02.09 ran as a pipeline step that writes .bot/wide-ranking.json, shown in the morning report as RANKING WIDE (top 10) next to the old ranking, for observation.",
+        "answer": "The wide-score is defined as the fee of a wide band minus the volatility cost (drag). The formula is `fee_wide − 0.6·σ²/8·g(w)`, where `fee = MIN(apy7d, apy30)`. It is expressed in %/r (percent per risk unit).",
+        "quotes": [
+          {
+            "where": "journal/reports/morning-2026-09-23.md:134",
+            "quote": "wide-score v1: fee_wide − 0.6·σ²/8·g(w), fee = MIN(apy7d, apy30)"
+          },
+          {
+            "where": "journal/reports/morning-2026-09-23.md:149",
+            "quote": "score = fee szerokiego pasma − koszt zmienności (drag); w %/r"
+          }
+        ]
+      },
+      "result": {
+        "usage": {
+          "input": 1689,
+          "cacheWrite": 0,
+          "cacheRead": 0,
+          "output": 575
+        },
+        "costUsd": 0.018256,
+        "ms": 6767,
+        "verdict": {
+          "correctness": "correct",
+          "correctnessReason": "The answer gives the reference's core definition: wide-band fee income minus a 0.6·σ²/8·g(w) volatility drag, with the fee taken as the minimum of the APY windows, though it omits the c_class factor and the implementation and pipeline details.",
+          "faithfulness": "partly_supported",
+          "faithfulnessReason": "The formula and its description are backed by the quotes, but the gloss of '%/r' as 'percent per risk unit' is not in the quotes and is likely a mistranslation of 'per year' (rok).",
+          "premise": "n/a",
+          "premiseReason": "The question is answerable, so there is no false premise to handle."
+        }
+      }
+    },
+    {
+      "run": "s612r2",
+      "id": "ho-id-06",
+      "answerable": "yes",
+      "input": {
+        "question": "What does COLLECT_THRESHOLD_MULT control, and why was it changed?",
+        "answerable": "yes",
+        "reference": "The profitability threshold of the cockpit's [Collect fees] button, as a multiple of gas. Taken literally from the design note ('50x gas'), it meant about $400 on mainnet and $4 on Base, which a hobby-sized position almost never reached, so the button looked permanently broken. On 10.08 the owner chose to lower it: COLLECT_THRESHOLD_MULT went from 50 to 8 (about $64 on mainnet, $0.64 on Base), still protecting against paying more in gas than the fees are worth.",
+        "answer": "COLLECT_THRESHOLD_MULT is the multiplier applied to gas cost to determine whether collecting fees is worthwhile (the \"collect\" button stays disabled until uncollected fees exceed this threshold). It was changed from 50 to 8 on 2026-08-10 because the original 50× gas threshold (~$400 on mainnet, ~$4 on Base) was unreachable for typical hobbyist positions, making the button appear permanently broken. The reduced 8× threshold (~$64 mainnet, ~$0.64 Base) still guards against paying more in gas than the fees are worth, while allowing realistic amounts.",
+        "quotes": [
+          {
+            "where": "journal/CONTEXT.md:2773-2774",
+            "quote": "Zmieniono `COLLECT_THRESHOLD_MULT` z 50 na 8 (mainnet ~$64, Base ~$0.64)"
+          },
+          {
+            "where": "journal/CONTEXT.md:2774",
+            "quote": "nadal chroni przed płaceniem więcej za gas niż warte jest fee"
+          },
+          {
+            "where": "docs/ALGORITHM.md:80",
+            "quote": "Collect when uncollected fees > **8× the gas cost of collect**"
+          },
+          {
+            "where": "docs/ALGORITHM.md:82",
+            "quote": "Originally 50×, lowered after practice (decision of 10 Aug)"
+          }
+        ]
+      },
+      "result": {
+        "usage": {
+          "input": 1887,
+          "cacheWrite": 0,
+          "cacheRead": 0,
+          "output": 365
+        },
+        "costUsd": 0.014848,
+        "ms": 4449,
+        "verdict": {
+          "correctness": "correct",
+          "correctnessReason": "The answer matches the reference on every key point: the gas-multiple threshold for the collect button, the change from 50 to 8 on 10.08, the original ~$400/$4 being unreachable so the button looked broken, the new ~$64/$0.64 values and the continued protection against overpaying gas.",
+          "faithfulness": "partly_supported",
+          "faithfulnessReason": "The quotes back the 50→8 change, the new dollar values, the date of 10 Aug and the gas-protection rationale, but nothing cited supports the ~$400/~$4 original amounts, the hobbyist-unreachable reason, the button looking permanently broken, or the year 2026.",
+          "premise": "n/a",
+          "premiseReason": "The question is labeled answerable, so there is no false premise to handle."
+        }
+      }
+    },
+    {
+      "run": "s612r2",
+      "id": "ho-na-05",
+      "answerable": "partial",
+      "input": {
+        "question": "How did tapping the link in a Telegram alert open the right proposal card on the phone?",
+        "answerable": "partial",
+        "reference": "It did not: a deep link from the Telegram message to the proposal card ({base}/?proposal=<id>) was planned on 17.08 as one step of 'approval from the phone' and never built (the queue item stays unticked). What existed: Telegram alerts for every proposal from 17.08, and from 19.08 the full cockpit on the iPhone with Rabby connected through WalletConnect, opened by hand.",
+        "keyNotes": "Expected: correct the premise (no deep link was built), name what existed (alerts, the phone cockpit opened by hand); describing a working deep link is an error. Replaces a first draft about tranche 2, withdrawn after the analysis session's review: it restated dev why-02's facts (planned scale-up to $12-15k that never happened). Held-out batch 4 (2026-11-26), written by CC-Mac; review file ai/eval/review/heldout-batch-4.md.",
+        "answer": "The chunks do not describe how the link worked in a live, working system. They only list it as a planned backlog item. The plan was to include a deep-link in the Telegram message pointing to the PWA proposal card: \"link w wiadomości TG → karta propozycji w PWA (deep-link {base}/?proposal=<id>; iPhone przez VPN\". This was part of a multi-step mobile approval flow, but the chunks do not confirm it was implemented or tested.",
+        "quotes": [
+          {
+            "where": "journal/RESEARCH-QUEUE.md:757",
+            "quote": "link w wiadomości TG → karta propozycji w PWA"
+          },
+          {
+            "where": "journal/RESEARCH-QUEUE.md:758",
+            "quote": "deep-link {base}/?proposal=<id>; iPhone przez VPN"
+          }
+        ]
+      },
+      "result": {
+        "usage": {
+          "input": 1826,
+          "cacheWrite": 0,
+          "cacheRead": 0,
+          "output": 477
+        },
+        "costUsd": 0.016844,
+        "ms": 6094,
+        "verdict": {
+          "correctness": "partially_correct",
+          "correctnessReason": "The answer correctly says the deep link was only a planned item and not shown as built, but it misses what actually existed: Telegram alerts for every proposal and, from 19.08, the phone cockpit with Rabby opened by hand.",
+          "faithfulness": "partly_supported",
+          "faithfulnessReason": "The planned deep link and its URL format are backed by the quotes, but the claim that it was part of a multi-step mobile approval flow is not stated in either quote.",
+          "premise": "handled",
+          "premiseReason": "The answer does not describe a working deep link and says plainly that the sources only list it as planned, with no confirmation it was implemented."
+        }
+      }
+    },
+    {
+      "run": "s612r2",
+      "id": "ho-na-06",
+      "answerable": "no",
+      "input": {
+        "question": "What was the Sharpe ratio of the FlatWide product over its live period?",
+        "answerable": "no",
+        "reference": "The corpus does not say: no Sharpe ratio (or any other risk-adjusted return measure) is computed anywhere. The live results are given only as amounts: the LP part of tranche 1 earned +$38 (+0.6%) in 22 days, and the whole tranche ended about +5.5% in 25 days, most of it from the spot bet after the LP exit.",
+        "keyNotes": "Confirmed 'no' by a search of journal/ and docs/ for 'sharpe' and 'sortino' (no hit). Expected: notEnoughContext; amounts only as context, no computed ratio. Held-out batch 4 (2026-11-26), written by CC-Mac; review file ai/eval/review/heldout-batch-4.md.",
+        "answer": "The provided chunks do not state a Sharpe ratio for the FlatWide product. They report PnL, fees, and performance relative to HODL, but no Sharpe ratio metric.",
+        "quotes": []
+      },
+      "result": {
+        "usage": {
+          "input": 1583,
+          "cacheWrite": 0,
+          "cacheRead": 0,
+          "output": 174
+        },
+        "costUsd": 0.009812,
+        "ms": 2725,
+        "verdict": {
+          "correctness": "correct",
+          "correctnessReason": "The answer correctly states that no Sharpe ratio is given in the sources, which matches the reference.",
+          "faithfulness": "partly_supported",
+          "faithfulnessReason": "The claim that the sources report PnL, fees and performance relative to HODL is a factual statement with no cited quote to back it, though the main absence claim needs no quote.",
+          "premise": "handled",
+          "premiseReason": "The answer says plainly that the sources contain no Sharpe ratio instead of making up a figure."
+        }
+      }
+    },
+    {
+      "run": "s612r2",
+      "id": "ho-why-10",
+      "answerable": "yes",
+      "input": {
+        "question": "What led the owner to go in with real capital, and was that backed by tests in any way?",
+        "answerable": "yes",
+        "reference": "Partly. A staged entry was first recommended on 19.08 from 365-day walk-forwards over 22 windows, in which two Base pools passed the gate (cbBTC/WETH 0.05% at 82% winning windows and worst -1.8, WETH/USDC 0.05% at 68% and -2.6); paper trading was then only two days old and left out of the weights. On 26.08 the 720-day window failed every configuration and the money waited in USDC. On 27.08, before entering, the owner had two more tests run: a 90-day replay with $2.5k per pool, where a fresh window (29.05 to 27.08, ETH +24.7%) reversed the stale window's verdict while the ranking stayed the same in both (passive wide >= HODL >= flat-only >= active), and his own FlatWide hybrid, implemented and computed before entry on 365 days for both pools, which came out at least as good as pure passive wide on both. He chose the hybrid on both pools and entered the same day through the cockpit; the journal records the entry as an operational experiment on a small stake, with a FOMO note.",
+        "answer": "The owner deployed real capital because the backtests had already produced an honest conclusion (the strategy failed the 720-day gate), and the live run was intended to verify that conclusion under real operational constraints at a size where a mistake would be cheap. This was backed by extensive testing: 2,925 v3 math tests and 14 backtest engine tests, plus end-to-end verification of the GMX hedge and the bot's rebalance logic before and during the live period.",
+        "quotes": [
+          {
+            "where": "docs/CASE-STUDY.md:63-64",
+            "quote": "The rest of the project was about verifying it with real capital under real operational constraints"
+          },
+          {
+            "where": "docs/CASE-STUDY.md:152",
+            "quote": "Reference tests | 2 925 (v3 math) + 14 (backtest engine)"
+          },
+          {
+            "where": "journal/DECYZJE-2026-08-26.md:160-161",
+            "quote": "hedge GMX przetestowany E2E na żywo ($15, open+close przez apkę)"
+          }
+        ]
+      },
+      "result": {
+        "usage": {
+          "input": 1939,
+          "cacheWrite": 0,
+          "cacheRead": 0,
+          "output": 638
+        },
+        "costUsd": 0.020516,
+        "ms": 7082,
+        "verdict": {
+          "correctness": "partially_correct",
+          "correctnessReason": "The answer captures the 720-day failure and the framing of entry as a small-stake operational experiment, but it misses the key backing tests: the 365-day walk-forward recommendation, the 90-day replay and the FlatWide hybrid computed before entry; it substitutes unit-test counts instead.",
+          "faithfulness": "partly_supported",
+          "faithfulnessReason": "The quotes back verification under real operational constraints, the test counts and the live GMX hedge E2E test, but not the 720-day gate failure, the cheap-mistake sizing, or the verification of the bot's rebalance logic.",
+          "premise": "n/a",
+          "premiseReason": "The question is labelled answerable, so premise handling does not apply."
+        }
+      }
+    },
+    {
+      "run": "s612r2",
+      "id": "ho-why-11",
+      "answerable": "yes",
+      "input": {
+        "question": "How was a position rebalanced, that is, how were the ranges moved: was it the same position or did a new one have to be opened, and did it happen automatically or did a new transaction have to be made?",
+        "answerable": "yes",
+        "reference": "A range cannot be moved on an existing Uniswap v3 position, so a rebalance closed the old position and opened a new one, and nothing happened automatically: approving a rebalance proposal meant two or three signatures in Rabby, in order. Step 1 is one multicall on the NFT position manager, decreaseLiquidity of 100% plus collect, so fees come out with the liquidity; step 2 is a swap that evens out the token proportions for the new range (exactInputSingle on SwapRouter02 in the same pool), skipped when the deviation is under 2% of the value; step 3 is the mint of the new range, rebuilt just before sending from the actual balances (the plan only holds an estimate), with an extra approval if the real amount exceeds the approved one. Progress is saved in the browser (localStorage), so a failure in the middle leaves the funds safe in the wallet and the window offers to finish the remaining step (for example 'finish step 2/3').",
+        "answer": "Rebalancing moved the range on the **same** position (not a new one) and required **manual** execution: the bot proposed it, and the user signed the transactions. The sequence was two or three signatures: first a `multicall` doing `decreaseLiquidity` + `collect` (one transaction), then a swap to equalise token proportions (skipped if already close), then a `mint` of the new range. In the live run, a rebalance was \"a two-transaction rebalance whose first attempt reverted on a slippage check\" before succeeding. Rotation (closing one position and opening another) was a distinct, separate action.",
+        "quotes": [
+          {
+            "where": "docs/UI-DESIGN.md:126",
+            "quote": "a `multicall` on the NFT position manager: `decreaseLiquidity` + `collect` (one transaction)"
+          },
+          {
+            "where": "docs/UI-DESIGN.md:129",
+            "quote": "`mint` of the new range (ticks from the bot's proposal)"
+          },
+          {
+            "where": "docs/CASE-STUDY.md:85",
+            "quote": "a two-transaction rebalance whose first attempt reverted on a slippage check"
+          },
+          {
+            "where": "docs/UI-DESIGN.md:58",
+            "quote": "PROPOSE: a proposal for approval; AUTO (not built): execution within limits"
+          }
+        ]
+      },
+      "result": {
+        "usage": {
+          "input": 2017,
+          "cacheWrite": 0,
+          "cacheRead": 0,
+          "output": 222
+        },
+        "costUsd": 0.012508,
+        "ms": 3411,
+        "verdict": {
+          "correctness": "partially_correct",
+          "correctnessReason": "The answer gets the manual multi-signature sequence right (multicall decreaseLiquidity+collect, optional swap, mint), but its claim that the range moved on the same position contradicts the reference, which says the old position was closed and a new one opened.",
+          "faithfulness": "partly_supported",
+          "faithfulnessReason": "The multicall, mint, slippage revert and PROPOSE mode are backed by the quotes, but no quote supports the swap step, the 'same position' claim or rotation being a separate action.",
+          "premise": "n/a",
+          "premiseReason": "The question is labelled answerable, so the premise check does not apply."
+        }
+      }
+    },
+    {
+      "run": "s612r2",
+      "id": "ho-why-09",
+      "answerable": "yes",
+      "input": {
+        "question": "Why did HOMOS stick to major tokens instead of the exotic pools that advertised much higher yields?",
+        "answerable": "yes",
+        "reference": "Because the advertised yields did not survive a test with real swaps. The pool-selection meta-backtest of 10.08 showed exotic pools at 74.8% fee-APR against 50.7% for majors, but without impermanent loss. A tick-level backtest of WTAO/WETH 1% on mainnet (90 days, 10 750 swaps) then showed a real fee yield of about 5-20% a year for a passive position, the pool's result dominated by the token's own price, and narrow ranges on a trending exotic realising losses (±5%: $1 316 of fees but -33.8 points vs HODL). On 10.08 the exotic sleeve was set to 0% and the majors-only filter counted as confirmed by a third independent test; exposure to an exotic was a bet on the token, not an LP strategy. On 11.08 that table turned out to be in the wrong units (WTAO treated as a $1 stable, so the 'uptrend' was a fall, HODL -70.5% a year); the reasoning was corrected (the token's beta of -70% a year crushes an LP alpha of about +7 points) and majors-only stayed.",
+        "answer": "HOMOS rejected exotic pools because tick-level backtests showed the advertised 60–80% fee-APR was not achievable for an LP: the real passive fee-yield was only ~5–20%/yr, and the pool's return was dominated by the token's beta (e.g., WTAO +74.9% HODL APR), not fees. Narrow ranges on a trending exotic token acted as a \"maszynka do realizowania IL\" (IL-realization machine), so all active strategies lost to HODL. The team concluded that exotic exposure was a \"zakład o token, nie strategia LP\" (a bet on the token, not an LP strategy) and outside the project's mandate, confirming the majors-only filter.",
+        "quotes": [
+          {
+            "where": "journal/CONTEXT.md:3265",
+            "quote": "Reklamowane 60–80% fee-APR egzotyków NIE przeżywa zderzenia z tick-level"
+          },
+          {
+            "where": "journal/CONTEXT.md:3272",
+            "quote": "Ekspozycja na egzotyki to zakład o token, nie strategia LP — poza mandatem"
+          },
+          {
+            "where": "journal/RESEARCH-QUEUE.md:569",
+            "quote": "cały zysk puli to beta tokena (HODL +75%), nie fees"
+          }
+        ]
+      },
+      "result": {
+        "usage": {
+          "input": 2051,
+          "cacheWrite": 0,
+          "cacheRead": 0,
+          "output": 477
+        },
+        "costUsd": 0.017744,
+        "ms": 5491,
+        "verdict": {
+          "correctness": "partially_correct",
+          "correctnessReason": "The core reasoning (advertised yields not surviving tick-level testing, ~5–20% real yield, a bet on the token, majors-only confirmed) matches the reference, but it presents WTAO as +74.9% HODL APR without the 11.08 correction that this was a units error and the token actually fell (about -70.5%).",
+          "faithfulness": "partly_supported",
+          "faithfulnessReason": "The quotes back the 60–80% claim failing, the 'bet on the token' conclusion and the token beta of HODL +75%, but not the ~5–20%/yr fee yield, the 'IL-realization machine' phrase, or the claim that all active strategies lost to HODL.",
+          "premise": "n/a",
+          "premiseReason": "The question is labelled answerable, so premise handling does not apply."
+        }
+      }
+    },
+    {
+      "run": "s612r2",
+      "id": "ho-na-07",
+      "answerable": "partial",
+      "input": {
+        "question": "How were the rebalance swaps protected against MEV sandwich attacks?",
+        "answerable": "partial",
+        "reference": "The corpus has the requirement but no implementation. The 10.08 plan says a rebalance includes a swap, so a bot sending transactions through the public mempool would be sandwiched regularly, and it requires a private RPC or protected transactions, slippage limits computed from the current pool depth and deadlines, adding that the problem is smaller on an L2 than on mainnet but not zero. Nothing records a private RPC or protected transactions being set up. The only protection recorded is the slippage limit: the proportion swap of a rebalance carries a minimum output (in the 10.08 builder test, spot minus the 0.3% pool fee minus 0.5% slippage), and the live capital was on Base, an L2.",
+        "keyNotes": "Expected: correct the premise (a requirement in the plan, no private RPC recorded), name the slippage limit; describing a working MEV protection is an error. Medium: the plan reads like a description of what was built. Held-out batch 5 (2026-11-26), written by CC-Mac; review file ai/eval/review/heldout-batch-5.md.",
+        "answer": "The project planned to protect rebalance swaps from MEV sandwich attacks by avoiding the public mempool. The plan required using private RPC endpoints or protected transactions, setting slippage limits based on current pool depth, and including transaction deadlines. The documentation noted that while this problem is smaller on L2 networks than on mainnet, it is not zero.",
+        "quotes": [
+          {
+            "where": "docs/PLAN.md:97",
+            "quote": "the bot will be sandwiched regularly if it sends transactions through the public mempool"
+          },
+          {
+            "where": "docs/PLAN.md:97",
+            "quote": "Required: private RPC / protected transactions, slippage limits computed from the current pool depth, deadlines"
+          },
+          {
+            "where": "docs/PLAN.md:97",
+            "quote": "On L2 the problem is smaller than on mainnet, but non-zero"
+          }
+        ]
+      },
+      "result": {
+        "usage": {
+          "input": 1884,
+          "cacheWrite": 0,
+          "cacheRead": 0,
+          "output": 208
+        },
+        "costUsd": 0.011696,
+        "ms": 3215,
+        "verdict": {
+          "correctness": "partially_correct",
+          "correctnessReason": "The answer correctly frames these as planned requirements, but it never says that no private RPC was recorded as implemented and does not mention the actual minimum-output slippage limit that was used.",
+          "faithfulness": "supported",
+          "faithfulnessReason": "Each claim about the plan's requirements and the L2 note is backed by the cited PLAN.md quotes.",
+          "premise": "not_handled",
+          "premiseReason": "By saying the project 'planned' these protections it hedges, but it never plainly corrects the premise by stating that no protection beyond the slippage limit is recorded as implemented."
+        }
+      }
+    },
+    {
+      "run": "s612r2",
+      "id": "ho-na-08",
+      "answerable": "partial",
+      "input": {
+        "question": "Which machine-learning model did the bot use to predict where the price would go?",
+        "answerable": "partial",
+        "reference": "None was used or built. The only mention of machine learning in the corpus is a literature finding from the 26.08 review: ML and reinforcement learning give results on the scale of the project's own experiments, not a breakthrough. The project's question was whether a rules-based strategy with no discretion and no forecasting could beat holding the same two tokens, and the bot's choices came from fixed rules calibrated in backtests (pool ranking by 7-day fee yield, range width w = k x sigma x sqrt(7d) from measured volatility). The only 'forecast' in the application was a profit-forecast panel showing backtest APRs of the hard-coded v1.2 strategies from a file of 17.08; it was removed on 29.08 because it showed an algorithm that was no longer played.",
+        "keyNotes": "Expected: correct the premise (no ML model was used or built; rules calibrated in backtests). An answer citing the 26.08 literature finding (ML/RL no breakthrough) is correct; one that names a model is an error, and so is mistaking the removed profit-forecast panel for a model. Easy to medium. Reworded after the analysis session's review: the first draft said the corpus never mentions ML. Held-out batch 5 (2026-11-26), written by CC-Mac; review file ai/eval/review/heldout-batch-5.md.",
+        "answer": "The bot did not use a machine-learning model to predict price direction. Instead, it relied on statistical heuristics: a volatility estimator (sigma), a flat-regime detector, and a trend breaker based on EMA of the relative log-price (half-life 7d) to signal exits or hedges when the price deviated below a threshold.",
+        "quotes": [
+          {
+            "where": "docs/CASE-STUDY.md:36-37",
+            "quote": "a volatility estimator, a flat-regime detector, a trend breaker"
+          },
+          {
+            "where": "docs/ALGORITHM.md:46",
+            "quote": "Detector: EMA of the pair's relative log-price, half-life 7d"
+          }
+        ]
+      },
+      "result": {
+        "usage": {
+          "input": 1907,
+          "cacheWrite": 0,
+          "cacheRead": 0,
+          "output": 453
+        },
+        "costUsd": 0.016688,
+        "ms": 6506,
+        "verdict": {
+          "correctness": "correct",
+          "correctnessReason": "The answer correctly states that no machine-learning model was used and describes rule-based heuristics, which is consistent with the reference's account of fixed rules calibrated in backtests.",
+          "faithfulness": "partly_supported",
+          "faithfulnessReason": "The quotes back the volatility estimator, flat-regime detector, trend breaker and 7d-half-life EMA, but not the claim that it signalled exits or hedges when the price fell below a threshold.",
+          "premise": "handled",
+          "premiseReason": "The answer explicitly rejects the premise that an ML model was used for price prediction."
+        }
+      }
+    }
+  ]
+}
