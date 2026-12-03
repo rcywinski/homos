@@ -933,6 +933,14 @@ his word; no further DeFi work is planned. The struck items are listed in sectio
   The Task Scheduler Operational log was enabled on the box on 26 Nov, so the next occurrence can be traced. Until it is
   understood, the redeploy section of the runbook checks for leftover homos-web node processes and ends them by pid
   only on the owner's word.
+  Second occurrence on 3 Dec, during the step 5.8 deploy: after the three tasks were stopped (Task Scheduler events
+  330, 201, 102 for all three), the observer's supervisor (pid 3404) and bot (pid 24940) were still running after 30 s.
+  Both had been started on 26 Nov 10:26:31 UTC by Start-ScheduledTask, and their parent cmd.exe (pid 9264) no longer
+  existed at the stop, so the observer's node tree was already outside the task's control. The server and API trees
+  stopped cleanly. CC-Win restored the server and the API on the old folder (site down about 30 s, nothing swapped);
+  on the owner's word it then ended both pids, found 0 leftovers and swapped (Live down about 10 s). Both cases hit
+  the observer only. Next step when it is worked on: read the Task Scheduler history for the observer task to see
+  when its cmd.exe ends, and compare the observer's start script with the server's.
 - The Ethereum fallback logs host `eth.drpc.org` is not a working fallback: in CC-Win's weekend report it failed 260 of
   261 log calls, on its free plan's cap of 100 blocks per call, while the advisor asks for 1000 (`LOG_CHUNK` has no
   mainnet entry, so the 1000-block default applies). Cutting the mainnet chunk to 100 would multiply the primary's
@@ -1283,8 +1291,12 @@ loop (the next attempt is the next 60 s or 15 min cycle); the page shows stale d
   `LINKED_EXAMPLES` are read). Titles keep the site name; HOMOS is not used. Repair item 1 rides along; the Ethereum
   fallback item does not (a box change). The Live tasks' code does not change, but the build and swap of the clone
   stops and starts them as in every redeploy (state kept); checks in `deploy/live/README.md`, "Checks after a deploy". Built on 3 Dec (450f610, 391ce58) on top of main with phase 6 (d9eaa2d); reviewed by the
-  analysis session (CI 47068915547 green), ticked by the owner and merged to main on 3 Dec; deployment on his word at
-  CC-Win.
+  analysis session (CI 47068915547 green), ticked by the owner and merged to main on 3 Dec (3d049a8, CI 47070535495
+  green). Deployed on the GPU box by CC-Win on the owner's word on 3 Dec: box HEAD 3d049a8 (was b0cec0f), all three
+  tasks started at 09:57:53 UTC, the observer resumed from its state; checks on 127.0.0.1:8790 passed (`/` 200 with the
+  Live page, `/assistant/` 200, `/live/api/state` 6 pools, `/api/health` `live:true` with models off, `/live/` 404,
+  `/admin` 403 without Access). The swap took two attempts (see the repair list, the leftover observer item). The look
+  of the public first screen is checked from outside, not by CC-Win.
 - Later: the visitors' questions view on the admin page (optional, AI side). The other later items are not pursued.
 
 **Not pursued (owner's decision of 25 Nov 2026: the DeFi side ends with 5.6).** Kept here with their reasoning:
