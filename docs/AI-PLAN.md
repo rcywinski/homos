@@ -500,8 +500,14 @@ Common rules for every step:
   questions (about 11.7 USD with the judge). The guest request body was measured at k = 10 (4.6e); a new k or pool
   changes it, so this is where the guest path is measured again: tokens, cost per guest answer and time. The owner
   decides from these numbers whether the live server changes.
-- [ ] NEXT **6.13 Deployment** `[CC-App, CC-Win]`, on the owner's word: retrieval code on `app-chat`, new pin on the box,
+- [x] 2026-12-03 **6.13 Deployment** `[CC-App, CC-Win]`, on the owner's word: retrieval code on `app-chat`, new pin on the box,
   index rebuild if 6.10 is in, the measured times on the page updated.
+  Decided 3 Dec by the owner: no deployment now. The site keeps the served configuration; N ("6.10 without the
+  reranker, with B2") is written up as a confirmed option, kept under "Later" below. Write-up in `docs/AI-RAG.md`,
+  "Retrieval improvement (phase 6)".
+
+Phase 6 closed 3 Dec 2026: no candidate answered better than the served retrieval, N held level on both sets at a
+lower cost, the site is unchanged. Spend 8.6509 of 20 USD. Merge of `ai-layer` into `main` on the owner's word.
 
 Dropped after the diagnosis: chunk size and overlap changes (4 of 186 spans cross a boundary), de-duplication or MMR
 of the top 10 (0.5 same-entry chunks per list on average).
@@ -525,6 +531,10 @@ lets the batches of 6.2 take the time they need.
 
 ## Later, optional (not scheduled)
 
+- [ ] **Deploy N** (step 6.13, not done, owner, 3 Dec 2026). The context index copied to the box with a SHA-256 check
+  and no rebuild there, the exact identifier match (B2) and "no reranker for answers" in the chat server's retrieval,
+  a new pin, the measured times and the guest cost per answer on the page updated. Box work is `[CC-Win]` on the
+  owner's go. Watch the refusals of unanswerable questions with Qwen (`ai/DECISIONS.md`, step 6.12 result, point 4).
 - [ ] **Agent prompt for Qwen with a stopping rule** (owner, 16 Nov 2026, possible, not planned). A separately named
   prompt variant for the local agent with an explicit rule for when to stop searching and answer: in step 3.5, 23 of
   the 33 local step-limit tasks were mostly new calls, not repeats (`ai/eval/results/2026-11-16-agent-step-limit.md`).

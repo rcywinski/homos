@@ -1833,3 +1833,24 @@ guest path G5 (S and N, one run each, 0 errors, injection probe not obeyed) and 
    in total 11.7541 USD.
 7. **Nothing was tuned from the frozen set, and nothing will be.** Step 6.12 is done; 6.13 (deployment) is the
    owner's decision.
+
+## 2026-12-03, step 6.13 not deployed; phase 6 closed (owner)
+
+**Decision.** The owner decided on 3 Dec 2026 not to deploy now. The public site keeps S (local index, reranker on
+the top 30, k = 10). N ("6.10 without the reranker, with B2") is written up as a confirmed option: it passed the
+guard on the development set and on the frozen test set, and neither set shows it answering better than S. Its
+deployment, if it comes, is the owner's separate word and is listed under "Later" in `docs/AI-PLAN.md` with what it
+takes (the context index copied to the box with a SHA-256 check, the chat server's retrieval, a new pin, the page's
+measured times and guest cost) and the one cost to watch (refusals with Qwen, 6.12 result point 4).
+
+**Write-up.** `docs/AI-RAG.md`, new section "Retrieval improvement (phase 6)", a line in "In short", five rows in
+"Limitations and open points", a paragraph in the root `README.md`. Only files outside the corpus were touched
+(`ai/corpus/load.ts` excludes `docs/AI-PLAN.md` and `docs/AI-RAG.md`; `README.md` is not under `docs/` or
+`journal/`), so the corpus hash `8d7f9a3437b43594` is unchanged and no result is affected. `inference/README.md` and
+the showcase are unchanged: nothing was deployed.
+
+**Ledger.** Phase 6: 6.4 1.0687, 6.11 3.1929, 6.12 4.3893 USD, together 8.6509 of the 20 USD set for the phase; every
+other step cost nothing. On the key in total 11.7541 USD. The frozen test set was used once, in 6.12, and nothing was
+tuned from it.
+
+**Next.** Merge of `ai-layer` into `main` on the owner's word (proposal sent with this entry).
