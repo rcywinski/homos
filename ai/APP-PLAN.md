@@ -1272,7 +1272,7 @@ loop (the next attempt is the next 60 s or 15 min cycle); the page shows stale d
   yields.llama.fi 1).
 - ~~**5.7** (optional, after 5.6) Read-only proposal cards derived from the paper decision log (REBALANCE,
   EXIT_TREND, FLAT_*), no buttons. M.~~ Not pursued (25 Nov), see below.
-- [ ] **5.8** (owner's request of 3 Dec, relayed by the analysis session and confirmed in CC-App's window) Live becomes
+- [x] **5.8** (ticked by the owner, 3 Dec; owner's request of 3 Dec, relayed by the analysis session and confirmed in CC-App's window) Live becomes
   the home page and the first tab, the assistant the second. Routes: `/` is the Live page, `/assistant/` the former
   archive page (unchanged inside), `/live/` a plain 404 (the site had not been shared, so old addresses are not kept);
   `/api/*`, `/live/api/*`, `/admin` and `/data/*` unchanged; without `SERVE_LIVE_BOT_URL`, `/` redirects to
@@ -1282,8 +1282,9 @@ loop (the next attempt is the next 60 s or 15 min cycle); the page shows stale d
   opens `/assistant/?example=holding` with one fixed example question filled in, never sent (only ids from
   `LINKED_EXAMPLES` are read). Titles keep the site name; HOMOS is not used. Repair item 1 rides along; the Ethereum
   fallback item does not (a box change). The Live tasks' code does not change, but the build and swap of the clone
-  stops and starts them as in every redeploy (state kept); checks in `deploy/live/README.md`, "Checks after a deploy". Built on 3 Dec (450f610, 391ce58) on top of main with phase 6 (d9eaa2d); awaiting the
-  analysis session's review and the owner's tick.
+  stops and starts them as in every redeploy (state kept); checks in `deploy/live/README.md`, "Checks after a deploy". Built on 3 Dec (450f610, 391ce58) on top of main with phase 6 (d9eaa2d); reviewed by the
+  analysis session (CI 47068915547 green), ticked by the owner and merged to main on 3 Dec; deployment on his word at
+  CC-Win.
 - Later: the visitors' questions view on the admin page (optional, AI side). The other later items are not pursued.
 
 **Not pursued (owner's decision of 25 Nov 2026: the DeFi side ends with 5.6).** Kept here with their reasoning:
