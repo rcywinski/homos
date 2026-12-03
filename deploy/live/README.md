@@ -12,7 +12,7 @@ The plan and the reasons are in `ai/APP-PLAN.md` section 12. This file is the ru
 |---|---|---|
 | Observer, paper step, selector, nightly data steps | `bot/live.ts` from the pinned clone `C:\HomosServe\homos` | task `HOMOS live observer`, `homos-web` |
 | Read-only bot API | `bot/server-public.ts`, `127.0.0.1:8788` only, no firewall rule | task `HOMOS live api`, `homos-web` |
-| Page and forward | the existing chat server: `/live/` and `/live/api/*` | task `HOMOS showcase server` (unchanged) |
+| Page and forward | the existing chat server: the Live page at `/` (since step 5.8; the assistant at `/assistant/`) and `/live/api/*` | task `HOMOS showcase server` (unchanged) |
 
 Both new tasks run under the existing supervisor (`ai/serve/supervise-cli.ts`): restart with back-off, at most 10
 restarts an hour. Same trigger as the other tasks: at startup with a 1 minute delay, run whether logged on or not.
@@ -167,12 +167,34 @@ Recommendation: (b), already wired as the Live list's first Arbitrum host (so ap
    few trades in the last 24 hours". `curl.exe -s http://127.0.0.1:8788/api/state` shows `statsWindow` with
    `"failed":0` for every pool, and `statsAt` for every pool with enough trades.
 4. Only then add `SERVE_LIVE_BOT_URL=http://127.0.0.1:8788` to `C:\HomosServe\serve.env` and restart
-   `HOMOS showcase server`. From this moment the archive page shows the Live link and `/live/` answers publicly.
+   `HOMOS showcase server`. From this moment `/` is the Live page (before step 5.8 it was `/live/`) and the
+   assistant page shows the Live tab.
 5. Measure for a full day and more (moved here from 5.1): calls per host and hour, failures, gaps per pool, nightly
    steps (`nightly-state.json`).
 
-Rollback: remove the `SERVE_LIVE_BOT_URL` line and restart the server task: `/live` is a plain 404 again and the
-archive page looks as before. Then stop the two Live tasks; the state folder stays for later.
+Rollback: remove the `SERVE_LIVE_BOT_URL` line and restart the server task: `/` redirects to `/assistant/`, `/live`
+is a plain 404 and the assistant page shows no Live tab. Then stop the two Live tasks; the state folder stays for later.
+
+## Checks after a deploy (since step 5.8: Live is the home page)
+
+Step 5.8 changes the chat server's static pages and bundles; the code of the two Live tasks does not change. They run
+from the same clone, though, so the build and swap stops and starts them as in "Redeploy" above (with its leftover
+process check); their state folder is kept and the simulation continues. In PowerShell, against the
+server's local port (`SERVE_PORT` in `serve.env`, 8790 by default; the same answers come through the public address):
+
+```
+curl.exe -s -o NUL -w "%{http_code}\n" http://127.0.0.1:8790/                 # 200
+curl.exe -s http://127.0.0.1:8790/ | Select-String "/live/live.js","DeFi liquidity-provision trading system"
+curl.exe -s -o NUL -w "%{http_code}\n" http://127.0.0.1:8790/assistant/       # 200, holds /app.js
+curl.exe -s http://127.0.0.1:8790/live/api/state                               # JSON with six pools
+curl.exe -s http://127.0.0.1:8790/api/health                                   # 200, "live":true
+curl.exe -s -o NUL -w "%{http_code}\n" http://127.0.0.1:8790/live/            # 404, the old address
+```
+
+Then in a browser, on the public address: the first screen shows the conclusion ("did not reliably beat simply holding
+the tokens", "not investment or trading advice"), the demonstration notice and the button "Ask the AI assistant about
+this project"; the button opens `/assistant/?example=holding` with the question filled in and nothing sent; one guest
+question still works within the usual limits.
 
 ## Redeploy (build and swap) with the Live tasks
 
