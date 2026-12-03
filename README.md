@@ -156,6 +156,11 @@ npm run agent:ask -- "Run a walk-forward on Optimism WETH/USDC 0.30% with 20-day
 
 The wait for the answer is cut in the recording; the real time of the call is in the last output line.
 
+Phase 6 (25 Nov to 3 Dec 2026) measured six candidate changes to the local retrieval the public site serves on fact
+coverage (a seventh, a question rewrite, closed on an upper bound) and judged the best on the 34 questions plus a
+frozen test set of 30 new ones. None answered better; a cheaper one held level and
+is kept as an option, and the site is unchanged.
+
 Design, every measured variant, what did not work and the open points: [`docs/AI-RAG.md`](docs/AI-RAG.md).
 
 ## Repository map

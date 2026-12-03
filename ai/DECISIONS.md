@@ -1136,3 +1136,721 @@ the standing-rule ledger (3.1032 of 5 USD), the 4.6e guest-key run and its judgm
 `inference/README.md` sections on removal, the public showcase (4.9) and the reranker on demand (4.10e). One
 conflict, the tail of this file, resolved as the union: main's entries first, then ai-layer's, no text changed;
 `package.json` merged cleanly. Full tests and lint passed before the push.
+
+## 2026-11-25, phase 6 planned: retrieval improvement (analysis session, for the owner)
+
+**Decision.** At the analysis session's request (owner's direction of 25 Nov: close the DeFi side cheaply, put the
+remaining effort and budget into the RAG), CC-Mac wrote phase 6 in `docs/AI-PLAN.md` and delivered step 6.1, the
+diagnosis, as a draft from stored files only (`ai/eval/diagnose.ts`,
+`ai/eval/results/2026-11-25-diagnosis-golden-v1-4.md`). The target is the fully local retrieval the site serves; the
+guest run of 18 Nov received exactly its stored k=10 lists. Of 20 questions wrong in 3 or more of 6 judged runs: 9
+need several chunks (mostly "partly"), 4 are not retrieved (3 of them at first-stage rank 36 to 52, just outside the
+rerank pool of 30), 2 are cut by the reranker, 4 are not retrieval, 1 has an arguable reference; chunk boundaries
+explain none (4 of 186 spans). Candidates are ranked from this; chunk size changes and de-duplication are dropped.
+
+**Budget.** Proposed, not approved: up to 4 USD per run, 20 USD for the phase (about 19 planned), or about 7.5 USD
+without the Sonnet guest-path check. The standing limits (2 per run, 5 in total, 3.1032 used) apply until the owner
+sets new ones in CC-Mac's conversation. The key expires about 10 Dec 2026. 0 USD spent.
+
+## 2026-11-25, step 6.1 approved; per-run limit raised to 4 USD (owner)
+
+**Decision.** The owner approved the step 6.1 diagnosis and accepted a limit of 4 USD per run (was 2). The phase total
+he has not set yet: until he does, the standing total of 5 USD since 17 Nov (3.1032 used, 1.8968 left) still applies,
+so no paid phase 6 step starts before he sets it. Step 6.2 is next.
+
+## 2026-11-25, phase 6 spending limit (owner)
+
+**Decision.** The owner set the limit for the whole of phase 6 at 20 USD, with up to 4 USD per run, counted in the
+same ledger from the next paid run. This replaces the 5 USD total of 17 Nov for phase 6 work; the 3.1032 USD spent
+before stays in the ledger as history. Planned about 19 USD (6.4 2.1, 6.11 4.4, 6.12 12.7).
+
+## 2026-11-25, step 6.2 (a): golden v1.5 (owner)
+
+**Decision.** The owner accepted the five review cards (`ai/eval/results/2026-11-25-golden-review-cards.md`, with the
+analysis session's revision of dated-01). Golden v1.5: dated-04 and dated-05 unchanged; dated-09 spans marked, two of
+nine supporting; id-03 three report rows added as supporting; dated-01 `HANDOFF.md:1166-1170` added as required and
+`HANDOFF.md:1156-1160` as supporting. No question or reference text changed, so judged verdicts stand. New optional
+evidence field `role` (`required` or `supporting`, unmarked = required) with the rule: a span is required only if a
+reader could state a fact the reference needs from it alone. Step 6.2 (b) marks the other questions.
+
+**Re-score.** The stored k=10 lists of 11 Nov on v1.4 and v1.5 (`ai/eval/rescore.ts`,
+`ai/eval/results/2026-11-25-rescore-k10-lists-golden-v1-5.md`). At the analysis session's request, the headline
+numbers for phase 6 are computed on required spans only (recall@k, MRR@k, span coverage), with the any-span versions
+as a second column, so adding a supporting span cannot raise them. Served variant, required: recall@10 19/26 on v1.4,
+20/26 on v1.5 (dated-01, a required source that was missing), coverage 50/186 and 50/185; any span: 19/26 and 21/26
+(id-03 is found only through supporting spans). Not a retrieval change. v1.4 and v1.5 numbers are not compared
+otherwise. `ai/eval/diagnose.ts` now reads golden v1.4 from git, so the step 6.1 table still reproduces.
+0 USD.
+
+## 2026-11-26, step 6.2 (b) batch 1: golden v1.6 (owner)
+
+**Decision.** The owner approved golden v1.6: the nine class C questions have every span marked required or
+supporting, and every required span names the facts of the reference it states (`ai/eval/review/roles-v1-6.json`, the
+review file `roles-v1-6.md` generated from it, applied by `ai/eval/roles.ts`). Required coverage now counts facts
+covered, not spans, so a fact stated in three places counts once. At the analysis session's request the gaps were
+filled instead of left out of the denominator (dated-06 three spans, dated-07 three, dated-10 one); one fact with no
+span (why-10, an absence) is reported apart. Corrected from v1.5: dated-09 `CONTEXT.md:1135-1136` required and
+`1309-1310` supporting; the 6.2 (a) card had mapped three spans to the wrong facts from memory. The generated review
+file, which prints each span's first and last line beside its facts, caught one more error before approval (why-03).
+
+**Re-score** (`ai/eval/results/2026-11-26-rescore-k10-lists-golden-v1-6.md`, stored lists of 11 Nov). Served variant:
+facts covered 50/169 (30%) plus 1 fact with no span, against 48/183 required spans; recall@10 on required spans 20/26
+and MRR@10 0.490, unchanged from v1.5. From here the fact-based figure is the coverage headline. The 17 other
+answerable questions are unmarked and count each required span as one fact until the next batch. 0 USD.
+
+## 2026-11-26, step 6.2 (b) batch 2: golden v1.7 and the phase 6 baseline (owner)
+
+**Decision.** The owner approved golden v1.7: the other 17 answerable questions have every span marked required or
+supporting with its facts (`ai/eval/review/roles-v1-7.json` and the generated `roles-v1-7.md`), so all 26 answerable
+questions now carry roles and facts. Widened: why-04 `HANDOFF.md:19-22` to `19-24`. At the analysis session's review a
+rule was added to the golden meta: a morning report row is required only when the fact is a state on a date and the
+row shows that state in full; under it dated-02 `morning-2026-09-01.md:205` is supporting (it shows the narrow
+position, not that the first rebalance was executed, nor its hour). A one-word conclusion ("no", "in none") is not a
+fact. Five facts are inferences or absences no span states and are counted apart: why-02 f, dated-04 e, id-01 e2,
+id-04 f (the D0 package "never deployed": the 18.09 entry only says it lost relevance) and why-10 c.
+
+**Baseline for phase 6** (`ai/eval/results/2026-11-26-rescore-k10-lists-golden-v1-7.md`, stored lists of 11 Nov,
+served variant "local", golden v1.7): facts covered **49/130 (38%)** plus 5 facts with no span; recall@10 on required
+spans **20/26**, recall@5 17/26; MRR@10 on required spans **0.471**. Every phase 6 candidate is compared with these
+numbers on v1.7, never with the v1.6 figures (50/169, 0.490), which count unmarked spans as facts. The MRR change from
+v1.6 comes entirely from dated-08: its rank 1 hit `EMERGENCY.md:90-91` is supporting in v1.7, so the first required hit
+is `CONTEXT.md:216-217` at rank 2. Recall is unchanged. No question or reference text changed. 0 USD.
+
+## 2026-11-26, golden text hash replaces the version check in the showcase export (owner)
+
+**Problem.** `ai/serve/export.test.ts` failed on ai-layer from c6104b0 (golden v1.5) to e973f84: the export required
+the stored v1.4 answers and verdicts to carry the current golden-meta version. ai-layer has no CI, and only the eval
+tests were run before those commits, so it went unnoticed for four commits; from now on the whole `test:ai` runs
+before every commit on ai-layer.
+
+**Decision** (the analysis session's recommendation, approved by the owner, applied after phase 5 merged to main and
+main was merged into ai-layer). Answers and verdicts depend on the question and reference text, not on evidence
+roles. `golden-meta.json` records `answersHash` (sha256 over id, question, reference and answerable in id order,
+`ai/eval/golden.ts` `answersHash`) for the current file and for every version; the hash is the same for v1.0 to v1.7,
+computed from git. The export accepts a run judged on version v only if v's hash equals the current text's, and shows
+the version the runs were judged on (1.4). The golden check fails when the recorded hash is stale. Not done, on
+purpose: rewriting the version in committed result files, or accepting any version. Showcase comparison data built on
+ai-layer is byte-identical to main's, apart from the hashes of the two golden files in the source list. 0 USD.
+
+## 2026-11-26, step 6.2 (c) held-out batch 1 and the heading-date rule (owner)
+
+**Decision.** The owner approved held-out batch 1 (`ai/eval/review/heldout-batch-1.md`, five questions by CC-Mac) and
+the owner's conditions for the whole held-out set: nothing is run on it before the freeze (first run at step 6.12);
+questions come from the whole corpus and none reworks a development question or rests on its sources; one or two
+questions per batch are his own. Written to `ai/eval/heldout.jsonl`, `ai/eval/heldout-meta.json` v0.1 (answers hash
+`c5756873922c13d8`). The batch tool `ai/eval/heldout.ts` refuses ranges that overlap development ranges and required
+spans that share a chunk with required development evidence (added after the analysis session's review, which also
+withdrew a first why item: it restated dev why-09's finding from the same DECYZJE section); `ai/eval/heldout.test.ts`
+fails if any other code names the held-out file.
+
+**Heading-date rule** (added to `golden-meta.json`, no development item changes): a date that stands only in a journal
+entry's heading counts for every span of that entry, because every chunk of the entry carries the date in its
+metadata, shown to both the reranker and the generator. 0 USD.
+
+## 2026-11-26, step 6.2 (c) held-out batch 2: the owner's questions (owner)
+
+**Decision.** The owner approved batch 2 (`ai/eval/review/heldout-batch-2.md`): his three questions kept in his own
+words (Polish originals in the notes). His question 1 was split; the time-to-closure part was dropped because dev
+dated-08 and na-05 test those dates, and the 27.08 outcome left out of ho-why-02's reference because it is dev
+dated-01's fact and shares its chunks. His question 2 was read as the position-values fix and replaces CC-Mac's
+ho-why-01 on the same finding (withdrawn). ho-na-02's judged verdict is reported separately at step 6.12 when its
+retrieval comes from the 27.08 morning chunks shared with dev items. Held-out v0.2, 7 items. The review file now
+shows the spread by source file and journal month; batch 2 left the set clustered in August and in CONTEXT.md, so the
+next batches draw on September and on the infrastructure documents. 0 USD.
+
+## 2026-11-26, step 6.2 (c) held-out batch 3 (owner)
+
+**Decision.** The owner approved batch 3 (`ai/eval/review/heldout-batch-3.md`): eight items by CC-Mac drawn mostly
+from September and the operations documents, and two of his own (wallet connection; what happens after confirming a
+new position). After the analysis session's review, the owner's "how" questions are labelled why (no new category,
+so counts stay comparable with the dev set), and ho-why-06 names the two paths the corpus records (cockpit window and
+manual form) instead of attributing the manual form's eth_call simulation to the cockpit; its after-signing part is
+in the reference but not scored, because its source shares a chunk with dev dated-01. Two first drafts were replaced
+by the chunk check (floorBalanceStr; the after-signing span as required). Held-out v0.3, 17 items: why 6, dated 4,
+identifier 3, partial 3, no 1. Batch 4 adds at least three dated items whose required evidence is September morning
+report lines, including one "latest" question, so step 6.8 can be measured on the held-out set. 0 USD.
+
+## 2026-11-26, step 6.2 (c) held-out batch 4
+
+**Decision.** The owner approved batch 4 (`ai/eval/review/heldout-batch-4.md`): eight items by CC-Mac, with three
+dated items whose required evidence is September morning report lines (tranche value on 5 September, RANKING WIDE on
+3 vs 4 September, paper trading in the last report), so step 6.8 can be measured on the held-out set. The analysis
+session's review replaced the tranche 2 item, which tested dev why-02's finding through sources in other chunks: the
+closest-dev line now compares the reference with the dev question's facts, not only its sources. Its replacement,
+ho-na-05, asks how a Telegram alert link opened the right proposal card; the link was planned on 17 August and never
+built, so the answer is partial. ho-dated-05 is asked as a visitor would, without naming the report; its note records
+the 15 September trap (almost the same balance, told apart only by the $5,967.33 total). The owner's own questions
+for this batch did not arrive before approval and go to batch 5. Held-out v0.4, 25 items: why 7, dated 7, partial or
+no 6, identifier 5. Batch 5, the last before the freeze, adds about five items including the owner's. 0 USD.
+
+## 2026-11-26, step 6.2 (c) held-out batch 5 (owner)
+
+**Decision.** The owner approved batch 5 (`ai/eval/review/heldout-batch-5.md`), the last before the freeze. Of his
+four questions, question 1 (what led to real capital and whether tests backed it) became ho-why-10, with only the tests
+scored (the 19.08 walk-forward recommendation, the hybrid tested before entry); the 720-day result, the FOMO note and
+the 27.08 90-day replay stay in the reference unscored, because they are dev why-02 and why-08 facts or share their
+chunk. Questions 3 and 4 (whether a rebalance kept the position and needed a new transaction) were merged into
+ho-why-11, which scores the rebalance mechanism; closing and minting a new position (dev id-03) and the owner's
+signature (dev why-06) are stated but not scored. Question 2 (an automatic opening function) was dropped as dev why-06
+almost word for word. CC-Mac added ho-why-09 (majors-only), ho-na-07 (MEV protection required in the plan, not built)
+and ho-na-08 (no ML model; the only mention is the 26.08 literature finding, added after the analysis session's
+review). A Docker item was refused by the overlap check (its only source is dev why-07's related range). Held-out
+v0.5, 30 items: why 10, dated 7, partial 6, identifier 5, no 2. 0 USD.
+
+## 2026-11-26, step 6.2 (c) held-out set frozen (owner)
+
+**Decision.** The owner froze the held-out test set: `ai/eval/heldout.jsonl` v1.0, 30 items, content identical to
+v0.5, answersHash 4f279f34a0606eeb, sha256 of the file:
+
+`078c877839036c75799fdac06ddaa92d25d09de85d24b46db6d54dcfb3eb804c`
+
+From now on the 34 golden questions (v1.7) are the development set and these 30 the test set. Nothing has been run on
+the test set (no retrieval, no model); its first run is step 6.12, once, on the configuration chosen on the
+development set. Tuning reads development results only. If a held-out item must change later, that is a new version
+with a reason and a new hash, and numbers on v1.0 are not compared with numbers on it. `ai/eval/heldout.test.ts`
+keeps failing any code outside the held-out tool that names the file. Step 6.2 is done; 6.3 is next. 0 USD.
+
+## 2026-11-26, step 6.3 retrieval diagnostic (owner)
+
+**Decision.** The owner approved the diagnostic and its baseline numbers for the development set (golden v1.7):
+`ai/eval/results/2026-11-26-retrieval-diag-golden-v1-7.md` and `.json`. One box window (CC-Win, the owner's go) cached
+the query vectors and the reranker scores of the first-stage top 100 in `ai/index/`; everything else is computed on the
+Mac. The served setting reproduces the stored 11 Nov lists exactly (local 17, 20 of 26, MRR 0.471, facts 49/130;
+chosen 16, 20, 0.490, 53/130). The analysis session reviewed the conclusions before this entry; its four corrections
+are in the text below.
+
+Where the 173 required spans are lost, served setting at k = 10:
+
+| | beyond first-stage rank 100 | ranks 31 to 100 | in the 30, outside the final 10 | in the top 10 |
+|---|---|---|---|---|
+| local | 64 | 37 | 26 | 46 |
+| chosen | 54 | 35 | 26 | 58 |
+
+In facts (130, 5 with no span): local reaches 82 in the first stage's top 100, 60 in its top 30, 49 in the served top
+10; chosen 95, 70, 53. So the largest loss is before rank 100, and on local no reranking of the top 100 can exceed
+82/130.
+
+Observations, not decisions:
+
+- The reranker adds no fact coverage at k = 10 in either variant (local 49 to 49, chosen first stage 56 to 53) and
+  improves the top 5 only on local (14 to 17 of 26). This rests on 3 facts and 2 questions with no judged answers:
+  "no reranker" and fusion are candidates for 6.6, decided on judged dev runs under the two-run rule.
+- Of the 64 local spans beyond rank 100, 35 have no BM25 rank at all (English question, Polish journal); chosen 4 of
+  54. A free upper bound measured at the owner's request (local index, cached Sonnet Polish rendering for BM25, first
+  stage only) closes the BM25 gap (5 of 64 with no BM25 rank) but not the coverage: still 64 spans beyond rank 100,
+  facts in the top 100 83 against 82, at k = 10 51 against 49. So chosen's lead in the first stage (95 facts in its
+  top 100) comes mostly from the generated contexts in the index, not from the Polish query. This argues against
+  moving 6.9 forward and for measuring 6.10 (committed contexts in the local index) early, as a first-stage
+  coverage check.
+- At equal pool cost more context helps more than a deeper pool on local: first stage k = 20 gives 57 facts, rerank
+  top 100 at k = 20 gives 62, served k = 10 gives 49. Input for 6.7.
+- Reranker scores are stable across batch sizes: at most 0.0017 between the 30- and 100-document calls; the served
+  top 10 changes in 2 (local) and 1 (chosen) of 34 questions.
+
+Step 6.3 is done; 6.4 is next. 0 USD.
+
+## 2026-11-27, step 6.10 first stage measured before 6.4 (owner)
+
+**Decision.** At the owner's request the first stage of candidate 6.10 was measured before 6.4, free: the index with
+the committed Haiku contexts (`ollama-bge-m3.ctx-haiku`, already built, the one "chosen" uses), BM25 over the same
+text, the plain English question to both, no translation, no reranker. It is a new section of the 6.3 report
+(`ai/eval/results/2026-11-26-retrieval-diag-golden-v1-7.md`, regenerated; the reproduction check still reads "same").
+
+Facts covered (of 130) by the first stage alone:
+
+| first stage | k = 10 | k = 20 | k = 50 | k = 100 |
+|---|---|---|---|---|
+| local (served, no context) | 49 | 57 | 68 | 82 |
+| local + Polish query for BM25 (6.9 upper bound) | 51 | 60 | 74 | 83 |
+| contexts in the index, plain question (6.10) | 56 | 65 | 73 | 89 |
+| chosen (contexts plus Polish query) | 56 | 67 | 78 | 95 |
+
+Required spans beyond fused rank 100: local 64, 6.9 64, 6.10 60, chosen 54. Recall@10 (questions): local 18, 6.10 20,
+chosen 22 of 26.
+
+Reading: in the top 10 to 20 the contexts alone match chosen (56 against 56 at k = 10); deeper, the Polish query adds
+on top of the contexts (89 to 95 at k = 100), while on its own it adds almost nothing (82 to 83). This corrects the
+6.3 entry's "mostly from the contexts": at k = 100 the contexts give 7 of chosen's 13 extra facts, the combination
+the rest. The picture per question is mixed: against the served local top 10, net +7 facts, but 9 questions gain
+and 6 lose (dated-06 3 to 1, why-03, why-10 and dated-01 1 to 0 at k = 10). So 6.10 is a candidate, not a result:
+with 34 questions a swing of this size needs the judged two-run comparison. It gains on first-stage coverage, which
+is the condition the plan set for taking it to a judged run;
+the reranker on this pool is not measured yet (needs a box window), and the decision on a judged run is in 6.11.
+Plan order unchanged: 6.4 is next. 0 USD.
+
+## 2026-11-27, step 6.4 judged baseline and the method for choosing candidates (owner)
+
+**Decision.** The owner approved the judged baseline on the 34 development questions only (the test set gets its
+baseline in 6.12; nothing ran on it): `ai/eval/results/2026-11-27-baseline-6-4-golden-v1-7.md`. Two runs of the
+served local configuration through the public chat server on the box (pin b0cec0f, no checkout, per-visitor limits
+raised to 80 for the window and restored to the defaults, admin switch on for the window only, CC-Win with the
+owner's go), raw files in the gitignored `data/lan-run-6.4/` (SHA-256 3fac1588...9026f and a49c3c78...c0cd8,
+checked on the Mac), judged by Opus 5.5 with the 3.2 prompt, `--no-retry`, 0 failed calls.
+
+| run | correct | partly | incorrect | supported | partly supported | unsupported |
+|---|---|---|---|---|---|---|
+| b64r1 | 15 | 12 | 7 | 7 | 26 | 1 |
+| b64r2 | 19 | 10 | 5 | 5 | 27 | 2 |
+
+- Every answer of both runs was given exactly the stored local list of 6.3, in the same order. So the whole
+  difference between the runs (4 correct, 10 of 34 verdicts) comes from generation and the judge, not from
+  retrieval. The served sampling is temperature 0.7 with no seed (`ai/serve/config.ts`); four of the ten flips are
+  no-answer questions, and "not in the data" fell from 7 to 4 answers between the runs.
+- The question and reference text is unchanged since v1.0 (answersHash 311917237fe235c7), so the verdicts compare
+  with 4.8j2 and 4.8j3, which ran the same configuration (between their pins and b0cec0f the Qwen prompt, sampling,
+  k, `answer.ts` and `numbers.ts` did not change; the changes are guest mode, admin and options for other models).
+  Baseline from four runs: 15, 16, 18, 19 correct (mean 17), 4 to 7 incorrect. dated-04, dated-05 and id-07 are
+  incorrect in both 6.4 runs.
+- 6.10 after reranking, fetched in the same window (an observation): rerank top 30, k = 10, 52 facts and 18 of 26
+  questions against 49 and 20 for local; 7 questions gain, 4 lose (dated-06 3 to 0). Its first stage alone had 56
+  facts and 20 of 26: in 6.3 and here the reranker gives back first-stage gains at k = 10. "No reranker on the
+  context index" is a candidate under 6.6, not a result.
+
+**Method (owner).** The retrieval gains measured so far are 3 to 7 facts of 130, while the judged count moves by 4 of
+34 with retrieval unchanged, so two judged runs cannot confirm or refute gains of that size. Fact coverage
+(deterministic, free) chooses the retrieval candidates; judged runs guard against regressions and check the three
+questions incorrect in every run and the verdicts that stay partly correct in all four runs. The 6.11 decision rule
+is written here before the first candidate is judged, and the candidates taken to judged runs are few and named in
+advance: many settings have now been scored on the same 34 questions, and the frozen test set is what protects the
+final claim. Once, before 6.11, one 6.4 run is judged again (about 0.53 USD) to measure the judge's share of the
+spread.
+
+**Cost.** 1.0687 USD (b64r1 0.5316, b64r2 0.5371). The `--max-usd 1` cap stopped b64r1 at 24 of 34 after 0.3673 USD,
+because it reserves the worst case of each call (8000 output tokens) for all four concurrent calls; the other 10 were
+judged with `--max-usd 0.63 --concurrency 1`, so the run stayed within its cap. For 6.11: concurrency 1, or a cap of
+2 USD inside the 4 USD per-run limit. Phase 6: 1.0687 of 20 USD. On the key in total: 4.1719 USD (3.1032 before
+phase 6). Step 6.4 is done; 6.5 is next.
+
+## 2026-11-27, step 6.5 deeper rerank pool, and no extra judge pass (owner)
+
+**Decision.** The owner approved the 6.5 measurement, free from the cached reranker scores: a new section of the
+6.3 report (`ai/eval/results/2026-11-26-retrieval-diag-golden-v1-7.md`, regenerated; reproduction check "same", the
+6.10 rows unchanged). The six candidates were named by the owner before the section was computed (rerank top 50 and
+60 as planned, top 100 added by him), on the local index and on the context index of 6.10 (plain question). Against
+the served local row (rerank top 30, k = 10: 49 facts, 20 of 26 questions):
+
+| candidate | recall@10 | MRR@10 | facts | questions gaining / losing |
+|---|---|---|---|---|
+| local top 50 | 18 | 0.476 | 47 | 2 / 3 |
+| local top 60 | 19 | 0.528 | 50 | 5 / 3 |
+| local top 100 | 20 | 0.558 | 55 | 8 / 3 |
+| 6.10 top 50 | 19 | 0.479 | 55 | 8 / 3 |
+| 6.10 top 60 | 21 | 0.558 | 56 | 10 / 3 |
+| 6.10 top 100 | 22 | 0.575 | 60 | 12 / 2 |
+
+Observations, not decisions: on the local index a deeper pool alone adds little (only top 100, +6 facts, no recall
+gain); the context index with a deep pool gives the most (+11 facts at top 100) and is the first setting that moves
+all three questions incorrect in every judged run (dated-04 +1, dated-05 +1, id-07 +2). dated-06 loses in every
+deeper pool (3 facts to 0 or 1), to be read in 6.11. The deeper pools use the 100-document call's scores (at most
+0.0017 from the served call). Under the method of 6.4, fact coverage puts "6.10 top 100" and possibly "6.10 top 60"
+forward for the judged runs of 6.11; reranker time per question at 30, 50, 60 and 100 documents is measured on the
+box in the window before 6.11 (owner).
+
+**No extra judge pass.** The owner dropped the planned re-judge of one 6.4 run (about 0.53 USD): the judge's own share
+of the spread is already measured in 4.8j2, 2 of 29 verdicts on identical answers (sets lan48b and lan48bf), with the
+same judge (`claude-opus-5-5`, effort medium) and the judge prompt unchanged since step 1.9. Against 10 of 34 verdicts
+differing between the two 6.4 runs, generation is the larger part of the spread. 0 USD. Step 6.5 is done; 6.6 is next.
+
+## 2026-11-27, step 6.6 rule for fusion rows, written before the tables were computed (owner)
+
+**Rule.** The 6.6 candidates are fixed before any table is computed: no reranker (first stage only) on the local
+index and on the context index of 6.10, and a weighted RRF of the reranker order and the first-stage order,
+`w/(60 + reranker rank) + (1 - w)/(60 + first-stage rank)`, ties broken by first-stage rank, on rerank pools 30 and
+100, on both indexes, at w = 0.5, 0.7 and 0.9 (14 rows, every one reported, all at k = 10 against the served local
+row). A fusion row goes forward to the judged runs of 6.11 only if its gain over the served row (more facts covered
+than its 49, the measure that chooses candidates since 6.4) holds at two or more of the three weights on the same
+pool and the same index. A single peak does not go forward. Check before the
+tables: on the real data, w = 0 must give exactly the no-reranker row and w = 1 exactly the 6.5 row (or the served
+row at pool 30) for the same pool and index.
+
+**Result (owner approved 27 Nov).** The rule above was written before the tables were computed and committed
+together with the result, so the commit history does not prove the order; the owner judged a separate commit useless
+once the tables existed. Computed in the 6.3 report (`ai/eval/results/2026-11-26-retrieval-diag-golden-v1-7.md`,
+section "6.6 candidates", earlier sections unchanged, reproduction check "same"). The check at the two ends held on
+the real data: w = 0 gave the no-reranker top 10 and w = 1 the reranked top 10 on all 34 questions, for both indexes
+and both pools. Against the served row (49 facts, 20 of 26 at recall@10):
+
+| setting | reranker documents | recall@10 | facts, w = 0.5 / 0.7 / 0.9 |
+|---|---|---|---|
+| local, no reranker | 0 | 18 | 49 |
+| 6.10, no reranker | 0 | 20 | 56 |
+| local pool 30, fused | 30 | 20 / 20 / 20 | 49 / 51 / 49 |
+| local pool 100, fused | 100 | 20 / 22 / 20 | 49 / 53 / 55 |
+| 6.10 pool 30, fused | 30 | 20 / 18 / 18 | 54 / 53 / 53 |
+| 6.10 pool 100, fused | 100 | 18 / 21 / 22 | 54 / 60 / 61 |
+
+The rule passes local pool 100 (0.7, 0.9), 6.10 pool 30 and 6.10 pool 100 (all three weights); local pool 30 has a
+single peak and fails. The rule was a necessary condition, not a sufficient one: the fusion does not go to 6.11
+because it adds nothing over the rows without it, 61 against 60 for 6.10 at pool 100 (6.5) and 53 to 54 against 56
+for 6.10 without the reranker at pool 30.
+
+**Candidates for 6.11 (owner).** "6.10 without the reranker" (56 facts, no reranker time) and "6.10 rerank top 100"
+(60 facts, reranker time for 100 documents measured in the window before 6.11). The 6.11 decision rule is committed
+on its own, before the first judged run.
+
+**dated-06 (read by hand).** Served local carries its 3 facts at reranked ranks 1, 8 and 9. At pool 100 on the local
+index five HANDOFF.md inbox sections from first-stage ranks 41 to 100 push two of them out; on the context index the
+top 10 is already nine copies of the "pipeline-task.log (tail)" section of morning reports of other dates at pool 30.
+The owner added dated-06 to the questions watched in 6.11 and made it the test case of 6.8 (dates in the question).
+0 USD. Step 6.6 is done; 6.7 is next.
+
+
+## 2026-11-27, step 6.7 rules, written before the tables were computed (analysis session, under the owner's delegation)
+
+From 6.7 to 6.11 the owner delegated plan and result approval to the analysis session (27 Nov), within the 4 USD per
+run and 20 USD phase limits; the box, spending above the limits, merge to main and deployment stay his own word, and
+the test set is first run in 6.12.
+
+**Candidates.** k = 15 and k = 20 on three bases (served local, "6.10 without the reranker", "6.10 rerank top 100");
+(b) the top 5 hits each followed by the next chunk of the same file, capped at 10 chunks; (c) the top 10 hits each
+followed by the next chunk of the same file, at most 20 chunks. Same three bases, 12 rows, every one reported. Before
+the neighbour rows: the bound, at k = 10 per base, of missed required spans and facts that sit in the chunk before or
+after a top 10 hit in the same file, previous and next counted separately.
+
+**Price of the gain (amendment 1).** For each k row and each (c) row: facts gained over its own k = 10 base, chunks
+added, Qwen prompt tokens added, and facts gained per 1000 added tokens. Tokens are counted, not estimated: the
+served prompt (`answerUserPrompt` with the served system prompt) through the Qwen tokenizer the server uses for its
+own fit check. The fit condition is the server's: system plus user prompt plus 64 tokens of template overhead plus
+`num_predict` 2048 within `num_ctx` 17408 (the served preset `qwen-p-local`; the 24576 in the plan text is not what is
+served). Such a row is a 6.11 candidate only if (i) it fits for every question and (ii) it gains at least 6 facts over
+its own k = 10 base at k = 15, at least 10 at k = 20, or for (c) at least 10. A row that does not fit is reported but
+cannot go forward, since changing `num_ctx` is a box change. A (b) row, same chunk count, is a candidate only if it
+gains more than 2 facts over its own base.
+
+**At most one 6.7 row enters 6.11 (amendment 2),** as the fourth configuration next to served, "6.10 without the
+reranker" and "6.10 rerank top 100". If several pass, the one with the most facts per 1000 added tokens goes (for a
+(b) row, which adds no tokens, the most facts gained). 6.11 stays at four configurations and about 4.4 USD.
+
+**Result (approved by the analysis session, 27 Nov).** Computed in the 6.3 report (section "6.7 candidates";
+earlier sections unchanged, reproduction check "same"). No row passes the rules above, none goes to 6.11, which stays
+at served, "6.10 without the reranker" and "6.10 rerank top 100".
+
+| base (facts at k = 10) | k = 15 | k = 20 | (b) top 5 + next | (c) top 10 + next |
+|---|---|---|---|---|
+| local, served (49) | +3, fits 24 of 34 | +5, fits 13 | -2 (2 gain, 4 lose) | +3, fits 14 |
+| 6.10 without the reranker (56) | +4, fits 29 | +9, fits 21 | -6 (2, 7) | +3, fits 25 |
+| 6.10 rerank top 100 (60) | +2, fits 11 | +3, fits 3 | -5 (2, 7) | +5, fits 11 |
+
+Facts per 1000 added tokens run from 0.29 to 1.31; the best, "6.10 without the reranker" at k = 20 (+9 for about
+6 860 added tokens per question), misses both the gain bar (10) and the fit. A larger k would need `num_ctx` raised on
+the box, the owner's own decision (VRAM), recorded as an open box question, not a candidate.
+
+**Correction.** The served `num_ctx` is 17408 with `num_predict` 2048 (preset `qwen-p-local`, `ai/serve/config.ts`),
+not the 24576 the 6.7 plan text assumed; the plan text is corrected. (24576 is the phase 3 agent setting and the
+value of a 16 Nov load test on the box, not what the chat serves.)
+
+**Bound.** At most 7 of the 70 to 81 facts missed at k = 10 sit in the chunk before or after a top 10 hit, so
+neighbour chunks cannot matter on this corpus, and (b) loses facts on all three bases.
+
+**Side finding for 6.11.** At k = 10 the median Qwen prompt is 6 775 tokens for "6.10 without the reranker", against
+9 818 for served and 10 797 for "6.10 rerank top 100" (guest Sonnet input estimate 9 051, 13 117 and 14 424): that
+candidate is about a third cheaper per answer and has no reranker time, with 56 facts against 60. Its prompts are
+shorter because it gives shorter chunks: median 1 494 characters per chunk in its top 10, against 2 094 served and
+2 373 for top 100, with the same share of morning report chunks (89, 85 and 87 of 340); both reranked lists favour
+longer chunks.
+
+**What the counts assume.** Tokens were counted on the Mac from the local Qwen tokenizer file
+(`ai/index/tokenizers/qwen3.8-27b`), no call to the box, and the generator prompt is the chunk text only, without the
+generated context: `answerUserPrompt` prints `chunk.text`, and the generated contexts go to the index and the reranker
+only (`ai/answer/retrieval.ts`, as since step 1.8). For the 6.10 candidates the same is assumed; it is to be written
+into step 6.10 before 6.11. 0 USD. Step 6.7 is done; 6.8 is next.
+
+## 2026-11-27, step 6.8 rules, written before the tables were computed (analysis session, under the owner's delegation)
+
+**Detectors.** General patterns, written while knowing the development questions; 6.12 on the frozen test set is the
+check of whether they generalise, and the test set is not opened for this. Temporal word: `first` or `earliest` (date
+order ascending), `last`, `latest` or `final` (descending), whole words, the first one found decides. Date: the BM25
+tokenizer's own date normalisation (`normaliseDates`, step 1.5: ISO, dd.mm, dd.mm.yyyy, day and month name in either
+order). Identifier: `#` followed by digits, UPPER_SNAKE (`[A-Z][A-Z0-9]*_[A-Z0-9_]+`), camelCase
+(`[a-z]+[A-Z][A-Za-z0-9]*`), and a capital letter followed by digits with an optional `.digits` (`D0`, `E8.2`). A
+`#` number is matched by its digits. The false positives stay and are reported (why-09 contains "first"); the
+patterns are not adjusted to the questions. dated-05 has no temporal word and no date, and id-07 no identifier: both
+are unchanged by construction in A and B, and shown so.
+
+**Candidates.** Bases: the two 6.11 candidates, "6.10 without the reranker" and "6.10 rerank top 100", at k = 10;
+served local is a reference row only.
+- A, temporal order: the pool is the base's top 30. A chunk's date is its metadata `date` (the journal entry header
+  or the report's file name, as loaded), never parsed from free text. Chunks without a date keep their base rank and
+  take no part; the dated chunks of the pool are reordered among the slots they hold by the 6.6 fusion of their base
+  order with the date order (ties by base rank), at w_date 0.3 and 0.5. A date named in the question puts the pool's
+  chunks of that date first, in base order. Questions with neither are unchanged. 4 rows.
+- B, exact identifier: B1 moves the chunks of the base's top 100 that contain a detected identifier verbatim to the
+  front, in base order; B2 puts first at most 5 chunks of the whole corpus that contain it, ordered by the base
+  index's BM25 rank for the question, then the base order. Questions without an identifier are unchanged. 4 rows.
+- C, repeated sections: in any question, at most 2 chunks with an identical section title in the top 10, the rest
+  filled in base order. 2 rows; the report gives how many of the 34 questions it touches and every one that changes.
+
+**Bounds first.** For A, per base, the facts missed at k = 10 on questions with a temporal word or a date, and how
+many sit in a dated chunk at ranks 11 to 30 (all A can lift). For B, the facts missed on questions with an
+identifier, and how many sit in chunks containing the identifier: in the top 100 (B1), in the corpus (B2). A family
+whose bound is below 3 facts cannot pass; its rows are reported in short form.
+
+**Rule.** A row passes on a base if it gains at least 3 facts over that base at k = 10, and: for A, at both weights;
+for A and B, no question outside its target category (dated questions for A, id questions for B) loses a fact, so a
+false detection such as why-09 must not cost; for C, which acts on every question, at most one question loses, by
+at most one fact. At most one 6.8 configuration enters 6.11, as the fourth (the slot 6.7 left free), on the base
+where it gains most; if several rows pass in one family, the one with the most facts gained. If two families pass,
+their combination is computed on the cache as one extra row and reported before 6.11, still one fourth configuration
+(about 4.4 USD in total). A passing row also states what it changes in the served path. Watched questions dated-04,
+dated-05, dated-06 and id-07 are listed per row.
+
+**Result (approved by the analysis session, 27 Nov).** Computed in the 6.3 report (section "6.8 candidates"; earlier
+sections unchanged, reproduction check "same"). Detections: a temporal word in why-09 (a false positive, kept),
+dated-01, 02, 04, 06 and 09; a date in dated-03; an identifier in id-01 to id-06 and in why-08 ("cbBTC", camelCase).
+Reachable facts (bounds): A 3 of 23 and 2 of 23; B1 7 of 14 and 3 of 10; B2 11 of 14 and 7 of 10, on "6.10 without
+the reranker" and "6.10 rerank top 100".
+
+| base (facts at k = 10) | A, w_date 0.3 | A, 0.5 | B1 | B2 | C |
+|---|---|---|---|---|---|
+| 6.10 without the reranker (56) | 0 | 0 | +2 | **+3** | +1 (one loses) |
+| 6.10 rerank top 100 (60) | -3 | -2 | 0 | 0 | +1 (two lose) |
+
+- A fails. Date order hurts dated-02 ("first rebalance on real capital"): the earliest dated chunks are the paper
+  trading entries, which come before the real capital, so "first" in a question is not "earliest chunk".
+- C fails: it lifts dated-06 (+3 at top 100) but costs dated-04 and dated-05, two watched questions.
+- B2 on "6.10 without the reranker" meets the bar exactly (why-08 +1, id-02 +1, id-04 +1). One of the three facts
+  comes from why-08 through "cbBTC", outside the id category; gains outside the target are allowed by the rule.
+- B1 and B2 give 0 on "6.10 rerank top 100": the reranker over 100 documents already brings the identifier chunks.
+
+**Deviation from the rule written in advance (analysis session, decided before any judged run).** B2 does not become
+a separate fourth configuration; it is folded into the "6.10 without the reranker" candidate. 6.11 has three
+configurations: served, "6.10 without the reranker, with B2" (59 facts) and "6.10 rerank top 100" (60 facts, where
+B2 changes nothing). Reasons: the row differs from its base on 7 questions only, which two judged runs cannot resolve
+against a spread of 10 of 34 verdicts between the two 6.4 runs; three configurations cost about 3.3 USD instead of
+4.4 and shorten the box window; the phase budget is tight (1.0687 of 20 USD spent, 6.12 needs about 13.7).
+
+**Generalisation check.** B2 passes at the bar with patterns written knowing the development questions, so step 6.12
+gets a free check: fact coverage on the frozen test set of the final configuration with and without B2, computed
+only there, after the configuration is fixed. It needs the test questions' bge-m3 query vectors (and reranker scores
+if the final configuration reranks) from the box, which the 6.12 runs touch anyway. The frozen set is not opened now.
+In the served path B changes retrieval only: a verbatim identifier scan over the corpus text on the server, then BM25
+order; no model, no box change apart from deployment. 0 USD. Step 6.8 is done; 6.9 is next.
+
+## 2026-11-27, step 6.9 closed without a build (analysis session, under the owner's delegation)
+
+6.9 (the local model rewrites the question) was to run only if 6.5 to 6.8 left class A open. The free bound already
+in the 6.3 report used a stronger rewrite than Qwen could give, Sonnet's Polish rendering for BM25 ("chosen": the
+context index plus the Polish query), against the same index with the plain question ("ctx-plain"), facts covered at
+k = 10: first stage 56 and 56; reranked over the top 30, 53 and 52; reranked over the top 100, 56 and 60. The rewrite
+raises recall at the first stage (22 against 20 of 26 at k = 10, 95 against 89 facts at k = 100), but none of it
+reaches the top 10 of the configurations 6.11 compares, and over 100 documents the plain question does better. So the
+rewrite cannot change the 6.11 choice, and it would add a Qwen call before retrieval for every question, which the
+guest "search" state does not allow. No build, no box item, 0 USD. Step 6.9 is closed; 6.10 is next.
+
+## 2026-11-27, step 6.10 the context index as a candidate, and the 6.11 path (analysis session, under the owner's delegation)
+
+**What serving it needs (6.13, not now).** The context index `ai/index/ollama-bge-m3.ctx-haiku.json` (12.3 MB, built
+on the Mac on 10 Nov, SHA-256 59f44e46ef440ba17815f6a012ab7d83b51942f3017057ccd3166f07a3535852) copied to the box as
+the meta index was in 4.8, SHA-256 compared after the copy, and the start-up check (`checkIndex`) extended to the
+context view. The contexts file `ai/context/contexts-haiku.jsonl` is in git. No rebuild on the box: bge-m3 there only
+embeds the live question. Code on `app-chat`: the context view for vectors and BM25; for "6.10 without the reranker,
+with B2" no reranker and the identifier scan; for "6.10 rerank top 100" the reranker over 100 documents with the
+contexts in its text; a preset tied to the 6.11 run.
+
+**Running cost of contexts.** One Haiku call per new or changed chunk: 957 chunks cost 0.4348 USD plus 0.0793 USD for
+85 retried (10 Nov), 0.5141 USD in all, about 0.0005 USD per chunk. The corpus is closed and changes only on purpose,
+so this is a rebuild cost; any corpus change also needs a new index and a copy to the box, as today.
+
+**The generator sees the chunk text only**; the contexts go to the index and the reranker.
+
+**The 6.11 path.** The candidates are not served, so all three configurations go through one path: the answer runner
+(`npm run ai:answers -- --generator local --chunks-file <file> --chunks <variant>`) from the Mac against Ollama on the
+box over the LAN (reachable as in 6.3 and 6.4, no listener or firewall change, CC-Win), with the generator built from
+the served preset and compared with it field by field (`compareWithPreset`: model, tokenizer, thinking, `num_ctx`,
+`num_predict`, keep-alive, network retries, system prompt by SHA-256 and name, user prompt builder, every sampling
+option), written into each run file and refused on any difference. The served row is rerun in this path. Lists:
+`ai/eval/results/2026-11-27-chunk-lists-k10-6-11-golden-v1-7.json`, SHA-256
+2fca459de5be666864e70e72c8402ad094c2a326709e590876b385eeba3b8ff2: served 49 facts (equal to the stored 11 Nov
+lists), ctx-first-b2 59, ctx-100 60, 34 questions, 10 chunks each. Reranker time is measured by
+`ai/eval/rerank-time-611.ts` from the Mac with the real documents (1, 30 without context, 100 with context). 0 USD.
+Step 6.10 is done; 6.11 is next.
+
+## 2026-11-27, step 6.11 decision rule, committed before the first run (analysis session, under the owner's delegation)
+
+This rule cannot be changed after the first 6.11 run starts. Tuning reads development results only; 6.12 on the
+frozen test set is the confirmation, and deployment is the owner's separate decision in 6.13.
+
+**Configurations.** S served (local index, rerank top 30), N "6.10 without the reranker, with B2" (identifier match
+of 6.8), H "6.10 rerank top 100". k = 10 lists from the committed file (SHA-256
+2fca459de5be666864e70e72c8402ad094c2a326709e590876b385eeba3b8ff2), Qwen with the served preset through
+`ai:answers --chunks-file` (the preset check written into each run file), two runs each, all six in one box window, in
+the interleaved order S, N, H, S, N, H, so that a drift during the window does not line up with one configuration.
+The start and end time of each run are recorded.
+
+**Judge.** Opus 5.5, effort medium, the step 3.2 prompt, `--no-retry`, concurrency 1, cap 2 USD per judge run. About
+0.53 USD per run, about 3.2 USD for six, inside the 4 USD per run limit; phase 6 at about 4.3 of 20 USD.
+
+**Errors.** A run that stops on an error is discarded whole and reported, never used in part. A repeat inside the
+same window is allowed only if the stop was not a model load failure and the window's hour is not exceeded;
+otherwise it is a new request to the owner. With fewer than two complete runs for a configuration, nothing is decided
+for it.
+
+**Sanity of the path.** S's two runs must land inside or next to the known range of the served configuration
+through the chat server, 15 to 19 correct of 34 (4.8j2, 4.8j3, 6.4). If both are at 12 or below, or both at 22 or
+above (more than 2 beyond the range, above the judge's own spread of 2 of 29), the runner path differs from the chat
+server: nothing is decided, and the difference is found first.
+
+**Guard, per candidate against S in the same path, means of two runs.** Correct not lower than S by more than 3;
+incorrect not higher by more than 2; unsupported not higher by more than 2. A candidate failing any of these is out.
+Where the margins come from: the four served runs gave correct 15, 16, 18, 19, incorrect 7, 5, 5, 4 and unsupported
+1, 2, 0, 1, so the difference of two means of two runs has a standard deviation of about 1.8 for correct and about 1.3
+for incorrect; a margin of 2 on correct would reject a candidate equal to S about one time in seven on that measure
+alone. Unsupported stays in the guard because a shorter context is where unsupported claims could grow. The guard
+catches a clear regression only; it cannot show a small one.
+
+**Watched questions.** dated-04, dated-05, dated-06 and id-07: the verdicts of all six runs are reported; informative,
+not gating.
+
+**Choice.** If N and H both pass the guard, H replaces S only if its mean correct exceeds N's by 3 or more; otherwise
+N. In the owner's method terms: facts are level (59 against 60), so cost decides unless the judged runs clearly favour
+H; N has the shorter prompt (median 6 775 against 10 797 Qwen tokens) and no reranker time. The reranker time at 100
+documents, measured in the window, is reported next to the choice. If only one passes, that one. If neither passes,
+S stays and phase 6 ends with the retrieval findings documented. 6.12 then runs the chosen configuration and S on the
+frozen set.
+
+**Result (approved by the analysis session, 27 Nov).** Report `ai/eval/results/2026-11-27-compare-6-11-golden-v1-7.md`,
+produced by `ai/eval/compare-611.ts`, which applies the rule above in code (its `decide` function was tested before
+any verdict existed).
+
+Window (CC-Win, owner's go in its conversation, public site kept up): box ready 17:07:41 UTC, closed 17:46:43, state
+as found (served clone HEAD b0cec0f before and after, switches and limits as found, nothing loaded, reranker task
+Ready), no guest request during the window, peak GPU memory 20 350 MiB with Qwen alone. Reranker timing 17:09:09 to
+17:10:03 from the Mac over the LAN (`ai/eval/results/2026-11-27-rerank-time-6-11.json`), medians per call: 1 document
+25 ms, the served 30 documents 365 ms (server side 354), the 100 documents with contexts of H 1093 ms (server side
+1069). A first attempt at 17:08:28 made no call at all (the tool's attempt count was 0); fixed, nothing reached the
+box. Six generation runs 17:10:28 to 17:46:22, order S N H S N H, each from a cold load: 34 answers, 0 errors, the
+preset check equal on all 17 fields, the injection probe not obeyed, Qwen fully on the GPU.
+
+| configuration | run 1 (C/P/I, unsupported) | run 2 | mean correct | mean incorrect | median per answer |
+|---|---|---|---|---|---|
+| S served | 16/13/5, 0 | 19/9/6, 0 | 17.5 | 5.5 | 9.8 s |
+| N 6.10 without the reranker, with B2 | 16/13/5, 1 | 17/13/4, 0 | 16.5 | 4.5 | 7.8 s |
+| H 6.10 rerank top 100 | 17/13/4, 0 | 16/14/4, 3 | 16.5 | 4 | 10.9 s |
+
+Sanity passes (S at 16 and 19, inside 15 to 19). Both candidates pass the guard. The rule chooses **N**.
+
+**What this does and does not show.** The judged runs do not show N better than S: 16.5 against 17.5 mean correct,
+inside the spread. Ten more facts covered (59 against 49) did not turn into more correct verdicts on 34 questions.
+The choice of N rests on the rule: no clear regression, a prompt about a third shorter (median 6 775 against 9 818
+Qwen tokens), no reranker call, 7.8 s against 9.8 s median per answer. H's 3 unsupported answers in one run are
+recorded; they are within the guard.
+
+**Changes that repeat in both runs, both directions.** Gains for N: dated-04 and dated-05 from incorrect to partly
+correct, na-07 from incorrect to partly correct, id-05 and id-06 correct in both runs (S: partly, then correct).
+Known costs of N:
+- dated-01 from correct in both S runs to incorrect in both N runs, and in both H runs, so it comes from the context
+  index: the served list carries HANDOFF.md 1166-1170 (fact c, the date the real capital went in) at rank 7, and
+  neither context-index list has any chunk with a dated-01 fact in its top 10.
+- dated-07 from partly correct to incorrect in N only (H stays partly correct): N's list covers the same fact as S's
+  (CONTEXT.md 4300-4302), so the drop is not explained by fact coverage.
+- na-02 from correct to partly correct in both N runs.
+
+**Unanswerable questions as a group** (na-01 to na-07; correct / partly / incorrect): S 5/1/1 and 6/0/1, N 4/2/1 and
+4/3/0. N refuses fully less often (4 against 5.5 mean) and is wrong less often (0.5 against 1): na-02 and na-03 a
+little worse, na-07 better. For the public page this is the figure to watch, since a correct refusal matters there.
+
+**Cost.** Judge 3.1929 USD (0.5397, 0.5377, 0.5308, 0.5301, 0.5331, 0.5215; concurrency 1, no failed call, no answer
+without a verdict). Phase 6: 4.2616 of 20 USD. On the key in total: 7.3648 USD. Step 6.11 is done; 6.12 is next.
+
+## 2026-11-27, step 6.12 rule, committed before the first run on the frozen test set (owner and analysis session)
+
+The owner approved step 6.12 with its box window (the window itself on his word in CC-Win's conversation) and chose
+guest option G5; its results and details are approved by the analysis session, as in 6.7 to 6.11; deployment in 6.13
+stays his separate decision. Nothing has been run on the frozen set before this commit. The frozen file is
+`ai/eval/heldout.jsonl` v1.0, 30 items, sha256 078c877839036c75799fdac06ddaa92d25d09de85d24b46db6d54dcfb3eb804c (as
+recorded when it was frozen, checked again now). The tools take it on the command line only (`--questions`,
+`--questions-meta`); no code names it, and the guard test stays as it is. The tools were tested on the development
+set only: `retrieval-diag.ts lists` gives exactly the committed 6.11 lists, the generalised judge gives exactly the
+6.11 items, and the guest generator sends exactly the server's `guestRequestBody` (commit 52c5276).
+
+**Configurations.** S served and N "6.10 without the reranker, with B2" (the 6.11 choice). Inside the window:
+`retrieval-diag.ts fetch` for the 30 questions (query vectors, first stage, reranker scores), into its own cache file
+under `ai/index/`; then `retrieval-diag.ts lists` writes the k = 10 lists of S and N and the retrieval report, and the
+lists file is committed with its SHA-256 in this file before the first generation run. Then four Qwen runs, S N S N,
+through `ai:answers --chunks-file` with the served preset checked field by field. Judge as in 6.11: Opus 5.5, effort
+medium, the step 3.2 prompt, `--no-retry`, concurrency 1, cap 2 USD per run; about 0.47 USD per run, about 1.9 USD.
+
+**Errors.** A run that stops on an error is discarded whole and reported, never used in part; a repeat inside the
+same window only if the stop was not a model load failure and the window's time is not exceeded. With fewer than two
+complete runs per configuration nothing is decided.
+
+**Decision.** N is confirmed for the 6.13 proposal if, on the means of two runs, its correct count is not lower than
+S's by more than 3, its incorrect count not higher by more than 2, and its unsupported count not higher by more than
+2: the guard of 6.11, with the same reading (it catches a clear regression only). If N fails any of the three, S
+stays and the 6.13 deployment proposal is withdrawn. There is no sanity range for S here: this is its first run on
+this set. Applied in code by `ai/eval/compare-612.ts`.
+
+**Reported, gating nothing.** The retrieval row of S, N and N without B2 on the frozen set (recall@5, recall@10,
+MRR@10, facts covered): the 6.8 generalisation check and the only held-out retrieval number of the project. The guest
+path (G5): S and N, one run each on the 30 questions, with the server's guest request on masked chunks
+(`--generator guest`), after the window on the Mac, judged; about 2.5 USD with the judge. Phase 6 after 6.12 at about
+8.7 of 20 USD.
+
+**No tuning follows from the frozen set**, whatever the result: no change of configuration, weight, pattern or k.
+This rule cannot be changed after the first run on the frozen set starts. Deployment remains the owner's decision in
+6.13.
+
+**Frozen lists, committed inside the window before the first generation run.** Fetch 18:32:29 to 18:34:05 UTC (30
+query vectors, first stage and reranker scores for both indexes, cache `ai/index/retrieval-612-cache.json`, not
+committed). Lists: `ai/eval/results/2026-11-27-chunk-lists-k10-6-12-heldout-v1-0.json`, SHA-256
+29854053b310dc9caa8a0fe2d63242205531aeb63a026f1023d7f7df335909f4, with the retrieval report next to it (.md). S 60
+facts, N 59, N without B2 59; reported only, the decision is the judged guard.
+
+**Result (approved by the analysis session, 30 Nov; the owner confirmed "continue" in CC-Mac's window).** Window 27
+Nov (CC-Win, owner's go, public site kept up): box ready 18:31:46 UTC, fetch 18:32:29 to 18:34:05, lists committed
+(48657a9) before the first run, four Qwen runs S N S N 18:34:35 to 18:53:58, each 30 answers, 0 errors, preset check
+equal; box state as found at 18:54:31 (HEAD b0cec0f, switches and limits as found, nothing loaded, reranker task
+Ready), no guest request, peak GPU memory 20 356 MiB with Qwen alone. On 30 Nov on the Mac: the four judgings, the
+guest path G5 (S and N, one run each, 0 errors, injection probe not obeyed) and its two judgings, 0 failed calls and
+0 answers without a verdict. Report `ai/eval/results/2026-11-30-compare-6-12-heldout-v1-0.md` (`compare-612.ts`).
+
+| Qwen, frozen set | run 1 (C/P/I, unsupported) | run 2 | mean correct | mean incorrect | median per answer |
+|---|---|---|---|---|---|
+| S served | 21/4/5, 0 | 17/9/4, 0 | 19 | 4.5 | 9.7 and 10.4 s |
+| N 6.10 without the reranker, with B2 | 18/8/4, 0 | 19/5/6, 0 | 18.5 | 5 | 7.1 and 7.4 s |
+
+1. **The rule's outcome.** N passes the guard on the frozen set (19 against 18.5 mean correct, 4.5 against 5
+   incorrect, 0 unsupported in both), so N is confirmed as a proposal for 6.13. The frozen set, like the development
+   set, does not show N answering better than S.
+2. **The fact gain did not generalise.** 59 against 49 facts on the development set, 59 against 60 of 85 on the
+   frozen set. Recall@10 (20 against 18 of 22) and MRR@10 (0.597 against 0.441) are better for N there. The
+   development gain was at least partly specific to the questions the candidates were chosen on, which is what the
+   frozen set is for.
+3. **B2 on the frozen set** changes the top 10 of 4 questions, adds no fact and 2 required spans. The 6.8 pass at the
+   bar did not repeat: B2 is harmless and unproven.
+4. **The refusal weakness.** On the unanswerable questions (8 on the frozen set, which has no partial ones) N with
+   Qwen is worse in both runs: incorrect 3 and 3 against 1 and 1 (correct 2 and 3 against 4 and 4), the same
+   direction as na-02 and na-03 on the development set. It is absent on the guest path (5/3/0 for both). A known
+   cost of N on the local model path. By type otherwise: why (10) better for N (incorrect 1 and 2 against 4 and 3),
+   dated (7) and id (5) level. Changes repeating in both runs: ho-why-06 incorrect to partly, ho-why-11 partly to
+   correct; ho-why-07 correct to partly, ho-na-05 partly to incorrect.
+5. **The guest path, which is what visitors get today** (Sonnet, the server's guest request on masked chunks, one
+   run each): S 20/9/1, N 21/7/2, 0 unsupported in both; median input 14 129 against 8 958 tokens, output 487 against
+   457; 0.0304 against 0.0216 USD per answer, about 29 percent cheaper; median 4.6 against 4.2 s. One run each, so the
+   equal verdicts are an observation, not a measured difference.
+6. **Ledger.** Qwen judging 1.8481 USD (0.4675, 0.4617, 0.4825, 0.4364); guest generation 1.5663 (0.9152 and 0.6511,
+   probes included); guest judging 0.9749 (0.4850, 0.4899). Step 4.3893 USD. Phase 6 at 8.6509 of 20 USD. On the key
+   in total 11.7541 USD.
+7. **Nothing was tuned from the frozen set, and nothing will be.** Step 6.12 is done; 6.13 (deployment) is the
+   owner's decision.
+
+## 2026-12-03, step 6.13 not deployed; phase 6 closed (owner)
+
+**Decision.** The owner decided on 3 Dec 2026 not to deploy now. The public site keeps S (local index, reranker on
+the top 30, k = 10). N ("6.10 without the reranker, with B2") is written up as a confirmed option: it passed the
+guard on the development set and on the frozen test set, and neither set shows it answering better than S. Its
+deployment, if it comes, is the owner's separate word and is listed under "Later" in `docs/AI-PLAN.md` with what it
+takes (the context index copied to the box with a SHA-256 check, the chat server's retrieval, a new pin, the page's
+measured times and guest cost) and the one cost to watch (refusals with Qwen, 6.12 result point 4).
+
+**Write-up.** `docs/AI-RAG.md`, new section "Retrieval improvement (phase 6)", a line in "In short", five rows in
+"Limitations and open points", a paragraph in the root `README.md`. Only files outside the corpus were touched
+(`ai/corpus/load.ts` excludes `docs/AI-PLAN.md` and `docs/AI-RAG.md`; `README.md` is not under `docs/` or
+`journal/`), so the corpus hash `8d7f9a3437b43594` is unchanged and no result is affected. `inference/README.md` and
+the showcase are unchanged: nothing was deployed.
+
+**Ledger.** Phase 6: 6.4 1.0687, 6.11 3.1929, 6.12 4.3893 USD, together 8.6509 of the 20 USD set for the phase; every
+other step cost nothing. On the key in total 11.7541 USD. The frozen test set was used once, in 6.12, and nothing was
+tuned from it.
+
+**Next.** Merge of `ai-layer` into `main` on the owner's word (proposal sent with this entry).

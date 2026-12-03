@@ -346,8 +346,195 @@ costs nothing). Common rules for every step:
   about 7.4 to 7.9 Wh per task. Judge $1.32; phase spend $5.53 of $10. Reports
   `ai/eval/results/2026-11-16-agent-local-report.md` and `2026-11-16-agent-step-limit.md`.
 
+## Phase 6: retrieval improvement
+
+Owner, 25 Nov 2026: the DeFi side of the showcase is closed at the lowest cost, and the remaining effort and API
+budget go into the RAG. Written by CC-Mac at the analysis session's request; nothing in it is spent or run on the box
+before the owner's word. (Phase 4 and 5 are the showcase and the paper-trading page in `ai/APP-PLAN.md`.)
+
+Target: the retrieval the public site serves, the fully local variant (meta index, plain BM25, hybrid RRF to depth
+100, reranker on the top 30, k = 10). The phase 1 cloud variant (generated contexts, Polish query translation) is not
+the target; its parts appear below only where they could run locally.
+
+Common rules for every step:
+- The corpus does not change in this phase (hash `8d7f9a3437b43594`); every compared row states it.
+- **Free first.** Each candidate is first measured on retrieval alone, with no API call: evidence span coverage in the
+  top k (186 spans over 26 answerable questions in v1.4) and the rank of every evidence chunk at both stages. These
+  numbers are deterministic, so they need no second run. Only candidates that improve them go to a judged run.
+- **Judged runs** follow the two-run rule. Generator: Qwen with prompt P, as served on the box (free, needs the box);
+  the judge is the same Opus 5.5 with the same prompt as step 3.2, `--no-retry`, with a cap per run.
+- **No tuning on the test.** The held-out questions of step 6.2 are written and frozen before any candidate is
+  measured and are used once, in step 6.12.
+- Anything that loads a model or uses the GPU on the box is `[CC-Win]` and waits for the owner's go in CC-Win's
+  session; a deployment to the live server also needs his go.
+- Each step ends with the usual explanation in Polish, with an example from the project's data, and waits for his OK.
+
+- [x] 2026-11-25 **6.1 Diagnosis, from stored files only.** For every question not judged correct in all six judged runs of
+  the served retrieval (3.2 pb1 and pb2, 4.8j lan48, lan48b, lan48c, 4.6e guest46e): first-stage and reranked rank of
+  the first evidence chunk, evidence spans in the top 10, and a failure class.
+  Delivered and approved by the owner on 25 Nov: `ai/eval/diagnose.ts` and `ai/eval/results/2026-11-25-diagnosis-golden-v1-4.md`.
+  Of the 20 questions wrong in 3 or more of 6 runs: A not retrieved 4 (why-02, dated-01, dated-04, dated-05),
+  B cut by the reranker 2 (why-06, id-07), C the answer needs several chunks 9 (mostly "partly"), D split across chunks
+  0 (4 of 186 spans cross a boundary), E reference arguable 1, F not retrieval 4. 0 USD.
+- [x] 2026-11-26 **6.2 Golden set v1.5 and a held-out test set.** v1.5 is a change to the test, so: every changed item gets a
+  one-line reason in the file's change notes, the old wording stays in the git history, and v1.4 numbers are never
+  compared with v1.5 numbers unless the stored answers are re-scored on v1.5 where that is possible.
+  (a) The owner reviews five items the diagnosis flags, before any tuning: dated-04 and dated-05 (ambiguous questions),
+  dated-09 (reference broader than the question), and the evidence lists of id-03 and dated-01 (answered correctly
+  without any listed evidence).
+  Done 25 Nov, golden v1.5: two evidence lists changed (id-03, dated-01), dated-09 spans marked, the other two
+  unchanged; stored lists re-scored on both versions (`ai/eval/results/2026-11-25-rescore-k10-lists-golden-v1-5.md`).
+  (b) Required and supporting spans. For each of the nine class C questions, and then for every question, each
+  evidence span is marked `required` (a correct verdict needs its fact) or `supporting`. This separates "the answer
+  really needs these spans" from "the reference lists more than the question asks", so a larger k is not rewarded for
+  covering spans nobody needs.
+  Batch 1 done 26 Nov, golden v1.6: the nine class C questions, with facts per required span (coverage counts facts),
+  gaps filled, and the dated-09 correction (`ai/eval/review/roles-v1-6.md`).
+  Batch 2 done 26 Nov, golden v1.7: the other 17 answerable questions, with the report-row rule
+  (`ai/eval/review/roles-v1-7.md`). (b) is done; the phase 6 baseline is in `ai/DECISIONS.md` (26 Nov, batch 2).
+  (c) Held-out questions: about 30, in the same five categories. Batch 1 done 26 Nov (`ai/eval/heldout.jsonl` v0.1,
+  five questions; batch 2 done 26 Nov, the owner's three questions; batch 3 done 26 Nov, v0.3 with 17 items; batch 4 done 26 Nov, v0.4 with 25 items; batch 5 done 26 Nov, v0.5 with 30 items; frozen 26 Nov as v1.0, sha256 in `ai/DECISIONS.md`). CC-Mac drafts them and their references from the
+  corpus itself (journal and docs read directly), never from retrieval output, in batches of five to eight; each
+  batch is read with the owner in a session, with the reasoning behind each reference, before the next. Then the file
+  is frozen with its hash in `ai/DECISIONS.md`. v1.4's 34 questions become the development set, the new ones the
+  test set. 0 USD.
+- [x] 2026-11-26 **6.3 Retrieval measure and baseline, free.** `ai/eval/retrieval-diag.ts`: per question, the rank of every
+  evidence chunk after the first stage (to depth 100) and after the reranker, span coverage at k = 5, 10, 15 and 20,
+  reported twice: for the required spans of 6.2 and for all spans.
+  Needs the query vectors (bge-m3) and the evaluation reranker `[CC-Win, owner's go]`: one short box window, the
+  vectors are then cached in `ai/index/` so later candidates that keep the first stage need no box. Baseline numbers
+  for the development set. 0 USD. Done 26 Nov: `ai/eval/results/2026-11-26-retrieval-diag-golden-v1-7.md`; the
+  largest loss is before first-stage rank 100 (local 64 of 173 required spans), and the Polish query alone does not
+  close it (upper bound row), the generated contexts do; details and the review corrections in `ai/DECISIONS.md`.
+- [x] 2026-11-27 **6.4 Judged baseline on v1.7.** The served configuration, Qwen, the 34 development questions only, two
+  runs. Gives the spread every later step is compared against. About 1.1 USD (judge only). Done 27 Nov: 15 and 19
+  correct (with 4.8j2 and 4.8j3, same configuration: 15, 16, 18, 19), every answer given exactly the 6.3 local list,
+  1.0687 USD; `ai/eval/results/2026-11-27-baseline-6-4-golden-v1-7.md`, method rule in `ai/DECISIONS.md`. The owner (27 Nov) kept
+  the freeze condition: the test set gets its baseline in 6.12, with the final configuration, so nothing runs on it
+  before then (the earlier wording "development and test sets, 64 questions, about 2.1 USD" conflicted with it).
+- [x] 2026-11-27 **6.5 Candidate: deeper rerank pool** (class A). Rerank the top 50 or 60 instead of 30. Three of the four class
+  A questions have their first evidence chunk at first-stage rank 36 to 52. Measured with 6.3, free. Cost on the
+  served system, measured in this step: reranker time per question at 30, 50 and 60 chunks (0.585 s for 30 on the
+  box in 4.10e, so about 1.0 to 1.2 s for 50 to 60, to be confirmed); no index rebuild, no VRAM change.
+  Done 27 Nov on the cache, six candidates named by the owner before computing (top 50, 60, 100 on the local and on
+  the context index): local top 100 55 facts and 20 of 26, the context index at top 100 60 facts and 22 of 26 (12
+  questions gain, 2 lose) against 49 and 20 served; reranker time per pool measured in the window before 6.11.
+- [x] 2026-11-27 **6.6 Candidate: fuse the reranker score with the first-stage rank** (class B). A weighted RRF of the two orders
+  instead of the reranker order alone; why-06 drops from first-stage 5 to 29 and id-07 from 2 to 14 today. The weight
+  is set on the development set only. Free. Live server: no rebuild, no latency. Also measured here (27 Nov, a
+  candidate, not a result): no reranker at all on the context index of 6.10 (first stage 56 facts, 20 of 26 at
+  k = 10, against 52 and 18 after the reranker); in 6.3 and 6.10 the reranker gave back first-stage gains at k = 10.
+  Done 27 Nov on the cache, 14 rows named before computing, w = 0.5, 0.7, 0.9 on pools 30 and 100, both indexes.
+  w = 0 and w = 1 reproduce the no-reranker and reranked rows on all 34 questions. The fusion passes the owner's rule
+  (a gain at two of three weights) on three settings but adds nothing over the rows without fusion (61 against 60 on
+  the context index at pool 100, 53 to 54 against 56 without the reranker at pool 30), so it does not go to 6.11.
+- [x] 2026-11-27 **6.7 Candidate: more context per answer** (class C, the largest). k = 15 and 20, and adding the neighbouring
+  chunk of the same journal entry or report to each of the top hits. Measured as span coverage (required and all),
+  free. Cost on the served system, given before and after in this step: prompt tokens per answer for Qwen and for the
+  guest's Sonnet call (at k = 10 in 4.6e: median 13 117 input and 441 output tokens, 0.030 USD per guest answer on the
+  visitor's own key, 5.3 s per question end to end), Qwen latency on the box (prompt processing grows with the
+  prompt; the served preset `qwen-p-local` has `num_ctx` 17408 with `num_predict` 2048, not the 24576 assumed here
+  first), and the cost per guest answer. A
+  longer context can also lower answer quality, so a k that gains on coverage still has to hold its judged counts
+  under the two-run rule on the development set (6.11). No rebuild.
+  Done 27 Nov on the cache, 12 rows with counted Qwen prompt tokens: no row passes the rule fixed in advance. Every
+  k = 15, k = 20 and top 10 plus next row fails to fit `num_ctx` 17408 for some questions (3 to 29 of 34 fit), and the
+  top 5 plus next rows lose facts on all three bases. Nothing goes to 6.11; a larger k needs `num_ctx` raised on the
+  box, an open question for the owner, not a candidate.
+- [x] 2026-11-27 **6.8 Candidate: dates and ids in the question** (secondary tag of dated-01, dated-04, dated-07). Detect a date,
+  a range or "first", "last" in the question and boost chunks by their entry or report date, and boost exact matches
+  of decision ids and position numbers in BM25. Supersedes "Temporal filters" under "Later". Free. Live server: no
+  rebuild, no latency. Test case (owner, 27 Nov): dated-06, whose top 10 on the context index is filled with the same
+  log section of morning reports of other dates (6.6); the check is whether a date boost brings back the reports and entries of its
+  own dates.
+  Done 27 Nov on the cache: the temporal order (A) and the cap on repeated section titles (C) fail; the exact
+  identifier match over the corpus (B2) meets the bar exactly on "6.10 without the reranker" (59 facts against 56)
+  and changes nothing on "6.10 rerank top 100". By a deviation decided before any judged run, B2 is folded into the
+  "6.10 without the reranker" candidate instead of being a fourth configuration (`ai/DECISIONS.md`).
+- [x] 2026-11-27 **6.9 Candidate, only if 6.5 to 6.8 leave class A: the local model rewrites the question.** A Polish rendering
+  for BM25 by Qwen (the phase 1 variant did this with Sonnet), or a split into sub-questions. Targets why-02 and
+  dated-05. Live server: Qwen must be loaded before retrieval, which the guest-key "search" state (bge-m3 and the
+  reranker only) does not allow; several seconds more per question. Measured free, but a deployment decision for the
+  owner.
+  Closed 27 Nov without a build: the 6.3 bound with a stronger rewrite (Sonnet's Polish rendering) gives no facts over
+  the context index with the plain question at k = 10 (56 and 56 at the first stage, 53 and 52 reranked over 30, 56
+  and 60 reranked over 100), so it cannot change the 6.11 choice (`ai/DECISIONS.md`).
+- [x] 2026-11-27 **6.10 Candidate, cheap: the committed contexts in the local index.** The Haiku contexts of step 1.7 are in
+  `ai/context/` already, so no API call: an index of chunk text plus context, used without query translation. In
+  1.7 they gave recall@10 20 and 19 of 26 in two runs against 19 for the meta index, within the spread, so this goes
+  to a judged run only if 6.3 shows a coverage gain. Live server: index rebuild on the box `[CC-Win]`, no latency.
+  First stage measured 27 Nov, before 6.4 at the owner's request: facts covered at k = 10 56 against 49 for the
+  served local path (chosen 56), at k = 100 89 against 82 (chosen 95). The coverage condition is met; the reranker
+  on this pool and the judged run are still open (`ai/DECISIONS.md`). Reranked 27 Nov (rerank top 30, k = 10): 52
+  facts and 18 of 26 against 49 and 20 for local; it does not win alone, a candidate to combine with 6.5 or 6.6.
+  The generator sees the chunk text only (analysis session, 27 Nov): the contexts go to the index and the reranker,
+  as since step 1.8 (`ai/answer/retrieval.ts`), and the 6.7 token counts assume this.
+  Done 27 Nov as a written decision (`ai/DECISIONS.md`): serving it needs the context index copied to the box with a
+  SHA-256 check and no rebuild there (6.13); contexts cost about 0.0005 USD per new chunk. For 6.11: the k = 10 lists
+  of the three configurations committed (`ai/eval/results/2026-11-27-chunk-lists-k10-6-11-golden-v1-7.json`), the
+  answer runner takes them with the served preset checked field by field (`--chunks-file`), and a timing tool sends
+  the real documents of both reranking settings (`ai/eval/rerank-time-611.ts`).
+- [x] 2026-11-27 **6.11 Judged comparison on the development set.** The candidates that gained on retrieval, then their best
+  combination, Qwen, two runs each. Up to four configurations, about 4.4 USD. Method (owner, 27 Nov): fact coverage
+  chooses the candidates; judged runs guard against regressions and check dated-04, dated-05 and id-07 (incorrect in
+  every run), and dated-06 (it loses facts in every deeper pool and on the context index, 6.5 and 6.6). Candidates
+  (owner, 27 Nov, after 6.6): "6.10 without the reranker" and "6.10 rerank top 100". The decision rule is committed on
+  its own, before the first judged run. The decision rule is written in `ai/DECISIONS.md` before the first candidate is judged, and the few
+  candidates are named in advance. The judge's own share of the spread is known from 4.8j2 (2 of 29 verdicts on
+  identical answers, same judge and prompt), so no extra judge pass (owner, 27 Nov). Caps: the judge reserves the worst case per call, so concurrency 1 or a cap of 2 USD
+  inside the 4 USD per-run limit.
+  Decision rule committed 27 Nov before any run (`ai/DECISIONS.md`): three configurations (served, "6.10 without the
+  reranker, with B2", "6.10 rerank top 100"), two runs each in one box window, interleaved.
+  Done 27 Nov: sanity passes (served 16 and 19 correct), both candidates pass the guard, the rule chooses "6.10
+  without the reranker, with B2" (16.5 mean correct against 17.5 served and 16.5 for top 100: not better, no clear
+  regression; prompt a third shorter, no reranker call, 7.8 s against 9.8 s per answer). 3.1929 USD.
+- [x] 2026-11-30 **6.12 Held-out test and the guest path.** The final configuration and the served one on the frozen test set
+  (free check added 27 Nov: fact coverage of the final configuration with and without the identifier match B2 of
+  6.8, computed only here, after the configuration is fixed; it needs the test questions' bge-m3 query vectors, and
+  reranker scores if the final configuration reranks, from the box, which the 6.12 runs touch anyway)
+  Done 30 Nov under the rule committed before the first run (`ai/DECISIONS.md`): N passes the guard on the frozen
+  set (19 against 18.5 mean correct, 4.5 against 5 incorrect) and is confirmed as a proposal; the development fact
+  gain did not generalise (59 against 60 of 85), recall@10 and MRR are better for N; N refuses worse with Qwen;
+  on the guest path equal verdicts at 0.0216 against 0.0304 USD per answer. 4.3893 USD.
+  (Qwen, two runs each; the test set gets its baseline here, not in 6.4, about 2 USD), and Sonnet on the guest path, baseline and final, two runs each on all 64
+  questions (about 11.7 USD with the judge). The guest request body was measured at k = 10 (4.6e); a new k or pool
+  changes it, so this is where the guest path is measured again: tokens, cost per guest answer and time. The owner
+  decides from these numbers whether the live server changes.
+- [x] 2026-12-03 **6.13 Deployment** `[CC-App, CC-Win]`, on the owner's word: retrieval code on `app-chat`, new pin on the box,
+  index rebuild if 6.10 is in, the measured times on the page updated.
+  Decided 3 Dec by the owner: no deployment now. The site keeps the served configuration; N ("6.10 without the
+  reranker, with B2") is written up as a confirmed option, kept under "Later" below. Write-up in `docs/AI-RAG.md`,
+  "Retrieval improvement (phase 6)".
+
+Phase 6 closed 3 Dec 2026: no candidate answered better than the served retrieval, N held level on both sets at a
+lower cost, the site is unchanged. Spend 8.6509 of 20 USD. Merge of `ai-layer` into `main` on the owner's word.
+
+Dropped after the diagnosis: chunk size and overlap changes (4 of 186 spans cross a boundary), de-duplication or MMR
+of the top 10 (0.5 same-entry chunks per list on average).
+
+Is 34 enough? Not for judged counts: across five comparable judged runs of the served retrieval (lan48, with the fixed refusal text and 12 correct, left out) the correct count ranged from
+16 to 18, and the judge alone changes 2 of 29 verdicts on identical answers, so a gain of 2 or 3 correct cannot be
+told from noise. The plan therefore decides on the free span coverage (186 spans, deterministic), keeps the two-run
+rule for judged counts, and adds about 30 held-out questions so the final claim is made on questions nobody tuned on.
+
+Budget proposal (for the owner; nothing above the standing limits of 2 USD per run and 5 USD in total, 3.1032 used,
+is spent before he sets new ones in CC-Mac's conversation). Per run: up to 4 USD (a Sonnet run on 64 questions with
+the judge is about 2.9 USD). For the phase: 20 USD, about 19 planned: 6.4 2.1, 6.11 4.4, 6.12 12.7. A smaller variant
+without the Sonnet guest-path check in 6.12 costs about 7.5 USD. Of the roughly 50 USD on the account, about 30 stay
+in reserve.
+
+Timeline against the key. The key in `.env` expires about 10 Dec 2026. Steps 6.1 to 6.3 need no key; 6.4, 6.11 and
+6.12 do. For them to fit, 6.2 must be frozen by **3 Dec 2026**: 6.3 (box window) and 6.4 on 4 Dec, the free
+candidate measurements 5 to 7 Dec, 6.11 on 8 Dec, 6.12 on 9 Dec. If 6.2 is not frozen by 3 Dec, or the owner prefers
+no deadline, the fallback is a new API key from him before the first paid step after 10 Dec; deciding that early
+lets the batches of 6.2 take the time they need.
+
 ## Later, optional (not scheduled)
 
+- [ ] **Deploy N** (step 6.13, not done, owner, 3 Dec 2026). The context index copied to the box with a SHA-256 check
+  and no rebuild there, the exact identifier match (B2) and "no reranker for answers" in the chat server's retrieval,
+  a new pin, the measured times and the guest cost per answer on the page updated. Box work is `[CC-Win]` on the
+  owner's go. Watch the refusals of unanswerable questions with Qwen (`ai/DECISIONS.md`, step 6.12 result, point 4).
 - [ ] **Agent prompt for Qwen with a stopping rule** (owner, 16 Nov 2026, possible, not planned). A separately named
   prompt variant for the local agent with an explicit rule for when to stop searching and answer: in step 3.5, 23 of
   the 33 local step-limit tasks were mostly new calls, not repeats (`ai/eval/results/2026-11-16-agent-step-limit.md`).
@@ -357,7 +544,7 @@ costs nothing). Common rules for every step:
   contexts and compare recall against the Claude-written contexts. Write up as "cloud vs local" in `docs/AI-RAG.md`: quality, latency, cost.
   This answers the question clients actually ask: can this run without sending data to a cloud model, and what does it cost in quality.
 - [ ] `VoyageEmbedder` as a cloud embedding alternative, if 1.4 to 1.6 showed retrieval misses that look like embedding quality.
-- [ ] Temporal filters in retrieval (restrict to a date range parsed from the question).
+- [ ] Temporal filters in retrieval (restrict to a date range parsed from the question). Moved into step 6.8.
 
 ## Out of scope, deliberately
 

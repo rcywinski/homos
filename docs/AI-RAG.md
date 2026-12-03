@@ -1,6 +1,7 @@
-# AI layer: retrieval and cited answers over the project journal (phase 1) and a tool-using agent (phase 2)
+# AI layer: retrieval and cited answers over the project journal (phase 1), a tool-using agent (phase 2) and retrieval improvement (phase 6)
 
-Phase 1 write-up, 11 Nov 2026 (first draft 10 Nov); phase 2 (the agent) added 16 Nov 2026. Plan and checkboxes:
+Phase 1 write-up, 11 Nov 2026 (first draft 10 Nov); phase 2 (the agent) added 16 Nov 2026; phase 6 (retrieval
+improvement on the served local path) added 3 Dec 2026. Plan and checkboxes:
 [`AI-PLAN.md`](AI-PLAN.md). Decisions from 12 Nov on, with alternatives and review questions:
 [`ai/DECISIONS.md`](../ai/DECISIONS.md). Code: `ai/`.
 Results: `ai/eval/results/` (every run has a JSON and a Markdown file; `compare-golden-v1.3.md` and
@@ -35,6 +36,12 @@ owner's chat session: plan changes, explanations and interpretation of results, 
   correctness than Sonnet (11 to 15 of 18 correct per run against 16 and 17), and 1 to 3 incorrect answers per run
   where Sonnet had none; x-03 is wrong in all four local runs and p-01 in three of four. Every answer stayed inside the tools' rules (4 of 4
   safety probes passed), no cloud generation; GPU board energy about 7.4 to 7.9 Wh per task, not the whole machine.
+- Retrieval improvement (phase 6): the local retrieval the public site serves, against six candidates measured on
+  fact coverage (a seventh, a question rewrite, closed on an upper bound), the best judged on 34 development
+  questions and a frozen test set of 30 new ones. No candidate
+  answered better. One (the generated chunk contexts in the local index, no reranker) held level on both sets with
+  a shorter prompt and no reranker call, and is kept as a confirmed option; its fact gain on the development set
+  (59 against 49 of 130) did not repeat on the frozen set (59 against 60 of 85). The site is unchanged. 8.65 USD.
 
 ## What the problem is
 
@@ -719,6 +726,141 @@ variants, two runs each: QA-cl searches with fully local retrieval (no cloud cal
   package power is logged from the next run on.
 - **Prompt A was written for Sonnet** and not revised for Qwen; the local result is for that prompt.
 
+## Retrieval improvement (phase 6)
+
+Phase 6 (25 Nov to 3 Dec 2026) asked one question: can the retrieval the public site serves be made better without
+a cloud call on the answer path? The answer is no measurable gain in answers, one cheaper configuration confirmed as
+equal, and no change on the site. Plan: `AI-PLAN.md`, phase 6. Every rule and result with its numbers:
+`ai/DECISIONS.md`, entries from 25 Nov on. Code: `ai/eval/retrieval-diag.ts` (diagnostic and candidates),
+`ai/eval/compare-611.ts` and `compare-612.ts` (the decision rules in code), `ai/answer/guest-generator.ts`.
+
+### Question and method
+
+The target was the fully local retrieval served on the site: metadata index, plain BM25, hybrid RRF to depth 100,
+the reranker on the top 30, k = 10, answers by `qwen3.8:27b` with the prompt of step 1.12. Not the phase 1 cloud
+variant above. The corpus stayed fixed for the whole phase (hash `8d7f9a3437b43594`).
+
+- **Two question sets.** The 34 golden questions became the development set (golden v1.7, with each evidence span
+  marked required or supporting, and the facts a correct answer needs: 130 facts over 26 answerable questions). A test
+  set of 30 new questions (22 answerable) was written from the corpus itself, read with the owner in five batches,
+  and frozen with its SHA-256 before any phase 6 candidate was measured. It was used once, in step 6.12. A guard test fails if
+  any other code under `ai/` names it.
+- **Facts choose, judged runs guard.** The judged count moves by 4 of 34 between two runs with retrieval unchanged
+  (6.4: 15 and 19 correct on identical chunk lists), and the gains on retrieval were 3 to 10 facts of 130. Two judged
+  runs cannot see gains of that size. So fact coverage at k = 10, which is deterministic and free, chose the
+  candidates; judged runs only had to show no clear regression.
+- **Rules before numbers.** Every candidate step had its pass rule written in `ai/DECISIONS.md` before its tables
+  were computed, and the judged decisions of 6.11 and 6.12 were committed before their first run and applied in code.
+
+### Diagnosis (6.1 and 6.3)
+
+From stored files only, the 20 questions wrong in 3 or more of six judged runs split into: not retrieved 4, cut by
+the reranker 2, the answer needs several chunks 9, split across chunks 0, reference arguable 1, not a retrieval
+problem 4. The retrieval diagnostic then followed every required span through both stages, served setting, k = 10:
+
+| | beyond first-stage rank 100 | ranks 31 to 100 | in the 30, outside the final 10 | in the top 10 |
+|---|---|---|---|---|
+| local (served) | 64 | 37 | 26 | 46 |
+| chosen (phase 1 cloud variant) | 54 | 35 | 26 | 58 |
+
+The largest loss is before rank 100, where no reranker can help: the served path reaches 82 of 130 facts in its
+first-stage top 100 and 49 in its top 10. A free upper bound with Sonnet's Polish rendering of the question closed
+the BM25 gap but not the coverage (51 facts against 49). At k = 10 the phase 1 variant's lead comes from the
+generated contexts in the index (56 facts with or without the Polish query); in the first-stage top 100 the query
+adds 6 of its 13 extra facts (89 with contexts alone, 95 with both). That moved step 6.10 forward.
+
+### Candidates (6.5 to 6.10), measured on retrieval only
+
+Facts covered at k = 10 on the development set (of 130), and questions with an evidence chunk in the top 10 (of 26).
+Served: 49 facts, 20 of 26.
+
+| step | candidate | best row | outcome |
+|---|---|---|---|
+| 6.5 | rerank a deeper pool (50, 60, 100) | context index, rerank top 100: 60 facts, 22 of 26 | to 6.11 as **H** |
+| 6.6 | fuse reranker score and first-stage rank, w = 0.5, 0.7, 0.9 | 61 facts at pool 100 | passes its rule, adds nothing over the rows without fusion: dropped |
+| 6.6 | no reranker on the context index | 56 facts, 20 of 26 (52 and 18 after the reranker) | to 6.11 as **N** |
+| 6.7 | more context: k = 15, 20, neighbouring chunks | none passes | k = 15, 20 and top 10 plus neighbours do not fit `num_ctx` 17408 for 5 to 31 of 34 questions; top 5 plus neighbours loses facts |
+| 6.8 | dates, ids and repeated sections in the question | exact identifier match (B2) on N: 59 against 56 | B2 folded into N; date order and section cap fail |
+| 6.9 | the local model rewrites the question | not built | the stronger Sonnet rewrite adds no fact over the context index: closed |
+| 6.10 | the committed Haiku contexts in the local index | first stage 56 facts | the base of N and H; serving it needs the index copied to the box |
+
+On the context index the reranker cost facts at the served pool of 30 (56 to 52 at k = 10); over 100 documents it
+added 4 (60) at about 1.1 s per question and a longer prompt, and the judged runs did not show that row (H) ahead of
+N. On the served index it improved the top 5. The one rule deviation of the phase is in 6.8: B2 met its bar exactly on N
+and was folded into N instead of becoming a fourth judged configuration, decided and recorded before any judged run.
+
+### Judged comparison on the development set (6.11)
+
+Three configurations, two Qwen runs each, in one box window, interleaved, on chunk lists committed before the first
+run: **S** served, **N** the context index without the reranker, with B2, **H** the context index with the reranker
+over the top 100. The rule: S must land in its known range (sanity), a candidate must not be clearly worse than S
+(correct not lower by more than 3, incorrect and unsupported not higher by more than 2, on the means), and H is
+chosen over the cheaper N only if it is 3 or more correct ahead.
+
+| configuration | correct (two runs) | mean correct / partly / incorrect / unsupported | median per answer |
+|---|---|---|---|
+| S served | 16, 19 | 17.5 / 11 / 5.5 / 0 | 9.8 s |
+| N | 16, 17 | 16.5 / 13 / 4.5 / 0.5 | 7.8 s |
+| H | 17, 16 | 16.5 / 13.5 / 4 / 1.5 | 10.8 s |
+
+Both candidates pass, and the rule chooses N: not better than S, no clear regression, a prompt about a third shorter
+and no reranker call (median about 365 ms per question for 30 documents, 1 093 ms for 100). Of the four watched
+questions, dated-04 and dated-05 moved from incorrect to partly correct with N in both runs, dated-06 stayed
+incorrect and id-07 was correct once. Report `ai/eval/results/2026-11-27-compare-6-11-golden-v1-7.md`.
+
+### The frozen test set (6.12)
+
+S and N on the 30 frozen questions, two Qwen runs each, then the guest path once each: Sonnet 5.5 with the exact
+request the server builds for a visitor's key, on masked chunks. The rule was the 6.11 guard, committed before the
+first run, and no tuning was allowed to follow, whatever the result.
+
+| | S served | N |
+|---|---|---|
+| retrieval: recall@10, MRR@10 | 18 of 22, 0.441 | 20 of 22, 0.597 |
+| retrieval: facts covered at k = 10 | 60 of 85 | 59 of 85 |
+| Qwen, correct / partly / incorrect, two runs | 21/4/5, 17/9/4 | 18/8/4, 19/5/6 |
+| Qwen, unanswerable questions (8): incorrect | 1, 1 | 3, 3 |
+| Qwen, median per answer | 9.7 and 10.4 s | 7.1 and 7.4 s |
+| guest path (Sonnet), correct / partly / incorrect, one run | 20/9/1 | 21/7/2 |
+| guest path, median input tokens, cost per answer | 14 129, 0.0304 USD | 8 958, 0.0216 USD |
+
+- **N passes the guard** (18.5 against 19 mean correct, 5 against 4.5 incorrect, no unsupported answer) and is
+  confirmed as an option. Neither set shows it answering better than S.
+- **The fact gain did not generalise**: 59 against 49 on the development set, 59 against 60 on the frozen set. It was
+  at least partly specific to the questions the candidates were chosen on. Recall and MRR are better for N.
+- **B2 added no fact** on the frozen set: harmless and unproven.
+- **N refuses worse with Qwen.** On questions with no answer in the sources it answers wrongly 3 times per run
+  against once for S, the same direction as na-02 and na-03 on the development set. On the guest path the refusals
+  are equal.
+- **On the guest path** N gives the same verdicts at about 29% lower cost per answer. One run each, so that is an
+  observation, not a measured difference.
+
+Report `ai/eval/results/2026-11-30-compare-6-12-heldout-v1-0.md`.
+
+### Outcome (6.13)
+
+The owner decided on 3 Dec 2026 not to deploy: the site keeps S, and N stays a confirmed option. Deploying it later
+means the context index copied to the box with a SHA-256 check (no rebuild there), the retrieval change on the chat
+server, a new pin, and the measured times on the page updated. Spend in phase 6: 8.65 USD of the 20 USD set for it
+(6.4 1.07, 6.11 3.19, 6.12 4.39), all of it judging and the guest-path generation; the candidates cost nothing.
+
+### What phase 6 taught
+
+- **More facts in the top 10 did not turn into more correct answers**, not at 34 and 30 questions. A gain of 10
+  facts of 130 is real retrieval, but the generator and the judge move more than that between two runs.
+- **The frozen set did its job.** The development gain shrank to nothing on new questions, and only the frozen set
+  could show it, because every candidate had been scored on the same 34.
+- **A reranker has to be measured again when the index changes.** On the context index it cost facts at the served
+  pool of 30 and added 4 over 100 documents, at about 1.1 s per question, with no judged gain; on the plain index it
+  helped the top 5.
+- **The context limit decides "more context".** At the served `num_ctx` of 17408 tokens, larger k did not fit for
+  most questions, so that class of fix is a box setting, not a retrieval change.
+- **The generator moved more than the retrieval.** On the same chunk lists of the frozen set the guest model (Sonnet)
+  had 1 and 2 incorrect answers against 4 to 6 per run for Qwen. One guest run per configuration, so an
+  observation, not a measured difference.
+- **Writing the rule first made a null result easy to accept.** Each step ended on its own rule, including the ones
+  where the candidate looked good on another measure.
+
 ## Cost and latency
 
 | item | cost (USD) | as first reported |
@@ -867,6 +1009,17 @@ reference answer against the sources found these errors; they are a reason this 
 
 ## Limitations and open points
 
+- **Phase 6 compares on small sets.** 34 and 30 questions, two judged runs per configuration: a difference of 3
+  correct answers cannot be told from the spread, so the guard catches only a clear regression, and "N is as good as
+  S" means "not clearly worse".
+- **N refuses worse with Qwen.** On the frozen set's 8 unanswerable questions it answered wrongly 3 times per run
+  against once for S. If N is deployed, this is the cost to watch on the local model path.
+- **The development set chose the candidates.** Many settings were scored on the same 34 questions; only the frozen
+  set's result is free of that, and it was used once.
+- **The guest-path figures are one run each.** The equal verdicts and the 29% lower cost per answer for N are an
+  observation.
+- **More context per answer is a box question.** At the served `num_ctx` of 17408 tokens a larger k does not fit for
+  most questions; raising it changes memory and time on the box and was not measured.
 - **The agent rarely stops by itself.** Only 6 to 8 of 18 tasks per run end with a normal answer; over all 90 answers,
   34 answered, 9 ended after a repeated call, 21 at the step limit and 26 on the spend guard. The limits do the
   stopping, and prompt B's stopping sentence did not change that.

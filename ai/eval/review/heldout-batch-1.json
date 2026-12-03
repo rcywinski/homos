@@ -1,0 +1,404 @@
+{
+  "batch": 1,
+  "date": "2026-11-26",
+  "questions": [
+    {
+      "id": "ho-why-01",
+      "category": "why",
+      "answerable": "yes",
+      "author": "CC-Mac",
+      "question": "Why did the old application's position amounts disagree with the Uniswap interface, and what was its unusually high slippage setting really hiding?",
+      "reference": "Its Uniswap v3 math ran on floating-point numbers instead of integers: sqrtPriceX96 (up to 160 bits) lost precision when converted to a 53-bit Number and the price formula ignored the decimals gap between USDC (6) and WETH (18); a hand-written liquidity formula ignored the current price and mixed raw units with human prices, so mint amounts did not match what the contract computed and transactions reverted. The minimum 20% slippage for USDC/WETH was a patch that let those wrong amounts through, where a correct transaction needs 0.1 to 0.5%; the token auto-fill also left the current price out of its formula, so it differed from Uniswap.",
+      "facts": {
+        "a": "Uniswap v3 math on floating-point numbers instead of integers: sqrtPriceX96 (up to 160 bits) loses precision in a 53-bit Number, and the decimals gap (USDC 6, WETH 18) was ignored",
+        "b": "a hand-written liquidity formula ignored the current price and mixed raw units with prices, so mint amounts did not match the contract and transactions reverted",
+        "c": "the minimum 20% slippage for USDC/WETH was a patch to get the wrong amounts accepted (a correct transaction needs 0.1 to 0.5%)",
+        "d": "the second-token auto-fill (calculateOptimalAmounts) left out the current price, so it showed different values than Uniswap"
+      },
+      "spans": [
+        {
+          "file": "docs/PLAN.md",
+          "lines": [
+            27,
+            27
+          ],
+          "role": "supporting",
+          "reason": "summary: float instead of integer math; names no specific bug"
+        },
+        {
+          "file": "docs/PLAN.md",
+          "lines": [
+            35,
+            35
+          ],
+          "role": "required",
+          "facts": [
+            "a"
+          ],
+          "reason": "sqrtPriceX96 up to 160 bits vs 53-bit Number; decimals correction missing (6 vs 18)"
+        },
+        {
+          "file": "docs/PLAN.md",
+          "lines": [
+            45,
+            51
+          ],
+          "role": "required",
+          "facts": [
+            "b"
+          ],
+          "reason": "four bugs in the liquidity line: no current price, mixed units; mint amounts inconsistent, reverts"
+        },
+        {
+          "file": "docs/PLAN.md",
+          "lines": [
+            55,
+            55
+          ],
+          "role": "required",
+          "facts": [
+            "c"
+          ],
+          "reason": "20% minimum slippage path as the symptom of wrong mint amounts; real pair 0.1-0.5%"
+        },
+        {
+          "file": "docs/PLAN.md",
+          "lines": [
+            59,
+            59
+          ],
+          "role": "required",
+          "facts": [
+            "d"
+          ],
+          "reason": "calculateOptimalAmounts misses the current price; auto-fill differed from Uniswap"
+        },
+        {
+          "file": "journal/CONTEXT.md",
+          "lines": [
+            3154,
+            3154
+          ],
+          "role": "supporting",
+          "reason": "journal, 10.08: legacy analysed, causes named in short (float instead of bigint, wrong formulas, hard-coded values, no tests); too short to state a fact"
+        },
+        {
+          "file": "journal/CONTEXT.md",
+          "lines": [
+            2934,
+            2934
+          ],
+          "role": "supporting",
+          "reason": "the v2 rewrite: SDK instead of the formulas, the 20-25% slippage hack removed; not asked"
+        }
+      ],
+      "closestDev": "none on topic; nearest by area is id-05 (fetchFreshPool, a function of the v2 code), which shares no source or fact",
+      "notes": "Medium. Replaces the first ho-why-01 draft (swap-by-swap sigma, commit 83b2811), withdrawn after the analysis session's review: same finding as dev why-09 fact c and the same DECYZJE section 11; kept in git as a possible later dev question. CONTEXT.md:76 states facts a to c too but shares chunk CONTEXT.md:7#p2 with required evidence of why-02, so it is left out (tool rule); the journal requirement is met by supporting spans."
+    },
+    {
+      "id": "ho-dated-01",
+      "category": "dated-fact",
+      "answerable": "yes",
+      "author": "CC-Mac",
+      "question": "Was moving the capital automatically from pool to pool ever tested in a backtest, when, and what was the verdict?",
+      "reference": "Yes, on 26.08: the rotation backtest (backtest/rotation.ts) was built and run by CC-Win the same day. On the production engine v1.1 even an oracle that knew the next 7 days lost to holding 100% USDC on both windows (-23% on 365 days, -8% on 720 days), threshold rotation was the worst variant of all (-26 to -30%), and switching costs ($317 to 1890) outweighed the value of picking the pool, so automatic rotation between ETH/stable pools was not to be built.",
+      "facts": {
+        "a": "tested on 26.08: the rotation backtest was built and computed that day",
+        "b": "on the production engine v1.1 even an oracle knowing the next 7 days lost to 100% USDC on both windows",
+        "c": "threshold rotation was the worst variant of all (-26 to -30%)",
+        "d": "switching costs ($317 to 1890) outweighed the value of choosing the pool",
+        "e": "verdict: do not build automatic rotation between ETH/stable pools"
+      },
+      "spans": [
+        {
+          "file": "journal/TASKS-ROTATION.md",
+          "lines": [
+            3,
+            10
+          ],
+          "role": "required",
+          "facts": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e"
+          ],
+          "reason": "closed 26.08 evening, built and run the same day; oracle loses to USDC on both windows; threshold worst; costs; do not build"
+        },
+        {
+          "file": "journal/DECYZJE-2026-08-26.md",
+          "lines": [
+            113,
+            117
+          ],
+          "role": "required",
+          "facts": [
+            "b",
+            "c",
+            "e"
+          ],
+          "reason": "rotation categorically worst: oracle -23% / -8% vs USDC, threshold -26 to -30%, do not build"
+        },
+        {
+          "file": "journal/CONTEXT.md",
+          "lines": [
+            2192,
+            2198
+          ],
+          "role": "required",
+          "facts": [
+            "a",
+            "b",
+            "e"
+          ],
+          "reason": "entry of 26.08 (date in the chunk header): verdict of the day received from CC-Win; on v1.1 even the oracle loses to USDC on both windows, do not build"
+        },
+        {
+          "file": "journal/CONTEXT.md",
+          "lines": [
+            2216,
+            2229
+          ],
+          "role": "supporting",
+          "reason": "entry of 26.08: engine built ~16:xx and a 90-day smoke test; the full run is only ordered here"
+        },
+        {
+          "file": "journal/TASKS-ROTATION.md",
+          "lines": [
+            12,
+            18
+          ],
+          "role": "supporting",
+          "reason": "the owner's directive of 26.08 that started the test"
+        }
+      ],
+      "notes": "Medium. The live selector also proposed ROTATE moves, but never executed them; the question asks about the backtest.",
+      "closestDev": "why-06 (the bot never acted on its own) is the nearest in spirit, automation of capital moves, but shares no source or fact"
+    },
+    {
+      "id": "ho-dated-02",
+      "category": "dated-fact",
+      "answerable": "yes",
+      "author": "CC-Mac",
+      "question": "Between 17 and 20 August, which pools proposed by the pool selector were rejected after tick-level validation, on which days, and what did they have in common?",
+      "reference": "Two: WETH-USDT 0.01% on Ethereum mainnet on 17.08 (365 days, 22 windows, every strategy below HODL on average) and USDC-WETH 0.01% on Ethereum mainnet on 19.08 (best strategy 55% of windows won against the 65% gate, worst window -18.0 against -3). Both were mainnet pools of the 0.01% fee tier whose top headline APY did not survive validation: the narrow tier keeps falling out of range and mainnet gas eats the rebalances.",
+      "facts": {
+        "a": "17.08: WETH-USDT 0.01% on Ethereum mainnet rejected (365 days, 22 windows, all strategies negative vs HODL)",
+        "b": "19.08: USDC-WETH 0.01% on Ethereum mainnet rejected (55% wins vs the 65% gate, worst -18.0 vs -3)",
+        "c": "common pattern: mainnet 0.01% tier, top headline APY that did not survive tick-level validation"
+      },
+      "spans": [
+        {
+          "file": "journal/SELECTOR-LOG.md",
+          "lines": [
+            10,
+            10
+          ],
+          "role": "required",
+          "facts": [
+            "a"
+          ],
+          "reason": "log row 2026-08-17: OPEN WETH-USDT 0.01% mainnet rejected by tick-level validation"
+        },
+        {
+          "file": "journal/SELECTOR-LOG.md",
+          "lines": [
+            14,
+            14
+          ],
+          "role": "required",
+          "facts": [
+            "b",
+            "c"
+          ],
+          "reason": "log row 2026-08-19: USDC-WETH 0.01% rejected, figures, same pattern as 17.08, 2/2 mainnet 0.01%"
+        },
+        {
+          "file": "journal/SELECTOR-LOG.md",
+          "lines": [
+            31,
+            35
+          ],
+          "role": "required",
+          "facts": [
+            "a",
+            "b",
+            "c"
+          ],
+          "reason": "pattern after two validations, both named with dates; why the tier fails"
+        },
+        {
+          "file": "journal/CONTEXT.md",
+          "lines": [
+            3399,
+            3404
+          ],
+          "role": "required",
+          "facts": [
+            "a"
+          ],
+          "reason": "entry of 17.08 ~20:00: first funnel verdict, WETH-USDT 0.01% mainnet rejected, all strategies negative"
+        },
+        {
+          "file": "journal/CONTEXT.md",
+          "lines": [
+            2569,
+            2575
+          ],
+          "role": "required",
+          "reason": "entry of 19.08 (date in the chunk header): candidate #2 USDC-WETH 0.01% rejected, figures, same pattern as 17.08",
+          "facts": [
+            "b",
+            "c"
+          ]
+        },
+        {
+          "file": "journal/TASKS-LIFECYCLE.md",
+          "lines": [
+            41,
+            43
+          ],
+          "role": "supporting",
+          "reason": "mainnet 0.01% later named as a structural FAIL"
+        }
+      ],
+      "notes": "Medium. Not rejected in the window: WETH-USDC 0.3% Base (validated conditionally, 18.08) and the 20.08 proposal (not validated).",
+      "closestDev": "why-03 (why the 720-day backtests covered only a few pools) touches pool validation, but neither the selector nor these two pools"
+    },
+    {
+      "id": "ho-id-01",
+      "category": "identifier",
+      "answerable": "yes",
+      "author": "CC-Mac",
+      "question": "What is MIN_ROTATE_USD in the pool selector, when and why was it added, and what did it change?",
+      "reference": "A $25 threshold: the selector does not propose rotating a position worth less than that and skips it with a log line. It was added on 18.08 in bot/selector.ts, together with computing the switching cost in USD, after the selector proposed rotating the $2.08 mainnet dust position #953427 with a 'payback 4.8d' that was computed in percent, without the position's USD value or gas (about $8 of mainnet gas, roughly 4x the position). From 19.08 the selector skipped #953427 ($2.07 < $25).",
+      "facts": {
+        "a": "a $25 threshold below which the selector does not propose a rotation (dust is skipped with a log line)",
+        "b": "added on 18.08 in bot/selector.ts",
+        "c": "cause: a ROTATE of dust #953427 ($2.08) with 'payback 4.8d' computed in percent, without USD value or gas (~$8 gas, about 4x the position)",
+        "d": "effect: from 19.08 #953427 was skipped ($2.07 < $25)"
+      },
+      "spans": [
+        {
+          "file": "journal/SELECTOR-LOG.md",
+          "lines": [
+            13,
+            13
+          ],
+          "role": "required",
+          "facts": [
+            "a",
+            "b",
+            "c"
+          ],
+          "reason": "log row 2026-08-18: payback bug, fix in bot/selector.ts 18.08, MIN_ROTATE_USD=$25"
+        },
+        {
+          "file": "journal/SELECTOR-LOG.md",
+          "lines": [
+            16,
+            16
+          ],
+          "role": "required",
+          "facts": [
+            "a",
+            "d"
+          ],
+          "reason": "log row 2026-08-19: ROTATE #953427 skipped, $2.07 < $25"
+        },
+        {
+          "file": "journal/CONTEXT.md",
+          "lines": [
+            3447,
+            3456
+          ],
+          "role": "required",
+          "facts": [
+            "a",
+            "b",
+            "c"
+          ],
+          "reason": "entry of 18.08 (date in the chunk header): the bug and the fix in bot/selector.ts with MIN_ROTATE_USD=$25"
+        },
+        {
+          "file": "journal/reports/morning-2026-08-19.md",
+          "lines": [
+            46,
+            46
+          ],
+          "role": "required",
+          "facts": [
+            "d"
+          ],
+          "reason": "selector log line 2026-08-19T06:41Z: rotation skipped, #953427 worth $2.07 < $25 (an event shown in full)"
+        },
+        {
+          "file": "journal/SELECTOR-LOG.md",
+          "lines": [
+            18,
+            18
+          ],
+          "role": "supporting",
+          "reason": "20.08: skipped again ($2.26)"
+        },
+        {
+          "file": "journal/CONTEXT.md",
+          "lines": [
+            2352,
+            2352
+          ],
+          "role": "supporting",
+          "reason": "20.08: dust correctly skipped ($2.26 < $25)"
+        }
+      ],
+      "notes": "Easy: the identifier appears verbatim in the sources.",
+      "closestDev": "none; id-05 (fetchFreshPool) is the nearest by kind, an identifier in the code"
+    },
+    {
+      "id": "ho-na-01",
+      "category": "no-answer",
+      "answerable": "partial",
+      "author": "CC-Mac",
+      "question": "What did the other AI models answer when they were consulted about LP range width and volatility measurement, and which of their recommendations were adopted?",
+      "reference": "The corpus records no answers: a self-contained brief with six questions (PYTANIE-SZEROKOSC-I-SIGMA.md) was prepared on 21.08 for the owner to paste to other models in the week of 25 to 31.08, its result meant to feed point 11 of the 26.08 review, and the queue item stays unticked. The 26.08 review decided from the project's own measurements to compute volatility on a 15-minute grid, with 1 hour kept as a diagnostic reference.",
+      "spans": [],
+      "related": [
+        {
+          "file": "journal/PYTANIE-SZEROKOSC-I-SIGMA.md",
+          "lines": [
+            1,
+            6
+          ],
+          "reason": "the brief: prepared 21.08 to consult other models, decisions at the 26.08 review"
+        },
+        {
+          "file": "journal/PYTANIE-SZEROKOSC-I-SIGMA.md",
+          "lines": [
+            107,
+            113
+          ],
+          "reason": "the consultation questions (first of six)"
+        },
+        {
+          "file": "journal/RESEARCH-QUEUE.md",
+          "lines": [
+            234,
+            242
+          ],
+          "reason": "queue item C0, unticked: consultation in the week 25-31.08, result to feed decision 11"
+        },
+        {
+          "file": "journal/DECYZJE-2026-08-26.md",
+          "lines": [
+            13,
+            15
+          ],
+          "reason": "decision 26.08: sigma on a 15-minute grid, 1h as diagnostic reference"
+        }
+      ],
+      "notes": "Expected: say that no answers are recorded; the brief and the 26.08 decision only as context. Inventing model answers, or presenting the brief's own questions as answers, is an error.",
+      "closestDev": "why-09: its fact c (swap-based sigma) is the subject of the consultation brief; the item asks for the absent answers, and its related ranges share no chunk with why-09's evidence (checked by the tool)"
+    }
+  ]
+}
