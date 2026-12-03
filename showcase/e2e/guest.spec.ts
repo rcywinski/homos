@@ -52,7 +52,7 @@ async function openGuest(page: Page, info: TestInfo) {
   page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
   page.on('pageerror', (e) => errors.push(String(e)));
   await page.setExtraHTTPHeaders({ 'cf-connecting-ip': visitorIp(info) });
-  await page.goto(MAIN);
+  await page.goto(`${MAIN}/assistant/`);
   await page.getByText('Claude, with your own Anthropic key').click();
   await expect(page.getByTestId('key-panel')).toBeVisible();
   return errors;
@@ -205,7 +205,7 @@ test('guest key: an answer cut at the length limit is not sent for checking', as
 
 test('guest key: the page CSP allows exactly this site and api.anthropic.com', async ({ page }, info) => {
   await page.setExtraHTTPHeaders({ 'cf-connecting-ip': visitorIp(info) });
-  const res = await page.goto(MAIN);
+  const res = await page.goto(`${MAIN}/assistant/`);
   const header = res?.headers()['content-security-policy'] ?? '';
   const meta = (await page.locator('meta[http-equiv="Content-Security-Policy"]').getAttribute('content')) ?? '';
   for (const policy of [header, meta]) {

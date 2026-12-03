@@ -29,7 +29,7 @@ async function postJson(path: string, body: unknown): Promise<{ status: number; 
  * before any work (advice), the final answer itself, in which case nothing is sent to Anthropic.
  */
 export async function guestRetrieve(question: string): Promise<{ kind: 'request'; value: GuestRequest } | { kind: 'answer'; value: AskResponse } | { kind: 'error'; value: ChatError }> {
-  const r = await postJson('api/guest/retrieve', { question });
+  const r = await postJson('/api/guest/retrieve', { question });
   if (!r || !r.data || typeof r.data !== 'object') return { kind: 'error', value: UNREACHABLE };
   const d = r.data as Record<string, unknown>;
   if ('outcome' in d) return { kind: 'answer', value: d as unknown as AskResponse };
@@ -39,7 +39,7 @@ export async function guestRetrieve(question: string): Promise<{ kind: 'request'
 
 /** Verification on our server: the same checks as a local answer, the same response shape. Called once per answer. */
 export async function guestVerify(question: string, ticket: string, answer: unknown): Promise<{ ok: true; value: AskResponse } | { ok: false; value: ChatError }> {
-  const r = await postJson('api/guest/verify', { question, ticket, answer });
+  const r = await postJson('/api/guest/verify', { question, ticket, answer });
   if (!r || !r.data || typeof r.data !== 'object') return { ok: false, value: UNREACHABLE };
   const d = r.data as Record<string, unknown>;
   return 'outcome' in d ? { ok: true, value: d as unknown as AskResponse } : { ok: false, value: 'message' in d ? (d as unknown as ChatError) : UNREACHABLE };

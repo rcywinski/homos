@@ -22,7 +22,7 @@ export type Health =
 /** The state of the served models (step 4.10a); null when the server cannot be reached. */
 export async function getModels(): Promise<ModelsView | null> {
   try {
-    const r = await fetch('api/models', { cache: 'no-store' });
+    const r = await fetch('/api/models', { cache: 'no-store' });
     return r.ok ? ((await r.json()) as ModelsView) : null;
   } catch {
     return null;
@@ -36,7 +36,7 @@ export async function getModels(): Promise<ModelsView | null> {
 export async function loadModels(onView: (v: ModelsView) => void, target: 'ready' | 'search' = 'ready'): Promise<{ ok: true; models: ModelsView } | { ok: false; error: ChatError }> {
   let res: Response;
   try {
-    res = await fetch('api/models/load', { method: 'POST', headers: { 'content-type': 'application/json', accept: 'text/event-stream' }, body: JSON.stringify({ target }) });
+    res = await fetch('/api/models/load', { method: 'POST', headers: { 'content-type': 'application/json', accept: 'text/event-stream' }, body: JSON.stringify({ target }) });
   } catch {
     return { ok: false, error: UNREACHABLE };
   }
@@ -81,7 +81,7 @@ async function readEvents<T>(res: Response, onEvent: (name: string | undefined, 
 
 export async function health(): Promise<Health> {
   try {
-    const r = await fetch('api/health', { cache: 'no-store' });
+    const r = await fetch('/api/health', { cache: 'no-store' });
     if (!r.ok) return { status: 'unreachable' };
     return (await r.json()) as Health;
   } catch {
@@ -95,7 +95,7 @@ const UNREACHABLE: ChatError = { error: 'unreachable', message: 'The chat server
 export async function askQuestion(question: string, onStatus: (s: ChatStatus) => void, signal?: AbortSignal): Promise<{ ok: true; answer: AskResponse } | { ok: false; error: ChatError }> {
   let res: Response;
   try {
-    res = await fetch('api/ask', {
+    res = await fetch('/api/ask', {
       method: 'POST',
       headers: { 'content-type': 'application/json', accept: 'text/event-stream' },
       body: JSON.stringify({ question }),

@@ -42,7 +42,8 @@ async function open(page: Page, url: string, info: TestInfo, opts: { load?: bool
   });
   page.on('pageerror', (e) => errors.push(String(e)));
   await page.setExtraHTTPHeaders({ 'cf-connecting-ip': visitorIp(info) });
-  await page.goto(url);
+  // The assistant is at /assistant/ since Live became the home page; `url` is the server's base.
+  await page.goto(new URL('/assistant/', url).toString());
   await expect(page.getByTestId('honesty-notice')).toBeVisible();
   if (opts.load !== false && url !== STATIC_ONLY) await ensureLoaded(page);
   return errors;
@@ -304,7 +305,7 @@ test('no wallet file: the Wallet tab is hidden, the page works', async ({ page }
     await open(page, url, info);
     await expect(page.getByRole('button', { name: 'Daily reports' })).toBeVisible();
     await expect(page.getByRole('button', { name: 'Wallet' })).toHaveCount(0);
-    expect((await page.request.get(new URL('data/wallet.json', url).toString())).status()).toBe(404);
+    expect((await page.request.get(new URL('/data/wallet.json', url).toString())).status()).toBe(404);
   }
 });
 
