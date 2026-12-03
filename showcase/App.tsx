@@ -24,7 +24,7 @@ export function App() {
   const wallet = useWallet();
   const tabs = TABS.filter((t) => t.id !== 'wallet' || wallet.state === 'ready');
   // Phase 5: the Live link only when this server forwards the Live page's data (`live` in /api/health); otherwise
-  // /live/ is a 404 and the archive page looks as it did before the demo.
+  // `/` redirects to this page and it looks as it did before the demo.
   const [liveOn, setLiveOn] = useState(false);
   useEffect(() => {
     let alive = true;
@@ -54,7 +54,7 @@ export function App() {
             <Notice />
             {liveOn && (
               <CrossLink
-                href="/live/"
+                href="/"
                 testId="crosslink-live"
                 title="See it running"
                 text="The algorithm from this research plays six simulated positions on today's market."

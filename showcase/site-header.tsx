@@ -1,17 +1,20 @@
 /**
- * The site header shared by both pages (phase 5, step 5.5b): the neutral site name and two tabs, the research archive
- * and the Live simulation, each with one line saying what it is. Its look comes only from site-header.css, so it is the
- * same on the archive (showcase styles) and on Live (the original cockpit styles).
- * The Live tab exists only when the server forwards the Live data (`liveOn`); without it the header shows the archive
- * alone, as one part.
+ * The site header shared by both pages (phase 5, step 5.5b; reordered when Live became the home page): the neutral
+ * site name and two tabs, the Live simulation (/) and the AI assistant over the research archive (/assistant/), each
+ * with one line saying what it is. Its look comes only from site-header.css, so it is the same on both pages.
+ * The tabs exist only when the server forwards the Live data (`liveOn`); without it `/` redirects to the assistant and
+ * the header shows the site name alone, as one part.
  */
 import type { FC } from 'react';
 
 export const SITE_NAME = 'DeFi liquidity-provision trading system';
 
+/** Where the assistant lives; the Live page links to it from its tab and its call to action. */
+export const ASSISTANT_PATH = '/assistant/';
+
 const TABS = [
-  { id: 'archive', href: '/', name: 'Research archive', line: 'The closed 2026 project: real-capital results, daily reports, an AI assistant over the records' },
-  { id: 'live', href: '/live/', name: 'Live simulation', line: "The same algorithm on today's market: six simulated positions, updated every 15 minutes" },
+  { id: 'live', href: '/', name: 'Live simulation', line: "The trading algorithm on today's market: six simulated positions, updated every 15 minutes" },
+  { id: 'archive', href: ASSISTANT_PATH, name: 'AI assistant', line: 'Ask about the closed 2026 project: answers from its journal and reports, with quotes' },
 ] as const;
 
 export const SiteHeader: FC<{ current: 'archive' | 'live'; liveOn: boolean }> = ({ current, liveOn }) => (

@@ -10,7 +10,7 @@ function useJson<T>(file: string): Loaded<T> {
   const [value, setValue] = useState<Loaded<T>>({ state: 'loading' });
   useEffect(() => {
     let live = true;
-    fetch(`data/${file}`)
+    fetch(`/data/${file}`)
       .then((r) => {
         if (!r.ok) throw new Error(`HTTP ${r.status}`);
         return r.json() as Promise<T>;

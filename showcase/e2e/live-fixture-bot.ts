@@ -35,7 +35,7 @@ const history: string[] = [];
 for (const [i, p] of pools.entries()) {
   positions[p.id] = {
     poolId: p.id, status: p.status, tickLower: -200000, tickUpper: -190000, capitalUsd: 10_000, feesUsd: p.status === 'pending' ? 0 : 10 + i,
-    feesSinceRebalanceUsd: 2, costsUsd: 1.5, rebalances: i % 2, hedge: null, hedgePnlRealizedUsd: 0, openedAt: iso(6 * H), startedAt: iso(6 * H),
+    feesSinceRebalanceUsd: 2, costsUsd: 1.5, rebalances: i % 2, hedge: null, hedgePnlRealizedUsd: 0, ...(p.status === 'pending' ? {} : { openedAt: iso(5 * H) }), startedAt: iso(6 * H),
     outOfRangeSince: p.outLast ? now - 0.5 * H : null, wallet: OWNER_BAIT,
   };
   if (p.status === 'pending') continue;

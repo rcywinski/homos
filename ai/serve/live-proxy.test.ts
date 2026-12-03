@@ -179,7 +179,8 @@ function config() {
   check('the pool list equals BOT_POOLS', BOT_POOLS.length === LIVE_RESULT_NAMES.size);
   const suffix = readFileSync('src/components/ObservationAnalysis.tsx', 'utf8').match(/WALKFORWARD_NAME_SUFFIX = '([^']+)'/)?.[1];
   check('result names use the suffix the page asks for', !!suffix && [...LIVE_RESULT_NAMES].every((n) => n.endsWith(`${suffix}.json`)), suffix);
-  const html = readFileSync('showcase/public/live/index.html', 'utf8');
+  // The Live page is the home page (showcase/public/index.html); its own files stay under /live/.
+  const html = readFileSync('showcase/public/index.html', 'utf8');
   const meta = html.match(/http-equiv="Content-Security-Policy"\s+content="([^"]+)"/)?.[1];
   check('the Live page has the same CSP as the archive page', meta === CSP_META, meta);
   // Its own files under /live/, plus the one stylesheet shared with the archive (the site header, step 5.5b).

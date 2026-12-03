@@ -5,7 +5,7 @@
  */
 import { useEffect, useRef, useState } from 'react';
 import type { AskResponse } from '../../ai/serve/ask';
-import { EXAMPLES } from '../examples';
+import { EXAMPLES, linkedExample } from '../examples';
 import { askQuestion, getModels, health, loadModels, type ChatError, type ChatStatus, type Health, type ModelsView } from '../api';
 import { Citations, Legend, MarkedText, NumberSummary, where } from './Marks';
 import { ModelsPanel } from './ModelsPanel';
@@ -70,7 +70,8 @@ export function Ask() {
   /** Whether a key is set; the key itself lives only in showcase/guest-key.ts. */
   const [keySet, setKeySet] = useState(hasKey());
   const [guestStep, setGuestStep] = useState<keyof typeof GUEST_STEPS | null>(null);
-  const [question, setQuestion] = useState('');
+  // A link may name one fixed example question (showcase/examples.ts); it is filled in, never sent.
+  const [question, setQuestion] = useState(() => linkedExample(typeof window === 'undefined' ? '' : window.location.search));
   const [state, setState] = useState<Health | null>(null);
   const [pending, setPending] = useState(false);
   const [status, setStatus] = useState<ChatStatus | null>(null);

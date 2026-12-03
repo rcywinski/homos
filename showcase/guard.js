@@ -82,6 +82,7 @@ const LIVE_OWN_SOURCES = [
   'showcase/live/labels.ts',
   'showcase/live/SectionBoundary.tsx',
   'showcase/site-header.tsx',
+  'showcase/components/Notice.tsx',
   'src/components/ExpandableSection.tsx',
   'src/components/PaperTradingPanel.tsx',
   'src/components/PositionCharts.tsx',

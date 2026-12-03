@@ -1,7 +1,8 @@
 /**
  * The "Live" page in a real browser (phase 5, step 5.3): the page, the summary, the original paper panel, the
- * notice, the Archive/Live switch, nothing leaks and nothing is sent. The chat server forwards /live/api to the
- * stand-in bot (showcase/e2e/live-fixture-bot.ts); the "main" server has no Live forward, for the "bot down" path.
+ * notice, the Live/assistant switch, nothing leaks and nothing is sent. Live is the home page (`/`) and the assistant
+ * is at /assistant/. The chat server forwards /live/api to the stand-in bot (showcase/e2e/live-fixture-bot.ts); the
+ * "main" server has no Live forward, for the "Live not configured" path.
  */
 import { expect, test } from '@playwright/test';
 
@@ -14,7 +15,7 @@ test('Live: notice, summary, six pool cards, events; only same-origin GETs', asy
   page.on('request', (r) => requests.push({ method: r.method(), url: r.url() }));
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(String(e)));
-  await page.goto(`${LIVE}/live/`);
+  await page.goto(`${LIVE}/`);
   await expect(page.locator('.live-notice').first()).toContainText('No wallet is connected and no transaction is ever sent');
   await expect(page.locator('.live-preview')).toHaveCount(0); // the preview notice exists only in a preview build
   await expect(page.locator('.paper-pool-card')).toHaveCount(6);
@@ -39,7 +40,7 @@ test('Live: notice, summary, six pool cards, events; only same-origin GETs', asy
 });
 
 test('Live: networks, start dates, value ranges, telemetry, observation analysis, walk-forward caption', async ({ page }) => {
-  await page.goto(`${LIVE}/live/`);
+  await page.goto(`${LIVE}/`);
   await expect(page.locator('.paper-pool-card')).toHaveCount(6);
   const headers = page.locator('.paper-pool-header');
   await expect(headers.nth(0)).toContainText('USDC/WETH · 0.30% · Ethereum');
@@ -52,8 +53,15 @@ test('Live: networks, start dates, value ranges, telemetry, observation analysis
     /^market statistics last read (\d+ min|\d+ h) ago; the last read found too few trades; fees are accrued on the last known yield\.$/,
   );
   await expect(page.locator('.paper-pool-start')).toHaveCount(6);
-  await expect(page.locator('.paper-pool-start', { hasText: /^started / })).toHaveCount(5);
+  // The line dates the current range (openedAt, 5 h ago in the fixture), not the start of watching (startedAt, 6 h ago).
+  await expect(page.locator('.paper-pool-start', { hasText: /^current range opened / })).toHaveCount(4);
+  await expect(page.locator('.paper-pool-start', { hasText: /^in cash; last range opened / })).toHaveCount(1);
   await expect(page.locator('.paper-pool-start', { hasText: 'not started yet' })).toHaveCount(1);
+  const hhmm = (msAgo: number) => page.evaluate((ms) => new Date(Date.now() - ms).toLocaleString('pl-PL', { hour: '2-digit', minute: '2-digit' }), msAgo);
+  const startLine = await page.locator('.paper-pool-start').first().innerText();
+  // The fixture was written when its server started, a few minutes before this test: 5 h ago, give or take.
+  const near5h = await Promise.all([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((m) => hhmm(5 * 3_600_000 + m * 60_000)));
+  expect(near5h.some((t) => startLine.includes(t)), startLine).toBe(true);
   // The start line is its own line under the header, left-aligned with the pool name, above the statistics row.
   const card = page.locator('.paper-pool-card').first();
   const head = await card.locator('.paper-pool-header').boundingBox();
@@ -124,29 +132,87 @@ test('Live: networks, start dates, value ranges, telemetry, observation analysis
   expect(text).not.toMatch(/0x[0-9a-fA-F]{40}/);
 });
 
-test('Site header: both parts named, current tab marked, cross-links both ways', async ({ page }) => {
+test('Site header: Live is the home page and the first tab, the assistant the second; links both ways', async ({ page }) => {
   await page.goto(`${LIVE}/`);
   const nav = page.getByRole('navigation', { name: 'Site sections' });
   await expect(page.locator('.site-header-name')).toHaveText('DeFi liquidity-provision trading system');
-  await expect(nav.getByRole('link', { name: /Research archive/ })).toHaveAttribute('aria-current', 'page');
-  await expect(nav.getByRole('link', { name: /Live simulation/ })).not.toHaveAttribute('aria-current', 'page');
-  await expect(nav.getByRole('link', { name: /Live simulation/ })).toContainText("The same algorithm on today's market");
-  for (const tab of await nav.getByRole('link').all()) expect((await tab.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+  await expect(page).toHaveTitle(/^DeFi liquidity-provision trading system/);
+  const tabs = nav.getByRole('link');
+  await expect(tabs).toHaveCount(2);
+  await expect(tabs.nth(0)).toContainText('Live simulation');
+  await expect(tabs.nth(1)).toContainText('AI assistant');
+  await expect(tabs.nth(0)).toHaveAttribute('aria-current', 'page');
+  await expect(tabs.nth(1)).not.toHaveAttribute('aria-current', 'page');
+  await expect(tabs.nth(1)).toContainText('Ask about the closed 2026 project');
+  for (const tab of await tabs.all()) expect((await tab.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+  await tabs.nth(1).click();
+  await expect(page).toHaveURL(`${LIVE}/assistant/`);
+  await expect(page.getByRole('navigation', { name: 'Site sections' }).getByRole('link', { name: /AI assistant/ })).toHaveAttribute('aria-current', 'page');
+  await expect(page.getByTestId('honesty-notice')).toBeVisible();
   await page.getByTestId('crosslink-live').click();
-  await expect(page).toHaveURL(`${LIVE}/live/`);
-  await expect(page.getByRole('navigation', { name: 'Site sections' }).getByRole('link', { name: /Live simulation/ })).toHaveAttribute('aria-current', 'page');
+  await expect(page).toHaveURL(`${LIVE}/`);
   await expect(page.getByRole('heading', { name: /Live: paper trading/ })).toBeVisible();
-  await page.getByTestId('crosslink-archive').click();
+  await page.goto(`${LIVE}/assistant/`);
+  await page.locator('.site-header-name').click();
   await expect(page).toHaveURL(`${LIVE}/`);
-  await page.getByRole('navigation', { name: 'Site sections' }).getByRole('link', { name: /Live simulation/ }).click();
-  await expect(page).toHaveURL(`${LIVE}/live/`);
-  await page.getByRole('navigation', { name: 'Site sections' }).getByRole('link', { name: /Research archive/ }).click();
-  await expect(page).toHaveURL(`${LIVE}/`);
+});
+
+test('First screen: the conclusion, the demonstration notice and the call to action, before the portfolio figures', async ({ page }) => {
+  for (const viewport of [{ width: 1280, height: 900 }, { width: 390, height: 844 }]) {
+    await page.setViewportSize(viewport);
+    await page.goto(`${LIVE}/`);
+    const conclusion = page.getByTestId('honesty-notice');
+    const demo = page.locator('.live-statements .live-notice').first();
+    const cta = page.getByTestId('cta-assistant');
+    await expect(conclusion).toContainText('the strategy did not reliably beat simply holding the tokens');
+    await expect(conclusion).toContainText('Nothing here is investment or trading advice');
+    await expect(demo).toContainText('No wallet is connected and no transaction is ever sent');
+    await expect(cta).toContainText('Ask the AI assistant about this project');
+    await expect(page.locator('.paper-pool-card')).toHaveCount(6);
+    const w = viewport.width;
+    const box = async (l: ReturnType<typeof page.locator>) => (await l.boundingBox())!;
+    const c = await box(conclusion);
+    const d = await box(demo);
+    const a = await box(cta);
+    const figures = await box(page.locator('.morning-summary'));
+    const firstChart = await box(page.locator('.paper-pool-card svg').first());
+    // Order: conclusion, demonstration notice, call to action, then the figures and the charts.
+    expect(c.y, `${w}: conclusion above the notice`).toBeLessThan(d.y);
+    expect(d.y, `${w}: notice above the call to action`).toBeLessThan(a.y);
+    expect(a.y + a.height, `${w}: call to action above the figures`).toBeLessThanOrEqual(figures.y + 1);
+    expect(a.y + a.height, `${w}: call to action above the first chart`).toBeLessThanOrEqual(firstChart.y);
+    // The conclusion is at least as prominent as the demonstration notice.
+    const size = (l: ReturnType<typeof page.locator>) => l.evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
+    expect(await size(conclusion), `${w}: conclusion font size`).toBeGreaterThanOrEqual(await size(demo));
+    // On a desktop all three are on the first screen without scrolling.
+    if (w >= 1280) expect(a.y + a.height, 'call to action within the first screen').toBeLessThanOrEqual(viewport.height);
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(overflow, `${w}: no horizontal scroll`).toBeLessThanOrEqual(0);
+  }
+});
+
+test('Call to action: opens the assistant with the example question filled in, nothing sent', async ({ page }) => {
+  const sent: string[] = [];
+  page.on('request', (r) => {
+    if (r.method() !== 'GET' || /\/api\/(ask|guest)/.test(r.url())) sent.push(`${r.method()} ${r.url()}`);
+  });
+  await page.goto(`${LIVE}/`);
+  await page.getByTestId('cta-assistant').click();
+  await expect(page).toHaveURL(`${LIVE}/assistant/?example=holding`);
+  await expect(page.getByLabel('Your question')).toHaveValue('Why did the strategy not beat simply holding the tokens?');
+  await page.waitForTimeout(800);
+  expect(sent).toEqual([]);
+  await expect(page.getByTestId('chat-explanation')).toHaveCount(0);
+  // Only the fixed ids are read: any other value leaves the input empty.
+  for (const q of ['?example=nope', '?example=constructor', '?example=%3Cb%3Ex', '?question=hello']) {
+    await page.goto(`${LIVE}/assistant/${q}`);
+    await expect(page.getByLabel('Your question'), q).toHaveValue('');
+  }
 });
 
 test('Both pages stay light under a dark colour scheme, with no horizontal scroll', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'dark' });
-  for (const url of [`${LIVE}/`, `${LIVE}/live/`]) {
+  for (const url of [`${LIVE}/`, `${LIVE}/assistant/`]) {
     await page.goto(url);
     await expect(page.locator('.site-header')).toBeVisible();
     const bg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
@@ -157,8 +223,9 @@ test('Both pages stay light under a dark colour scheme, with no horizontal scrol
   }
 });
 
-test('Live not configured: no Live link on the archive page, /live/ is the plain 404', async ({ page, request }) => {
+test('Live not configured: / redirects to the assistant, no Live link, the Live paths are the plain 404', async ({ page, request }) => {
   await page.goto(`${MAIN}/`);
+  await expect(page).toHaveURL(`${MAIN}/assistant/`);
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   await page.waitForLoadState('networkidle');
   await expect(page.getByRole('navigation', { name: 'Site sections' })).toHaveCount(0);
@@ -173,8 +240,18 @@ test('Live not configured: no Live link on the archive page, /live/ is the plain
   }
 });
 
+test('Live configured: the old /live/ address is the plain 404, the API paths are unchanged', async ({ request }) => {
+  const old = await request.get(`${LIVE}/live/`);
+  expect(old.status()).toBe(404);
+  expect(await old.text()).toBe('Not found');
+  expect((await request.get(`${LIVE}/live/api/state`)).status()).toBe(200);
+  const health = await request.get(`${LIVE}/api/health`);
+  expect(health.status()).toBe(200);
+  expect((await health.json()).live).toBe(true);
+});
+
 test('Live configured but the bot API down: the panel says it is unavailable', async ({ page }) => {
-  await page.goto(`${LIVE_DOWN}/live/`);
+  await page.goto(`${LIVE_DOWN}/`);
   await expect(page.getByText('Paper trading unavailable')).toBeVisible();
   await expect(page.locator('.live-notice').first()).toBeVisible();
 });
@@ -195,7 +272,7 @@ test('Live: one malformed data file fails only its own section', async ({ page }
   await page.route('**/live/api/wide-daily', (route) =>
     route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ generatedAt: 'x', params: {}, pools: { 'u-3': { windows: { w365: {} } } } }) }),
   );
-  await page.goto(`${LIVE}/live/`);
+  await page.goto(`${LIVE}/`);
   await expect(page.locator('.paper-pool-card')).toHaveCount(6);
   await page.locator('.telemetry-title', { hasText: 'WIDE ranking' }).click();
   await expect(page.locator('.live-section-failed')).toContainText('WIDE ranking: this section could not be shown.');

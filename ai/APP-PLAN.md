@@ -913,6 +913,35 @@ rollback line in `deploy/live/README.md` is the quick way to switch it off. The 
 page stays as an optional later item (it belongs to the AI side). After 5.6 is measured, phase 5 closes and merges on
 his word; no further DeFi work is planned. The struck items are listed in section 12, "Not pursued".
 
+**Live repair list (fix before a job interview, not continuously; owner's rule of 25 Nov).**
+- ~~The pool card's "started …" line shows the pool's `startedAt` (when the simulation began watching it), not the
+  position's `openedAt`. For a pool that waited as pending the two differ: base-weth-cbbtc-030 on the box shows
+  "started 26.11.2026, 09:52:10" while its position opened at 10:37:29 (the events list has it right). Fix: print
+  `openedAt` when present (the `showStartDate` branch in PaperTradingPanel, Live only).~~ Fixed on 3 Dec with step
+  5.8 (391ce58), deploys with it. `openedAt` is reset on every rebalance and re-entry, so the line reads "current range
+  opened …" ("in cash; last range opened …" after an exit); `startedAt` stays only as a fallback.
+- One logs host per chain: publicnode for Ethereum and Base, arb1.arbitrum.io for Arbitrum (drpc is a price-only
+  fallback, its free plan takes at most 100 blocks per log call). If that host fails, the chain's statistics freeze:
+  the paper step keeps accruing on the last yield, and the page shows the age (statsAt, the card line). Fix: a second
+  host per chain that serves 24 h of logs. Details in `deploy/live/README.md`, "Known limit".
+- The Base logs host can return incomplete results without an error: "0 failed chunks" does not mean a complete
+  window (observed on 26 Nov for base-weth-cbbtc-030: 20 swaps at 04:08, 54 at 06:02, none in between). Fix: compare
+  the window with a second source, or with the previous cycle's count, before trusting it.
+- `Stop-ScheduledTask "HOMOS live observer"` once left the observer's supervisor and bot running on the box (26 Nov,
+  during a redeploy; the server and API tasks stopped cleanly). Cause unknown: the hypothesis that the processes were
+  started outside the task was checked and not confirmed (CC-Win started the observer once, with Start-ScheduledTask).
+  The Task Scheduler Operational log was enabled on the box on 26 Nov, so the next occurrence can be traced. Until it is
+  understood, the redeploy section of the runbook checks for leftover homos-web node processes and ends them by pid
+  only on the owner's word.
+- The Ethereum fallback logs host `eth.drpc.org` is not a working fallback: in CC-Win's weekend report it failed 260 of
+  261 log calls, on its free plan's cap of 100 blocks per call, while the advisor asks for 1000 (`LOG_CHUNK` has no
+  mainnet entry, so the 1000-block default applies). Cutting the mainnet chunk to 100 would multiply the primary's
+  calls about 9 times, so that is not the fix. Small fix, if a keyless host that serves 1000-block log calls is found
+  (a probe of about 10 calls per candidate from the Mac): replace the host in `LIVE_RPC.mainnet`, with a test and the
+  runbook's host list. It is a box change (a new outbound host, on the owner's word) and needs a restart of the Live
+  observer task, so it was kept out of the step 5.8 deployment (analysis session's review, 3 Dec). Overlaps with the
+  "one logs host per chain" item above.
+
 **Owner's decision of 18 Nov 2026 (relayed by the analysis session): order of work and the hosted paper copy.**
 
 - *Order.* Finish everything started first, including the tunnel: 4.6b to 4.6e, 4.9, 4.10c, the merge to `main`.
@@ -1216,7 +1245,7 @@ loop (the next attempt is the next 60 s or 15 min cycle); the page shows stale d
   notice). The Live tab and card appear only when /api/health says `live: true`. Light only for everyone (owner,
   25 Nov: "nie chce ciemnego w ogole"): the archive's dark block is removed from `showcase/public/styles.css`,
   `color-scheme: light` on the archive, Live and admin pages. Contrast checked in light (all pairs 5.2:1 or more).
-- [ ] NEXT **5.6** On the box: the observer and the bot server as tasks under `homos-web` with the supervisor, state folder,
+- [x] **5.6** (ticked by the owner, 26 Nov; Live public since 10:48 UTC) On the box: the observer and the bot server as tasks under `homos-web` with the supervisor, state folder,
   RPC settings, the daily and nightly steps; measured; then public on the owner's word. M.
   From the 5.1 review: if a paid RPC key arrives through `RPC_MAINNET`, `RPC_BASE` or `RPC_ARBITRUM`, no log line may
   carry the URL. Checked on the Mac: the observer's `log()` and the advisor's warning printed no URL in the smoke run
@@ -1243,6 +1272,19 @@ loop (the next attempt is the next 60 s or 15 min cycle); the page shows stale d
   yields.llama.fi 1).
 - ~~**5.7** (optional, after 5.6) Read-only proposal cards derived from the paper decision log (REBALANCE,
   EXIT_TREND, FLAT_*), no buttons. M.~~ Not pursued (25 Nov), see below.
+- [x] **5.8** (ticked by the owner, 3 Dec; owner's request of 3 Dec, relayed by the analysis session and confirmed in CC-App's window) Live becomes
+  the home page and the first tab, the assistant the second. Routes: `/` is the Live page, `/assistant/` the former
+  archive page (unchanged inside), `/live/` a plain 404 (the site had not been shared, so old addresses are not kept);
+  `/api/*`, `/live/api/*`, `/admin` and `/data/*` unchanged; without `SERVE_LIVE_BOT_URL`, `/` redirects to
+  `/assistant/`. Header tabs: "Live simulation" (/) and "AI assistant" (/assistant/). The first screen of Live carries,
+  in this order: the project's conclusion (the shared Notice: did not reliably beat simply holding, not investment or
+  trading advice), the demonstration notice, and the call to action "Ask the AI assistant about this project", which
+  opens `/assistant/?example=holding` with one fixed example question filled in, never sent (only ids from
+  `LINKED_EXAMPLES` are read). Titles keep the site name; HOMOS is not used. Repair item 1 rides along; the Ethereum
+  fallback item does not (a box change). The Live tasks' code does not change, but the build and swap of the clone
+  stops and starts them as in every redeploy (state kept); checks in `deploy/live/README.md`, "Checks after a deploy". Built on 3 Dec (450f610, 391ce58) on top of main with phase 6 (d9eaa2d); reviewed by the
+  analysis session (CI 47068915547 green), ticked by the owner and merged to main on 3 Dec; deployment on his word at
+  CC-Win.
 - Later: the visitors' questions view on the admin page (optional, AI side). The other later items are not pursued.
 
 **Not pursued (owner's decision of 25 Nov 2026: the DeFi side ends with 5.6).** Kept here with their reasoning:

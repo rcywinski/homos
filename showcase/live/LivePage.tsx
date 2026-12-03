@@ -3,7 +3,9 @@
  * virtual portfolio (verdict B in ai/APP-PLAN.md section 12.1), the original paper-trading panel unchanged, and the
  * demonstration notice; since 5.4 the original telemetry and observation analysis (read only), the network on every
  * pool label, the start date per card, the value range under each equity chart, and the walk-forward caption.
- * The rankings come in 5.5.
+ * The rankings come in 5.5. Since it became the home page (`/`), the first screen carries the project's conclusion,
+ * the demonstration notice and a call to action that opens the AI assistant (`/assistant/`) with an example question
+ * filled in, never sent.
  * Nothing here can act: no wallet, no settings, no buttons that send anything.
  */
 import type { FC } from 'react';
@@ -14,7 +16,8 @@ import PaperTradingPanel from '../../src/components/PaperTradingPanel';
 import TopRankingPanel from '../../src/components/TopRankingPanel';
 import type { BotStateShape, PaperData, UseBotApi } from '../../src/hooks/useBotApi';
 import { feeYieldExample, statsAgeCell, statsNote, strategyLabel } from './labels';
-import { CrossLink, SiteHeader } from '../site-header';
+import { Notice as ConclusionNotice } from '../components/Notice';
+import { ASSISTANT_PATH, SiteHeader } from '../site-header';
 import { SectionBoundary } from './SectionBoundary';
 import { useLiveBot, useLiveRankings } from './useLiveBot';
 
@@ -67,13 +70,18 @@ export function paperSummary(paper: PaperData): PaperSummary {
   return { totalUsd, startUsd: ids.length * paper.state.capitalPerPoolUsd, inRange, pools: ids.length, feesUsd };
 }
 
+/**
+ * The first screen's statements: the project's conclusion first (the same component and text as the assistant page),
+ * then the demonstration notice. Both blocks have the same weight, so the conclusion is never the smaller one.
+ */
 const Notice: FC<{ startedAt: string | null }> = ({ startedAt }) => (
-  <>
+  <div className="live-statements">
+    <ConclusionNotice />
     <div className="live-notice" role="note">
       <strong>Demonstration.</strong> A simulated portfolio of $10,000 per pool, run by the project's ALGORITHM v1.2 on
       live market data. No wallet is connected and no transaction is ever sent: every position, fee and cost on this
       page is computed, not real.{startedAt ? ` Simulation started ${fmtDateTime(startedAt)}.` : ''} The real-capital
-      history of the project is in the research archive.
+      history of the project is with the AI assistant.
     </div>
     {__LIVE_PREVIEW__ && (
       <div className="live-notice live-preview" role="note">
@@ -81,8 +89,11 @@ const Notice: FC<{ startedAt: string | null }> = ({ startedAt }) => (
         thrown away; the demonstration starts fresh when it goes live.
       </div>
     )}
-  </>
+  </div>
 );
+
+/** Opens the assistant with one fixed example question in its input (showcase/examples.ts, LINKED_EXAMPLES). */
+export const CTA_HREF = `${ASSISTANT_PATH}?example=holding`;
 
 /** Inside both ranking sections, under their own footnotes. */
 const RankingNote: FC = () => (
@@ -140,12 +151,13 @@ export const LivePage: FC = () => {
       <div className="app live-app">
         <h1 className="live-title">Live: paper trading on current market data</h1>
         <Notice startedAt={live.paper?.state.startedAt ?? null} />
-        <CrossLink
-          href="/"
-          testId="crosslink-archive"
-          title="What came of it"
-          text="The real-capital results and the conclusion of the research are in the research archive."
-        />
+        <a className="live-cta" href={CTA_HREF} data-testid="cta-assistant">
+          <span className="live-cta-title">Ask the AI assistant about this project →</span>
+          <span className="live-cta-text">
+            It answers from the project&apos;s records and shows its sources, for example: why did the strategy not beat
+            holding?
+          </span>
+        </a>
         <div className="morning-cockpit">
           <div className="morning-body">
             <div className="morning-summary">

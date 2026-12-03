@@ -130,10 +130,51 @@ async function main() {
     console.warn = origWarn;
   }
 
-  // --- M2: the meta tag and the header carry the same policy ----------------------------------------------------
+  // --- Routes since Live became the home page: `/` is Live, the assistant is at /assistant/ ----------------------
+  if (base.staticDir) {
+    const off = await listen({ ...base, trustProxy: 'none' });
+    try {
+      for (const p of ['/', '/index.html']) {
+        const r = await fetch(`${off.url}${p}`, { redirect: 'manual' });
+        check(`Live not configured: ${p} redirects to the assistant`, r.status === 302 && r.headers.get('location') === '/assistant/', `${r.status} ${r.headers.get('location')}`);
+      }
+      const a = await fetch(`${off.url}/assistant/`);
+      const aText = await a.text();
+      check('Live not configured: /assistant/ serves the assistant page', a.status === 200 && aText.includes('src="/app.js"'), String(a.status));
+      check('Live not configured: /live/ is the plain 404', (await fetch(`${off.url}/live/`)).status === 404);
+    } finally {
+      off.close();
+    }
+    const on = await listen({
+      ...base,
+      trustProxy: 'none',
+      live: { botUrl: 'http://127.0.0.1:9', limiter: new RateLimiter({ perHour: 100, perDay: 100, globalPerDay: 1000 }), trustProxy: 'none' },
+    });
+    try {
+      const home = await fetch(`${on.url}/`, { redirect: 'manual' });
+      const homeText = await home.text();
+      check('Live configured: / serves the Live page', home.status === 200 && homeText.includes('src="/live/live.js"'), String(home.status));
+      check('Live configured: the home page carries the security headers', home.headers.get('content-security-policy') === CSP_HEADER);
+      const a = await fetch(`${on.url}/assistant/`);
+      check('Live configured: /assistant/ serves the assistant page', a.status === 200 && (await a.text()).includes('src="/app.js"'));
+      const old = await fetch(`${on.url}/live/`);
+      check('Live configured: the old /live/ address is the plain 404', old.status === 404 && (await old.text()) === 'Not found');
+      check('Live configured: /api/health is unchanged', (await fetch(`${on.url}/api/health`)).status === 200);
+    } finally {
+      on.close();
+    }
+  }
+
+  // --- M2: the meta tag and the header carry the same policy, on both pages ---------------------------------------
   const html = readFileSync(path.join('showcase', 'public', 'index.html'), 'utf8');
   const meta = html.match(/http-equiv="Content-Security-Policy"\s+content="([^"]+)"/)?.[1];
-  check('index.html meta CSP equals the server policy', meta === CSP_META, meta);
+  check('index.html (Live, the home page) meta CSP equals the server policy', meta === CSP_META, meta);
+  const assistantMeta = readFileSync(path.join('showcase', 'public', 'assistant', 'index.html'), 'utf8').match(/http-equiv="Content-Security-Policy"\s+content="([^"]+)"/)?.[1];
+  check('assistant/index.html meta CSP equals the server policy', assistantMeta === CSP_META, assistantMeta);
+  for (const f of ['index.html', path.join('assistant', 'index.html')]) {
+    const title = readFileSync(path.join('showcase', 'public', f), 'utf8').match(/<title>([^<]+)<\/title>/)?.[1] ?? '';
+    check(`${f}: the title starts with the site name and does not use HOMOS`, title.startsWith('DeFi liquidity-provision trading system') && !title.includes('HOMOS'), title);
+  }
   check('the header adds frame-ancestors none', CSP_HEADER === `${CSP_META}; frame-ancestors 'none'`);
   // Step 4.6c: connect-src allows exactly our origin and api.anthropic.com, in the header and in the meta tag alike.
   const directive = (policy: string | undefined, name: string) => policy?.split(';').map((d) => d.trim()).find((d) => d.startsWith(`${name} `));

@@ -4,6 +4,17 @@
 .live-title { text-align: left; margin: 0 0 6px; font-size: 1.35rem; }
 .live-notice { text-align: left; background: #fff8e1; border: 1px solid #f0c36d; border-radius: 10px; padding: 10px 14px; margin: 0 0 16px; font-size: 0.92rem; line-height: 1.45; }
 .live-notice strong { font-weight: 600; }
+/* The first screen (Live is the home page): the project's conclusion, then the demonstration notice, at the same size and
+   weight, then the call to action to the assistant. */
+.live-statements { display: flex; flex-direction: column; gap: 8px; margin: 0 0 12px; }
+.live-statements .live-notice { margin: 0; }
+.live-statements .notice { text-align: left; margin: 0; background: #e8f3f1; border: 1px solid #0f6e68; border-radius: 10px; padding: 10px 14px; font-size: 0.92rem; line-height: 1.45; color: #1b2320; }
+.live-statements .notice strong { font-weight: 600; }
+.live-cta { display: flex; flex-direction: column; gap: 2px; margin: 0 0 16px; padding: 12px 16px; min-height: 44px; border-radius: 10px; background: #0f6e68; color: #ffffff; text-decoration: none; text-align: left; line-height: 1.4; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+.live-cta:hover { background: #0b5853; }
+.live-cta:focus-visible { outline: 2px solid #0f6e68; outline-offset: 2px; }
+.live-cta-title { font-weight: 700; font-size: 1.02rem; }
+.live-cta-text { font-size: 0.88rem; opacity: 0.95; }
 .live-preview { background: #fdecea; border-color: #e5a29b; }
 .live-stat-note { font-size: 0.8rem; color: #6c757d; }
 @media (max-width: 600px) { .app.live-app { padding: 12px; } }
