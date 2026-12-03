@@ -1854,3 +1854,10 @@ other step cost nothing. On the key in total 11.7541 USD. The frozen test set wa
 tuned from it.
 
 **Next.** Merge of `ai-layer` into `main` on the owner's word (proposal sent with this entry).
+
+## 2026-12-03, phase 6 merged into main (owner)
+
+The owner approved the merge in CC-Mac's window on 3 Dec 2026. `ai-layer` was merged into `main` with `--no-ff` as
+b299650 (51 commits plus the write-up b660889, no conflicts; main had nothing that ai-layer lacked) and pushed. CI on
+main passed (run 47065605699: jobs test and showcase, including Playwright). The live site is unchanged: the served
+retrieval code did not change and nothing was deployed. app-chat's own changes stay on their separate path.
