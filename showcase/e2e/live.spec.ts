@@ -53,8 +53,15 @@ test('Live: networks, start dates, value ranges, telemetry, observation analysis
     /^market statistics last read (\d+ min|\d+ h) ago; the last read found too few trades; fees are accrued on the last known yield\.$/,
   );
   await expect(page.locator('.paper-pool-start')).toHaveCount(6);
-  await expect(page.locator('.paper-pool-start', { hasText: /^started / })).toHaveCount(5);
+  // The line dates the current range (openedAt, 5 h ago in the fixture), not the start of watching (startedAt, 6 h ago).
+  await expect(page.locator('.paper-pool-start', { hasText: /^current range opened / })).toHaveCount(4);
+  await expect(page.locator('.paper-pool-start', { hasText: /^in cash; last range opened / })).toHaveCount(1);
   await expect(page.locator('.paper-pool-start', { hasText: 'not started yet' })).toHaveCount(1);
+  const hhmm = (msAgo: number) => page.evaluate((ms) => new Date(Date.now() - ms).toLocaleString('pl-PL', { hour: '2-digit', minute: '2-digit' }), msAgo);
+  const startLine = await page.locator('.paper-pool-start').first().innerText();
+  // The fixture was written when its server started, a few minutes before this test: 5 h ago, give or take.
+  const near5h = await Promise.all([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((m) => hhmm(5 * 3_600_000 + m * 60_000)));
+  expect(near5h.some((t) => startLine.includes(t)), startLine).toBe(true);
   // The start line is its own line under the header, left-aligned with the pool name, above the statistics row.
   const card = page.locator('.paper-pool-card').first();
   const head = await card.locator('.paper-pool-header').boundingBox();

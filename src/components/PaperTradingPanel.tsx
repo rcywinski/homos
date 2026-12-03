@@ -127,7 +127,13 @@ const PoolCard: FC<{
       </div>
       {showStartDate && (
         <div className="muted paper-pool-start">
-          {position.status === 'pending' || !position.startedAt ? 'not started yet' : `started ${new Date(position.startedAt).toLocaleString('pl-PL')}`}
+          {/* openedAt is set on every open, rebalance and re-entry (bot/paper.ts), so it dates the current range;
+              startedAt is when the simulation began watching the pool and stays only as a fallback. */}
+          {position.status === 'pending' || !position.startedAt
+            ? 'not started yet'
+            : position.openedAt
+              ? `${position.status === 'cash' ? 'in cash; last range opened' : 'current range opened'} ${new Date(position.openedAt).toLocaleString('pl-PL')}`
+              : `started ${new Date(position.startedAt).toLocaleString('pl-PL')}`}
         </div>
       )}
       {note && <div className="muted paper-pool-note">{note}</div>}

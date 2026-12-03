@@ -45,7 +45,16 @@ check('capital per pool in en-US', now.includes('simulation $10,000/pool'));
 const live = renderToStaticMarkup(<PaperTradingPanel bot={botOf(withPending)} poolLabel={(id, l) => `${l} · ${networkOf(id)}`} showStartDate showValueRange />);
 check('labels carry the network', live.includes('USDC/WETH · 0.30% · Ethereum') && live.includes('WETH/cbBTC · 0.05% · Base') && live.includes('WETH/USDC · 0.05% · Arbitrum'));
 check('events carry the network too', /paper-event-pool">USDC\/WETH · 0\.30% · Ethereum</.test(live));
-check('start date on every card with a position', (live.match(/class="muted paper-pool-start">started 20\.11\.2026/g) ?? []).length === 4);
+// Repair item 1: the line dates the current range (openedAt), "in cash" for a pool that exited, startedAt only without it.
+check('range date on every card with a position', (live.match(/class="muted paper-pool-start">(current range opened|in cash; last range opened) 20\.11\.2026/g) ?? []).length === 4);
+check('the cash card says so', (live.match(/paper-pool-start">in cash; last range opened /g) ?? []).length === 1);
+const reopened: PaperData = JSON.parse(JSON.stringify(PANEL_FIXTURE));
+reopened.state.positions['mainnet-usdc-weth-030'].openedAt = '2026-11-23T12:00:00.000Z';
+const noOpened: PaperData = JSON.parse(JSON.stringify(PANEL_FIXTURE));
+delete (noOpened.state.positions['mainnet-usdc-weth-030'] as Partial<PaperData['state']['positions'][string]>).openedAt;
+const startLine = (d: PaperData) => renderToStaticMarkup(<PaperTradingPanel bot={botOf(d)} showStartDate />).match(/paper-pool-start">([^<]+)</)?.[1] ?? '';
+check('openedAt is shown, not startedAt', startLine(reopened).startsWith('current range opened 23.11.2026'), startLine(reopened));
+check('without openedAt the line falls back to startedAt', startLine(noOpened).startsWith('started 20.11.2026'), startLine(noOpened));
 check('the pending card says not started', live.includes('paper-pool-start">not started yet<'));
 check('value range under each equity chart', (live.match(/value shown: \$[\d,.]+ to \$[\d,.]+/g) ?? []).length === 3);
 check('networkOf', networkOf('mainnet-x') === 'Ethereum' && networkOf('base-x') === 'Base' && networkOf('arbitrum-x') === 'Arbitrum' && networkOf('x') === '');
